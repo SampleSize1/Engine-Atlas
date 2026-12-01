@@ -1,3 +1,4 @@
+// @ts-check
 // The 3D atlas engine: the code that runs the atlases on samplesize1.com/tools, in one place.
 // (All ten run on it.)
 //
@@ -18,7 +19,7 @@ export const areaIs = (...areas) => (d) => areas.includes(d.area);
 export const unitIn = (units, ...subs) => { const set = new Set(units); return (d) => d.subs ? d.subs.some(s => subs.includes(s)) : set.has(d.unit); };
 
 import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
-import { answersFor, judge, hintSlots, titleCase, HINTS } from './answers.js';
+import { answersFor, judge, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS } from './answers.js';
 
 export async function startAtlas(settings) {
   // three.js ships next to this file (three-bundle.js). If it can't be loaded, fall back to the public CDN
@@ -71,6 +72,13 @@ export async function startAtlas(settings) {
     set(k, v) { try { localStorage.setItem(settings.savedAs + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
   };
 
+  /* ---------------- sound ---------------- */
+  // The site's sounds (/js/sound.js): the Glass kit, or the one settings.sound names (false: none). Sound on or off is
+  // the visitor's, for every tool: the Sound switch in the settings, or M. Moments that get one: an answer (right ones
+  // climb with the streak), a miss, finding it after a miss, skipping, the end of a round and a new best, Name it's
+  // typing and hints, and picking, stepping, mode, X-ray, layers and zoom. Nothing for turning the model.
+  const sound = window.SiteSound && settings.sound !== false ? SiteSound.kit(settings.sound || 'glass') : { play() {} };
+
   /* ---------------- data lookups ---------------- */
   const REGION = Object.fromEntries(DATA.regions.map(r => [r.key, r]));
   const SUB = {};
@@ -107,7 +115,7 @@ export async function startAtlas(settings) {
   // What a click on something that isn't one of the atlas's pieces says: the bone, the brain, an eyeball... is named.
   // (an atlas whose frame has other kinds of pieces says what a click on one shows: settings.contextNote)
   function contextNote(c) {
-    if (settings.contextNote) return settings.contextNote(c, { t, lowerFirst, DATA, contextName });
+    if (settings.contextNote) return settings.contextNote(c, { t, lowerFirst, DATA, contextName, named });
     if (c.kind === 'bone') return t('ctx_bone', { name: lowerFirst(contextName(c)) });
     if (c.kind === 'cns' && c.extra === 'brain') return t('ctx_cns', { name: contextName(c) });
     if (c.extra) return t('ctx_organ', { name: lowerFirst(contextName(c)) });
@@ -185,7 +193,9 @@ export async function startAtlas(settings) {
   // label: the English name, for reading the settings. On screen the name comes from the text table (zoom_<key>).
   // match narrows an area to some of its parts (subIn, unitIn at the top of this file); dir is where the camera looks
   // from (default: the front; a pair [a, b] = a, or b when only the right side is shown); one: the area is framed one
-  // side at a time.
+  // side at a time. rightFirst: its chip and key open the right side first (coming from another area with Both
+  // chosen; the key then steps on to both sides, then the left), where the two sides are too far apart to be seen
+  // well together: the hands and elbows, at either side of the body, are small side by side, above all on a phone.
   const ZOOMS = settings.zooms;
   // Voice-only zooms (settings.voiceZooms): no chip or number key; while one is on, its parent chip shows as pressed.
   const ZOOMS_VOICE = settings.voiceZooms || [];
@@ -467,6 +477,13 @@ export async function startAtlas(settings) {
   function flash(rec, kind) { rec.flash = { color: kind === 'ok' ? COL.ok : COL.bad, t0: performance.now(), dur: kind === 'ok' ? 650 : 900 }; }
 
   /* callout: which item is labelled on the model right now, and which member it points at */
+  // The name card's size and its place, over the model or under it (Preferences; see "the card's size" below), saved
+  // once for every atlas.
+  const shared = window.SiteProgress ? SiteProgress.tool('atlas-engine') : store;
+  const card = { scale: +shared.get('cardScale', 1) || 1, place: shared.get('cardPlace', 'top'), style: shared.get('cardStyle', 'flat') };   // (style: 'flat' is Gradient, the name with no card: what the 3D atlases start with)
+  card.scale = Math.min(2, Math.max(0.6, card.scale));
+  if (card.place !== 'bottom') card.place = 'top';
+  if (card.style !== 'card') card.style = 'flat';
   const callout = { item: null, anchorId: null };
   function setCallout(item, anchorId) {
     callout.item = item; callout.anchorId = anchorId || null;
@@ -520,13 +537,14 @@ export async function startAtlas(settings) {
     if (onlyKeys) items = items.filter(it => onlyKeys.includes(it.key));
     shuffle(items);
     if (state.mode === 'practice') {
-      const hist = store.get('stats', {});
+      const hist = /** @type {Record<string, number[]>} */ (store.get('stats', {}));
       const weak = (it) => { const h = hist[it.key]; return h ? h[1] - h[0] * 0.5 : 0; };
-      items = items.map((it, i) => [it, weak(it), i]).sort((a, b) => (b[1] - a[1]) || (a[2] - b[2])).map(x => x[0]);
+      items = items.map((it, i) => /** @type {[any, number, number]} */ ([it, weak(it), i])).sort((a, b) => (b[1] - a[1]) || (a[2] - b[2])).map(x => x[0]);
     }
     session = {
       id: ++sessionSeq, busy: false, items, queue: items.slice(), total: items.length, done: 0, attempts: 0, correct: 0,
-      streak: 0, start: performance.now(), end: null, current: null, phase: 'ask', everMissed: new Set(),
+      streak: 0, top: 0, start: performance.now(), end: null, current: null, phase: 'ask', everMissed: new Set(),
+      help: new Map(), need: new Map(),   // (Learn: the help a name comes back with, and the right answers a miss still owes)
     };
     renderStats();
     nextItem();
@@ -552,30 +570,60 @@ export async function startAtlas(settings) {
     // from one question to the next)
     if (isolated() && !narrow()) $('answerBox').focus({ preventScroll: true });
   }
+  // Learn: when a piece comes back. One that was typed with help on show returns soon, with a step less help; one that
+  // was missed is owed two right answers, the second a good while after the first, so it is remembered and not just
+  // repeated. (Counted in questions; near the end of a round there may be fewer left than that.)
+  const BACK_SOON = 3, BACK_LATER = 8;
+  const comeBack = (cur, after) => session.queue.splice(Math.min(after, session.queue.length), 0, cur);
+  // A right answer with no help, in Learn: true once the piece is learned (a miss owes two; anything else, one)
+  function settle(cur) {
+    const owed = (session.need.get(cur.key) || 1) - 1;
+    if (owed > 0) { session.need.set(cur.key, owed); comeBack(cur, BACK_LATER); return false; }
+    session.need.delete(cur.key); session.help.delete(cur.key); session.done++;
+    return true;
+  }
+  // The names typed right with no help, kept per language: Learn shows a name to copy until it is one of them
+  const namedBefore = (key) => !!(store.get('named', {})[lang.code] || {})[key];
+  function recordNamed(key) {
+    const all = store.get('named', {}), mine = all[lang.code] || (all[lang.code] = {});
+    if (!mine[key]) { mine[key] = 1; store.set('named', all); }
+  }
+  // A piece's history: [times right, times wrong, how the last one went (1 right, 0 wrong)]
   function recordStat(key, ok) {
     const hist = store.get('stats', {});
-    const h = hist[key] || [0, 0]; h[ok ? 0 : 1]++; hist[key] = h; store.set('stats', hist);
+    const h = hist[key] || [0, 0]; h[ok ? 0 : 1]++; h[2] = ok ? 1 : 0; hist[key] = h; store.set('stats', hist);
+    renderKnow();
+  }
+  const bump = () => { session.streak++; if (session.streak > session.top) session.top = session.streak; };
+  // "You know 41 of 206", under the tool's name: the pieces of the set in use (everywhere, not only the part picked)
+  // whose last answer was right, in either kind of question. (History from before the last answer was kept: right
+  // more often than wrong.) Nothing to say until there is one.
+  function renderKnow() {
+    const hist = store.get('stats', {}), all = buildItems('all');
+    const n = all.filter(it => { const h = hist[it.key]; return !!h && (h.length > 2 ? h[2] === 1 : h[0] > h[1]); }).length;
+    $('know').textContent = t('progress', { n, m: all.length });   // (always there, from nought up: nothing appears as answers come in)
   }
   function answer(rec) {
     if (!session || !session.current || session.busy || naming()) return;
     const cur = session.current, hit = cur.accept.has(rec.id);
     if (session.phase === 'reveal') {
-      if (hit) { flash(rec, 'ok'); clearQuizVisuals(); session.busy = true; later(350); }
-      else { flash(rec, 'bad'); toast(t('thats_the_reveal', { name: nameFor(rec) }), 'bad'); }
+      if (hit) { flash(rec, 'ok'); sound.play('found'); clearQuizVisuals(); session.busy = true; later(350); }
+      else { flash(rec, 'bad'); sound.play('wrong'); toast(t('thats_the_reveal', { name: nameFor(rec) }), 'bad'); }
       return;
     }
     session.attempts++;
     if (hit) {
-      session.correct++; session.streak++; session.done++;
+      session.correct++; bump();
+      if (state.mode === 'test') session.done++; else settle(cur);
       recordStat(cur.key, true);
-      flash(rec, 'ok'); pulsePrompt('ok');
+      flash(rec, 'ok'); pulsePrompt('ok'); sound.play('correct', session.streak);
       renderStats(); renderPrompt();
       session.busy = true;
       later(state.mode === 'test' ? 260 : 420);
     } else {
       session.streak = 0;
       recordStat(cur.key, false);
-      flash(rec, 'bad'); pulsePrompt('bad');
+      flash(rec, 'bad'); pulsePrompt('bad'); sound.play('wrong');
       toast(t('thats_the', { name: nameFor(rec) }), 'bad');
       miss(cur, rec);
     }
@@ -584,8 +632,10 @@ export async function startAtlas(settings) {
   function miss(cur, clickedRec) {
     session.everMissed.add(cur.key);
     if (state.mode === 'test') { session.busy = true; later(clickedRec ? 650 : 200); return; }
-    // Practice: show where it is, make them click it, and bring it back a few questions later.
-    session.queue.splice(Math.min(3, session.queue.length), 0, cur);
+    // Practice: show where it is, make them click it, and bring it back a few questions later; it is then owed two
+    // right answers
+    session.need.set(cur.key, 2);
+    comeBack(cur, BACK_SOON);
     session.phase = 'reveal';
     const members = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
     let near = members[0];
@@ -603,6 +653,7 @@ export async function startAtlas(settings) {
     if (session.phase === 'reveal') { clearQuizVisuals(); nextItem(); return; }
     session.attempts++; session.streak = 0;
     recordStat(session.current.key, false);
+    sound.play('skip');
     miss(session.current, null);
     renderStats();
   }
@@ -619,7 +670,10 @@ export async function startAtlas(settings) {
     const scoreNow = state.mode === 'test' ? session.correct : firstTry;
     if (!prev || scoreNow > prev.score || (scoreNow === prev.score && ms < prev.ms)) {
       bestAll[k] = { score: scoreNow, total: session.total, ms }; store.set('best', bestAll);
+      if (prev) setTimeout(() => sound.play('best'), 420);   // (a best beaten, not the first result here)
     }
+    // the end of a round sounds better the better it went: nothing missed, two thirds or more, or less
+    if (session.total) sound.play('finish', scoreNow === session.total ? 'perfect' : scoreNow >= session.total * 2 / 3 ? 'good' : 'rough');
     const best = bestAll[k];
     // Colour every piece in the selection by how it went: right first time vs missed (or needed help in Practice).
     const status = new Map();
@@ -630,11 +684,15 @@ export async function startAtlas(settings) {
     const missedItems = session.items.filter(it => session.everMissed.has(it.key));
     review = { status, ok: scoreNow, bad: session.total - scoreNow, acc, ms, best, missedKeys: missedItems.map(it => it.key) };
     applyReviewColors();
-    $('rOk').textContent = review.ok; $('rBad').textContent = review.bad;
+    // The result stands in the name's place (no card over the model, which is now coloured by how it went): the
+    // score, the time, the accuracy and the longest streak, and whether a best was beaten (not the first result here).
+    $('rScore').textContent = review.ok; $('rTotal').textContent = `/ ${session.total}`;
+    $('rTime').textContent = fmtTime(ms); $('rAcc').textContent = t('pct', { n: acc }); $('rStreak').textContent = session.top || 0;
+    $('rBest').hidden = !(prev && best.ms === ms && best.score === scoreNow);
+    $('rOk').textContent = String(review.ok); $('rBad').textContent = String(review.bad);
     renderReviewLabels();
     $('rPractice').hidden = !missedItems.length;
     renderPrompt(); renderStats(); renderBest();
-    $('sTime').textContent = fmtTime(ms);
     frameSection(settings.reviewKeepsAngle ? camera.position.clone().sub(controls.target) : undefined);   // pull back; reviewKeepsAngle: without turning
   }
   function clearReview() {
@@ -642,7 +700,7 @@ export async function startAtlas(settings) {
     review = null;
     for (const r of bones.values()) { r.mat.color.set(pieceColor(r.data)); r.tint = null; }
     if (SOLID) paintAll();
-    $('review').hidden = true; $('pBarWrap').hidden = false; $('skipBtn').hidden = state.mode === 'study' || naming();
+    $('review').hidden = true; showReviewing(); $('pBarWrap').hidden = false; $('skipBtn').hidden = state.mode === 'study' || naming();
     setCallout(null);
   }
   const TINT = { ok: new THREE.Color(0x46c98a), bad: new THREE.Color(MISS.review) };   // matches --ok / --miss in the stylesheet
@@ -669,6 +727,7 @@ export async function startAtlas(settings) {
     const name = label(state.set === 'all' || settings.reviewNamesPiece ? rec.data : DATA.groups[rec.data.group]);
     setCallout({ name: t('name_verdict', { name, verdict }), accept: new Set([rec.id]) }, rec.id);
   }
+  /* ---------------- after a round: the result block's buttons (the block is filled in by finishSession) ---------------- */
   $('rAgain').addEventListener('click', () => startSession());
   $('rPractice').addEventListener('click', () => {
     const keys = review ? review.missedKeys.slice() : [];
@@ -676,15 +735,18 @@ export async function startAtlas(settings) {
   });
   // '|both' is left over from when a quiz could cover one side only; keeping it keeps earlier best scores.
   // (Name it keeps its own best scores: '|name')
-  function bestKey() { return `${state.mode}|${state.set}|${state.section}|${settings.bodies ? state.sex : 'both'}` + (state.hints ? '' : '|nohints') + (naming() ? '|name' : ''); }
+  // (mode: the mode whose best is wanted; Explore has none of its own and shows the test's, for the kind of question picked)
+  function bestKey(mode = state.mode) { return `${mode}|${state.set}|${state.section}|${settings.bodies ? state.sex : 'both'}` + (state.hints ? '' : '|nohints') + (NAME && state.quiz === 'name' ? '|name' : ''); }
 
   /* ---------------- Name it (settings.nameIt): one piece shown on its own, and its name typed ---------------- */
   // The piece being asked is drawn whole and still, with the frame (the skeleton) around it and everything else faint
   // (applyVisibility), from its standard view; nothing glows, nothing fades for being in front, and nothing is clicked:
   // where the frame hides the piece it shows through, fainter. What counts as its name, and the
-  // hints, are answers.js. Practice: each hint gives a little more (the name's length, its first letter, then the
-  // name, to be typed out), a wrong answer empties the box and gives the next hint, and a piece that needed any of it
-  // comes back a few questions later; it is learned once it is typed with no help. Test: one answer each, no hints.
+  // hints, are answers.js. Practice: the help fades. A name never typed right before (in this language) starts with
+  // the name itself on show, to be copied; typed with help on show, it comes back a few questions later with one step
+  // less (the name, then its first letter and length, then its length, then nothing), and it is learned once it is
+  // typed with none. A clue gives one step more, a wrong answer empties the box and gives the next clue, and either
+  // is a miss, which owes two right answers with no help. Test: one answer each, no hints.
   // In English the answer line shows a name with a capital on every word ("Temporal Bone"); what is typed needs none.
   const shownName = (name) => lang.code === 'en' ? titleCase(name) : name;
   function isolated() { return naming() && session && session.current ? session.current.accept : null; }
@@ -696,7 +758,9 @@ export async function startAtlas(settings) {
     const cur = session.current;
     const o = state.set === 'all' ? UNIT[cur.key] : DATA.groups[cur.key];
     if (!everyName) everyName = [...Object.values(DATA.groups), ...Object.values(UNIT)].map(x => ({ o: x, names: [names(x), [x.name, x.tech || x.name]], members: x.members }));
-    session.name = { level: 0, helped: false, verdict: null, answer: shownName(names(o)[1]), counts: answersFor(everyName.find(x => x.o === o), everyName, { fold, sides: NAME.sides || [], filler: NAME.filler || [] }) };
+    // (the help it starts with: what it came back with, or the whole name for one that is new, or none)
+    const start = state.mode !== 'practice' ? 0 : session.help.has(cur.key) ? session.help.get(cur.key) : namedBefore(cur.key) ? 0 : HINTS;
+    session.name = { level: start, start, helped: false, verdict: null, answer: shownName(names(o)[1]), counts: answersFor(everyName.find(x => x.o === o), everyName, { fold, sides: NAME.sides || [], filler: NAME.filler || [] }) };
     for (const id of cur.accept) state.hidden.delete(id);
     if (zoomed() && [...cur.accept].some(id => BONE[id] && !inView(BONE[id]))) setView('all', 'both', false);
     let shown = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
@@ -839,44 +903,57 @@ export async function startAtlas(settings) {
     if (res.vague) { toast(t('name_vague', { text: box.value.trim() })); box.select(); return; }   // "quads": which of the four? Not held against them
     const members = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
     if (res.ok) {
-      if (!q.helped) { session.attempts++; session.correct++; session.streak++; session.done++; recordStat(cur.key, true); }
+      if (test) { session.attempts++; session.correct++; bump(); session.done++; recordStat(cur.key, true); recordNamed(cur.key); }
+      else if (!q.level) {   // typed with no help: it counts
+        session.attempts++; session.correct++; bump(); recordStat(cur.key, true); recordNamed(cur.key);
+        settle(cur);
+      } else {   // typed with help on show: back soon, with a step less
+        session.help.set(cur.key, q.level - 1);
+        comeBack(cur, BACK_SOON);
+      }
       q.verdict = res.exact ? 'right' : 'close';   // close: a near miss in the spelling, shown spelled right for a little longer
       members.forEach(r => flash(r, 'ok')); pulsePrompt('ok');
+      // (a name typed without a clue climbs the streak's ladder, as a right click does; after a clue, the softer bell)
+      if (q.helped) sound.play('found'); else sound.play('correct', session.streak);
       session.busy = true;
       later(res.exact ? (test ? 300 : 500) : (test ? 1100 : 1500));
     } else if (test) {
       session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
       q.verdict = 'wrong';
-      members.forEach(r => flash(r, 'bad')); pulsePrompt('bad');
+      members.forEach(r => flash(r, 'bad')); pulsePrompt('bad'); sound.play('wrong');
       session.busy = true;
       later(1300);
     } else {
       // a wrong answer: the box is emptied (left in, it sat on top of the hint), what was typed is said underneath
       // until the next key, and the next hint is given
-      pulsePrompt('bad');
+      pulsePrompt('bad'); sound.play('wrong');
       q.wrong = box.value.trim(); box.value = '';
-      if (q.level < HINTS) helpName(); else renderPrompt();
+      if (q.level < HINTS) helpName(false); else renderPrompt();
       return;
     }
     box.value = shownName(cur.name);
     renderStats(); renderPrompt();
   }
   // Practice: the next hint; once the name itself is showing, on to the next piece. Test: skip this one.
-  function helpName() {
+  // (sfx false: after a wrong answer, which has its own sound)
+  function helpName(sfx = true) {
     const q = session.name, cur = session.current;
     if (q.verdict) return;
     if (state.mode === 'test') {
+      sound.play('skip');
       session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
       q.verdict = 'wrong'; $('answerBox').value = shownName(cur.name);
       session.busy = true; later(1300);
       renderStats(); renderPrompt();
       return;
     }
-    if (q.level >= HINTS) { nextItem(); return; }
-    if (!q.helped) {   // needing help counts once, as a miss, and brings the piece back later
+    // (the name is on show and they move on without typing it: it goes to the end of the round, to be shown again)
+    if (q.level >= HINTS) { session.help.set(cur.key, HINTS); session.queue.push(cur); nextItem(); return; }
+    if (sfx) sound.play('hint');
+    if (!q.helped) {   // needing more help than it came with counts once, as a miss
       q.helped = true;
       session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
-      session.queue.splice(Math.min(3, session.queue.length), 0, cur);
+      session.need.set(cur.key, 2);
       renderStats();
     }
     q.level++;
@@ -885,21 +962,59 @@ export async function startAtlas(settings) {
   // The answer line: the box, and behind it one place per letter once a hint has said how long the name is, with the
   // letters the hint gives away shown until they are typed over.
   function renderAnswer() {
-    const q = session.name, typed = [...$('answerBox').value].length;
+    const q = session.name, chars = [...$('answerBox').value], typed = chars.length;
     const slots = q.level && !q.verdict ? hintSlots(q.answer, q.level) : [];
-    $('answerSlots').replaceChildren(...slots.map((s, i) => {
+    const flow = flows(q.answer), line = $('answerLine');
+    if (flow) {
+      // (a name that flows, in Arabic, Persian, Hebrew or Hindi: the whole name as one run of text, so its letters keep
+      // joining, with what the hint hides, and what is typed, see-through: the box's own letters fall over them. A line
+      // under each run of letters says how long each word is.)
+      const runs = [];
+      slots.forEach((s, i) => {
+        const kind = (s.blank ? 'blank' : '') + (s.shown && i >= typed ? '' : ' hid'), last = runs[runs.length - 1];
+        if (last && last.kind === kind) last.text += s.ch; else runs.push({ kind, text: s.ch });
+      });
+      $('answerSlots').replaceChildren(...runs.map((r) => {
+        const el = document.createElement('i');
+        el.className = r.kind.trim();
+        el.textContent = r.text;
+        return el;
+      }));
+    } else $('answerSlots').replaceChildren(...slots.map((s, i) => {
       const el = document.createElement('i');
       if (s.blank) el.className = 'blank';
+      if (s.wide) el.classList.add('wide');
       if (s.shown && i >= typed) el.textContent = s.ch;
       return el;
     }));
-    const line = $('answerLine');
+    line.classList.toggle('flow', flow);
+    line.dir = rightToLeft(q.answer) ? 'rtl' : 'ltr';
     line.classList.toggle('has-slots', slots.length > 0);
     line.classList.toggle('is-empty', !slots.length && !typed && !q.verdict);
-    line.style.setProperty('--n', Math.max(slots.length, typed + 1));
+    // (as wide as what is typed, or as the name once a clue has given its length: no place is kept for a next letter,
+    // so the line doesn't shift when the last letter of the name goes in, only when one more than that is typed. The
+    // box itself reaches a letter further, for the cursor.)
+    // (--n letters of 1ch and --w full-width characters of 1em: a Chinese, Japanese or Korean character is a square)
+    const wide = (typed > slots.length ? chars.filter(isWide) : slots.filter((s) => s.wide)).length;
+    line.style.setProperty('--n', Math.max(slots.length, typed) - wide);
+    line.style.setProperty('--w', wide);
+    // (one that flows is as wide as its letters are, measured)
+    if (flow) {
+      const px = Math.ceil(Math.max(textWidth(line, slots.length ? q.answer : ''), textWidth(line, chars.join(''))));
+      line.style.width = slots.length ? px + 'px' : `max(20ch, ${px}px)`;
+    } else line.style.width = '';
     $('answerHelp').textContent = t(state.mode === 'test' || q.level >= HINTS ? 'skip' : 'clue');
     $('answerHelp').hidden = !!q.verdict;
     fitAnswer();
+  }
+  // How wide a text is in an element's type (in the page's pixels, before any scaling)
+  let ruler = null;
+  function textWidth(el, text) {
+    if (!text) return 0;
+    const cs = getComputedStyle(el);
+    ruler = ruler || document.createElement('canvas').getContext('2d');
+    ruler.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    return ruler.measureText(text).width;
   }
   // A name too long for the tag is scaled down to fit (scaled, not set smaller: a phone zooms the page in on a box
   // whose text is under 16px)
@@ -916,13 +1031,14 @@ export async function startAtlas(settings) {
     $('answerBox').addEventListener('beforeinput', (e) => { if (session && session.busy) e.preventDefault(); });   // (the answer is on show)
     $('answerBox').addEventListener('input', () => {
       if (!isolated() || !session.name) return;
+      sound.play('key');
       if (session.name.wrong) { session.name.wrong = ''; renderPrompt(); } else renderAnswer();
     });
     $('answerHelp').addEventListener('pointerdown', (e) => e.preventDefault());   // the box keeps the cursor (and a phone its keyboard)
     $('answerHelp').addEventListener('click', () => { skip(); if (isolated()) $('answerBox').focus({ preventScroll: true }); });
     $('quizSeg').addEventListener('click', (e) => {
       const v = e.target.closest('button')?.dataset.v; if (!v || v === state.quiz) return;
-      guardTest(t('what_mode', { mode: t('quiz_' + v) }), () => { state.quiz = v; store.set('quiz', v); renderSegs(); renderBest(); startSession(); });
+      guardTest(t('what_mode', { mode: t('quiz_' + v) }), () => { state.quiz = v; store.set('quiz', v); sound.play('mode'); renderSegs(); renderBest(); startSession(); });
     });
   }
 
@@ -937,7 +1053,9 @@ export async function startAtlas(settings) {
     if (!throughMats.has(c)) throughMats.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: r.mat.roughness, metalness: r.mat.metalness, envMapIntensity: r.mat.envMapIntensity, transparent: true, opacity: NAME.through ?? 0.4, depthTest: false, depthWrite: false }));
     return throughMats.get(c);
   }
+  let drawnVersion = 0;   // counts the passes below (the callout's dot is placed again after one: placeDot)
   function applyVisibility() {
+    drawnVersion++;
     pickables = []; blockers = []; liveMeshes = []; ctxLive = []; drawnLive = [];
     // Name it: the piece being asked is drawn whole, the rest faintly or not at all, whatever the view, layer or X-ray
     // (settings.nameIt.whole: only the one of them that is shown, on what it is part of; see askName)
@@ -1184,7 +1302,7 @@ export async function startAtlas(settings) {
         const recs = u.members.map(id => bones.get(id)).filter(Boolean); if (!recs.length) return;
         const rec = recs.reduce((b, r) => r.center.distanceTo(controls.target) < b.center.distanceTo(controls.target) ? r : b);
         if (own.searchPick) own.searchPick(u, recs); else { studyPick(rec); showBones(recs, rec); }
-        document.body.classList.remove('sheet-open');
+        setSheet(null);
       });
       li.append(btn); return li;
     }));
@@ -1284,14 +1402,22 @@ export async function startAtlas(settings) {
   }
   function zoomCount(key, side) { return DATA.bones.filter(b => inScope(b) && inView(b, key, side)).length; }
   const narrow = () => window.innerWidth <= 900;
-  function setSheet(which) {   // phones: 'view', 'settings' or null (only one bottom sheet open at a time)
-    document.body.classList.toggle('view-open', which === 'view');
-    document.body.classList.toggle('sheet-open', which === 'settings');
-    $('viewBtn').setAttribute('aria-expanded', String(which === 'view'));
+  let helpFor = null, dialog = null;   // the "?" whose box is open; the dialog that is up ('prefs', 'keys' or 'start'): see below
+  // Phones: the view card and the settings are sheets from the bottom, one at a time ('view', 'settings' or null),
+  // opened from their buttons under the model. On a desktop both are always there, down the sides.
+  const SHEETS = { view: ['view-open', 'viewBtn'], settings: ['sheet-open', 'settingsBtn'] };
+  function setSheet(which) {
+    closeHelp();
+    for (const [name, [cls, btn]] of Object.entries(SHEETS)) {
+      document.body.classList.toggle(cls, which === name);
+      $(btn).setAttribute('aria-expanded', String(which === name));
+    }
   }
+  const sheetOpen = (which) => which ? document.body.classList.contains(SHEETS[which][0]) : Object.keys(SHEETS).find(k => document.body.classList.contains(SHEETS[k][0]));
+  const toggleSheet = (which) => setSheet(sheetOpen(which) ? null : which);
   function closeViewSheetOnPhone() { if (narrow()) setSheet(null); }
   function renderZoom() {
-    const btn = $('viewBtn');   // phones only: shows where you're zoomed
+    const btn = $('viewBtn');   // phones only: says where you're zoomed, and is lit while you are
     btn.textContent = (own.viewName && own.viewName()) || (zoomed() ? viewLabel() : t('view'));
     btn.classList.toggle('zoomed', zoomed());
     $('viewSideSeg')?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.viewSide)));
@@ -1299,33 +1425,38 @@ export async function startAtlas(settings) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'zchip'; b.dataset.zoom = z.key;
       b.setAttribute('aria-pressed', String(state.view === z.key || ZOOM[state.view].parent === z.key));
       b.disabled = zoomCount(z.key, state.viewSide) === 0;
-      b.title = z.key === 'all' ? t('zoom_key1_title') : t('zoom_key_title', { k: (i + 1) % 10 });
+      b.title = z.key === 'all' ? t('zoom_key1_title') : t(z.rightFirst && settings.sides !== false ? 'zoom_key_side_title' : 'zoom_key_title', { k: (i + 1) % 10 });
       const l = document.createElement('span'); l.textContent = zoomLabel(z.key);
       const k = document.createElement('kbd'); k.textContent = String((i + 1) % 10);
       b.append(l, k); return b;
     }));
     own.renderZoom?.();
   }
-  $('viewBtn').addEventListener('click', () => setSheet(document.body.classList.contains('view-open') ? null : 'view'));
+  $('viewBtn').addEventListener('click', () => toggleSheet('view'));
   $('closeView').addEventListener('click', () => setSheet(null));
   $('zoomGrid').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-zoom]'); if (!b || b.disabled) return;
-    setView(b.dataset.zoom, zoomCount(b.dataset.zoom, state.viewSide) ? state.viewSide : 'both');
+    const z = ZOOM[b.dataset.zoom];
+    let side = zoomCount(z.key, state.viewSide) ? state.viewSide : 'both';
+    if (z.rightFirst && settings.sides !== false && side === 'both' && state.view !== z.key && zoomCount(z.key, 'right')) side = 'right';
+    setView(z.key, side);
+    sound.play('zoom');
     closeViewSheetOnPhone();
   });
   $('viewSideSeg')?.addEventListener('click', (e) => {   // (settings.sides: false = nothing here has a left and right; no such buttons)
     const v = e.target.closest('button')?.dataset.v; if (!v || !zoomCount(state.view, v)) return;
-    setView(state.view, v);
+    setView(state.view, v); sound.play('zoom');
   });
-  // number keys: 1 whole body … 0 feet; pressing the same key again steps through both → left → right
+  // number keys: 1 whole body … 0 feet; pressing the same key again steps through both → left → right (right first
+  // where an area is marked rightFirst: right → both → left)
   function zoomKey(i) {
     const z = ZOOMS[i]; if (!z) return;
-    let side = 'both';
+    let side = z.rightFirst && settings.sides !== false ? 'right' : 'both';   // (settings.zooms rightFirst: see ZOOMS)
     if (settings.sides !== false && state.view === z.key) side = { both: 'left', left: 'right', right: 'both' }[state.viewSide];
     if (z.key === 'all' && state.view === 'all') side = 'both';
     for (let tries = 0; tries < 3 && !zoomCount(z.key, side); tries++) side = { both: 'left', left: 'right', right: 'both' }[side];
     if (!zoomCount(z.key, side)) { toast(t('not_in_quiz', { area: zoomLabel(z.key) })); return; }
-    setView(z.key, side);
+    setView(z.key, side); sound.play('zoom');
     if (state.clean || narrow()) toast(t('zoom_toast', { view: viewLabel() }));   // otherwise the View card already shows it
   }
 
@@ -1456,7 +1587,7 @@ export async function startAtlas(settings) {
     let side = settings.sides === false ? 'both' : cmd.side;
     if (!zoomCount(cmd.key, side)) side = 'both';
     if (!zoomCount(cmd.key, side)) { voiceStatus(t('voice_not_in_quiz', { text, area: zoomLabel(cmd.key) }), 'bad'); return; }
-    if (state.view === cmd.key && state.viewSide === side) frameSection(); else setView(cmd.key, side);
+    if (state.view === cmd.key && state.viewSide === side) frameSection(); else { setView(cmd.key, side); sound.play('zoom'); }
     voiceStatus(t('voice_did', { text, view: viewLabel() }), 'ok');
     if (state.clean || narrow()) toast(t('zoom_toast', { view: viewLabel() }));
   }
@@ -1551,12 +1682,20 @@ export async function startAtlas(settings) {
       size = Math.max(min, size * (avail / el.scrollWidth) * 0.98);
       el.style.fontSize = size.toFixed(1) + 'px';
     }
-    if (el.scrollWidth > avail + 1) el.style.whiteSpace = 'normal';
+    // still too long (a Latin name with its English beside it): two lines of the small size, set close, which take
+    // about the height of one line at the full size
+    if (el.scrollWidth > avail + 1) { el.style.whiteSpace = 'normal'; el.style.lineHeight = (size * 1.2).toFixed(1) + 'px'; }
   }
   function setTip(text) { const t = $('pTip'); t.hidden = !text; t.textContent = text || ''; }
   // Study: a few labelled lines about the piece (settings.noteRows: which, in what order), from the notes in the data.
-  // A branch without its own note uses its group's.
-  function noteFor(key) { return DATA.notes[key] || (UNIT[key] && DATA.notes[UNIT[key].group]) || null; }
+  // A branch without its own note uses its group's. In another language each line comes from the language's file
+  // (lang/<code>.json: notes, key -> the same lines), else it stays English.
+  function noteFor(key) {
+    const k = DATA.notes[key] ? key : UNIT[key] && DATA.notes[UNIT[key].group] ? UNIT[key].group : null;
+    if (!k) return null;
+    const own = named().notes?.[k] || {};
+    return Object.fromEntries(Object.entries(DATA.notes[k]).map(([row, text]) => [row, own[row] || text]));
+  }
   function setNote(note) {
     const el = $('pTip'); el.hidden = false;
     const parts = [];
@@ -1585,18 +1724,19 @@ export async function startAtlas(settings) {
       if (!study || !study.items.length) {
         $('pEyebrow').textContent = t('mode_study'); $('pName').textContent = t('nothing_to_study'); $('pMeta').textContent = secLabel; setTip(''); return;
       }
-      if (study.cleared && settings.deselectKeepsPlace) {
+      // (after Esc nothing is selected, unless a piece outside the set has been clicked since: that piece shows)
+      if (study.cleared && !study.peek && settings.deselectKeepsPlace) {
         $('pEyebrow').textContent = t('study_eyebrow', { sec: secLabel }); $('pName').textContent = t('study_none');
-        $('pMeta').textContent = t('study_meta', { i: study.index + 1, n: study.items.length });
+        $('pMeta').textContent = t('x_of_y', { a: study.index + 1, b: study.items.length });
         setTip(''); $('pBar').style.width = (100 * (study.index + 1) / study.items.length).toFixed(1) + '%'; return;
       }
-      if (study.cleared) {
+      if (study.cleared && !study.peek) {
         $('pEyebrow').textContent = t('mode_study'); $('pName').textContent = secLabel; $('pMeta').textContent = t('cleared_meta'); setTip(sectionTip()); $('pBar').style.width = '0%'; return;
       }
       const it = study.peek || study.items[study.index];
       $('pEyebrow').textContent = t('study_eyebrow', { sec: secLabel });
       $('pName').textContent = it.name;
-      $('pMeta').textContent = study.peek ? t('peek_meta', { all: DATA.counts.all }) : t('study_meta', { i: study.index + 1, n: study.items.length });
+      $('pMeta').textContent = study.peek ? t('peek_meta', { all: DATA.counts.all }) : t('x_of_y', { a: study.index + 1, b: study.items.length });
       const note = noteFor(it.key);
       // (the Notes switch: off, the card is the name alone; on, the piece's notes, or the part's tip where it has none)
       if (!state.notes) $('pTip').hidden = true; else if (note) setNote(note); else setTip(sectionTip());
@@ -1610,16 +1750,16 @@ export async function startAtlas(settings) {
       $('pEyebrow').textContent = t(test ? 'mode_test' : 'mode_practice'); $('pName').textContent = t('no_bones'); $('pMeta').textContent = secLabel; return;
     }
     $('review').hidden = !review; $('pBarWrap').hidden = !!review; $('skipBtn').hidden = !!review || naming();
+    showReviewing();
     if (review) {
-      $('pEyebrow').textContent = `${t(test ? 'test_complete' : 'set_learned')} · ${secLabel}`;
-      $('pName').textContent = `${review.ok} / ${session.total}`;
-      $('pMeta').textContent = t('review_meta', { acc: review.acc, time: fmtTime(review.ms), s: review.best.score, t: review.best.total });
+      $('pEyebrow').textContent = `${t(test ? 'test_complete' : 'set_learned')} · ${secLabel}`;   // (the rest is the result block: #review)
       return;
     } else if (!session.current) {
       $('pEyebrow').textContent = t(test ? 'test_finished' : 'set_learned');
       $('pName').textContent = t('x_of_y', { a: session.total - session.everMissed.size, b: session.total });
     } else if (q) {
-      $('pEyebrow').textContent = t(q.verdict ? 'name_' + q.verdict : 'name_eyebrow');
+      // (a new name, shown to be copied, says so)
+      $('pEyebrow').textContent = t(q.verdict ? 'name_' + q.verdict : q.start >= HINTS && q.level >= HINTS ? 'name_copy' : 'name_eyebrow');
       renderAnswer();
     } else if (session.phase === 'reveal') {
       $('pEyebrow').textContent = t('reveal_eyebrow');
@@ -1640,8 +1780,17 @@ export async function startAtlas(settings) {
     const pr = $('prompt'); pr.classList.remove('is-ok', 'is-bad'); pr.classList.add(kind === 'ok' ? 'is-ok' : 'is-bad');
     clearTimeout(promptTimer); promptTimer = setTimeout(() => pr.classList.remove('is-ok', 'is-bad'), 600);
   }
+  // While a result shows, its numbers are in the result block: the score boxes go back to nothing, greyed out as in
+  // Explore (on a phone, where they sit right under the result, they go: body.reviewing), and the name's own lines
+  // make way for the block (.prompt.is-review).
+  function showReviewing() {
+    const on = !!review && !$('review').hidden;
+    $('prompt').classList.toggle('is-review', on); document.body.classList.toggle('reviewing', on);
+    if (!on) $('rBest').hidden = true;
+    $('stats').classList.toggle('is-off', state.mode === 'study' || on);
+  }
   function renderStats() {
-    const s = session;
+    const s = review ? null : session;
     $('sAcc').textContent = s && s.attempts ? t('pct', { n: Math.round(100 * s.correct / s.attempts) }) : '–';
     $('sStreak').textContent = s ? s.streak : 0;
     if (!s) $('sTime').textContent = '0:00';
@@ -1653,7 +1802,7 @@ export async function startAtlas(settings) {
       const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.dataset.sec = sec;
       b.setAttribute('aria-pressed', String(state.section === sec));
       const l = document.createElement('span'); l.textContent = label;
-      const n = document.createElement('em'); n.textContent = countFor(sec);
+      const n = document.createElement('em'); n.textContent = String(countFor(sec));
       b.append(l, n); return b;
     };
     const title = document.createElement('div'); title.className = 'rail-title'; title.textContent = t('rail_title');
@@ -1672,13 +1821,16 @@ export async function startAtlas(settings) {
   function scrollRailToSelection() {
     const rail = $('rail'), sel = rail.querySelector('[aria-pressed="true"]');
     if (sel && rail.scrollWidth > rail.clientWidth) {
-      rail.scrollLeft = Math.max(0, sel.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft - 24);
+      if (document.documentElement.dir === 'rtl') sel.scrollIntoView({ block: 'nearest', inline: 'center' });   // (scrollLeft counts from the right there)
+      else rail.scrollLeft = Math.max(0, sel.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft - 24);
     }
   }
   $('rail').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-sec]'); if (!b) return;
     const sec = b.dataset.sec;
-    guardTest(sec === state.section ? t('what_restart') : t('what_section', { sec: sectionLabel(sec) }), () => { setSection(sec); startSession(); });
+    guardTest(sec === state.section ? t('what_restart') : t('what_section', { sec: sectionLabel(sec) }), () => {
+      setSection(sec); startSession();
+    });
   });
 
   /* ---------------- confirm before throwing away a test in progress ---------------- */
@@ -1711,40 +1863,45 @@ export async function startAtlas(settings) {
     guardTest(t('what_leave'), () => { location.href = href; });
   });
   function renderSegs() {
-    for (const [id, val] of [['modeSeg', state.mode], ['setSeg', state.set], ['hintSeg', state.hints ? 'on' : 'off'], ['notesSeg', state.notes ? 'on' : 'off']]) {
-      $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === val)));
+    for (const [id, val] of [['modeSeg', state.mode], ['setSeg', state.set], ['hintSeg', state.hints ? 'on' : 'off'], ['notesSeg', state.notes ? 'on' : 'off'], ['soundSeg', soundOn() ? 'on' : 'off']]) {
+      $(id)?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === val)));
     }
-    $('modeHint').textContent = t((naming() ? 'hint_name_' : 'hint_') + state.mode);
-    $('notesBox').hidden = state.mode !== 'study';   // (notes are Study's: the switch is there only then)
+    const studying = state.mode === 'study';
+    // (the rows are the same in every mode, so the panel never changes shape: in Explore the kind of question is
+    // greyed out, not taken away)
     if (NAME) {
-      $('quizBox').hidden = state.mode === 'study';
-      $('quizSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.quiz)));
-    }
+      $('quizBox').classList.toggle('is-off', studying);
+      $('quizSeg').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(!studying && b.dataset.v === state.quiz)); b.disabled = studying; });
+    } else $('quizBox').hidden = true;
     if (settings.bodies) {   // how many there are depends on the body
       const nMain = DATA.counts['main_' + state.sex.toLowerCase()], nAll = DATA.counts['all_' + state.sex.toLowerCase()];
       $('setSeg').querySelector('[data-v="names"]').textContent = t('set_names', { n: nMain });
       $('setSeg').querySelector('[data-v="all"]').textContent = t('set_all', { n: nAll });
-      $('setHint').textContent = t(state.set === 'all' ? 'set_hint_all' : 'set_hint_names', { n: state.set === 'all' ? nAll : nMain });
-    } else if ($('setHint')) $('setHint').textContent = t(state.set === 'all' ? 'set_hint_all' : 'set_hint_names');
-    $('hintHint').textContent = t(state.hints ? 'hints_hint_on' : 'hints_hint_off');
-    $('searchBox').hidden = state.mode !== 'study';
-    // the key help is our own markup (<kbd> tags) from the text table, not user input
-    // (in a Name it question the keys type the answer, so only its own are listed)
-    $('keysHint').innerHTML = (naming() ? t('keys_name_' + state.mode) : `${t(state.mode === 'study' ? 'keys_study' : 'keys_quiz')} · ${t('keys_common')}`) + ` · ${t('keys_turn')}`;
-    const studying = state.mode === 'study';
-    $('prevBtn').hidden = !studying; $('nextBtn').hidden = !studying;
+    }
+    // (the notes are Explore's, and so is finding a piece by name: in a question it would give the answer away)
+    $('notesBox').classList.toggle('is-off', !studying);
+    $('notesSeg').querySelectorAll('button').forEach(b => { b.disabled = !studying; });
+    $('searchBox').classList.toggle('is-off', !studying); $('search').disabled = !studying;
+    if (!studying && $('search').value) { $('search').value = ''; $('searchList').replaceChildren(); }
+    $('placeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === card.place)));
+    $('styleSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === card.style)));
+    document.querySelectorAll('.help').forEach(b => { b.hidden = !helpParts(b.dataset.help).length; });   // (a "?" with nothing to say)
+    if (!$('keys').hidden) renderKeys();
+    $('prevBtn').hidden = !studying; $('nextBtn').hidden = !studying; $('prompt').classList.toggle('stepping', studying);
     $('skipBtn').hidden = studying || naming();   // (Name it has its own, beside the answer box)
     $('skipBtn').textContent = t(state.mode === 'test' ? 'skip' : 'show_me');
-    $('stats').hidden = studying;
+    $('stats').classList.toggle('is-off', studying || document.body.classList.contains('reviewing'));   // (the score stays where it is in Explore, greyed out: nothing appears or goes as the mode changes; and while a result shows, see showReviewing)
   }
   function renderBest() {
-    const b = store.get('best', {})[bestKey()];
+    // Learn and Test: the best here in that mode. Explore: the best test here, so going through the regions shows
+    // where there is one to beat and where none has been taken.
+    const study = state.mode === 'study', b = store.get('best', {})[bestKey(study ? 'test' : state.mode)];
     const el = $('best');
-    if (state.mode === 'study') { el.textContent = ''; return; }
-    if (!b) { el.textContent = t('best_none'); return; }
-    el.innerHTML = t('best_here', { s: b.score, t: b.total, time: fmtTime(b.ms) });
+    if (!b) { el.textContent = t(study ? 'best_test_none' : 'best_none'); return; }
+    el.innerHTML = t(study ? 'best_test' : 'best_here', { s: b.score, t: b.total, time: fmtTime(b.ms) });
   }
   function setMode(m, restart = true) {
+    sound.play('mode');
     own.modeChanging?.(m);
     state.mode = m; store.set('mode', m);
     own.modeChanged?.(m);
@@ -1770,8 +1927,88 @@ export async function startAtlas(settings) {
     renderSegs(); renderPrompt(); renderBest(); renderSearch();
     toast(t(on ? 'toast_hints_on' : 'toast_hints_off'));
   }
+
+  /* ---------------- "?": what a row does ---------------- */
+  // The words that used to stand under each control are behind its "?" now: a small box that floats by the button,
+  // so no panel changes height. (data-help on the button says which: mode, quiz, set, hints.) Each part is a name
+  // and what it does; the one in use is marked.
+  const say = (key, vars) => { const text = t(key, vars); return text === key ? '' : text; };   // ('' for a text an atlas doesn't have)
+  function helpParts(what) {
+    const quizMode = state.mode === 'study' ? 'practice' : state.mode;
+    const parts = what === 'mode' ? ['study', 'practice', 'test'].map(m => [t('mode_' + m), say((NAME && state.quiz === 'name' && m !== 'study' ? 'hint_name_' : 'hint_') + m), state.mode === m])
+      : what === 'quiz' ? [[t('quiz_find'), say('hint_' + quizMode), state.quiz === 'find'], [t('quiz_name'), say('hint_name_' + quizMode), state.quiz === 'name']]
+      : what === 'set' ? ['names', 'all'].map(v => [$('setSeg').querySelector(`[data-v="${v}"]`).textContent, say('set_hint_' + v, settings.bodies ? { n: DATA.counts[(v === 'all' ? 'all_' : 'main_') + state.sex.toLowerCase()] } : undefined), state.set === v])
+      : what === 'hints' ? [[t('on'), say('hints_hint_on'), state.hints], [t('off'), say('hints_hint_off'), !state.hints]]
+      : what === 'notes' ? [[t('notes_title'), t('help_notes')]]
+      : [];
+    return parts.filter(p => p[1]);
+  }
+  const helpBox = document.createElement('div'); helpBox.className = 'helpbox'; helpBox.hidden = true; helpBox.setAttribute('role', 'tooltip');
+  document.body.append(helpBox);
+  function closeHelp() { if (!helpFor) return; helpFor.setAttribute('aria-expanded', 'false'); helpFor = null; helpBox.hidden = true; }
+  function openHelp(btn) {
+    const parts = helpParts(btn.dataset.help);
+    closeHelp(); if (!parts.length) return;
+    helpBox.replaceChildren(...parts.map(([name, text, now]) => {
+      const p = document.createElement('p'), b = document.createElement('b');
+      b.textContent = name; p.append(b, text); p.classList.toggle('now', !!now); return p;
+    }));
+    helpBox.hidden = false; helpFor = btn; btn.setAttribute('aria-expanded', 'true');
+    // Where: beside the panel the button is in, level with the button, so it covers nothing it explains; where there
+    // is no room beside it (a phone, the modes at the bottom), above the button, or under it. Kept on the screen.
+    const r = btn.getBoundingClientRect(), w = helpBox.offsetWidth, h = helpBox.offsetHeight, W = window.innerWidth, H = window.innerHeight;
+    const pop = !narrow() && btn.closest('.panel'), pr = pop && pop.getBoundingClientRect();
+    let left, top;
+    if (pr && pr.left - w - 8 >= 12) { left = pr.left - w - 8; top = Math.min(H - h - 12, Math.max(12, r.top - 10)); }
+    else if (pr && pr.right + 8 + w <= W - 12) { left = pr.right + 8; top = Math.min(H - h - 12, Math.max(12, r.top - 10)); }   // (the panel on the left: right to left)
+    else { left = Math.max(12, Math.min(W - w - 12, r.right - w)); top = r.top - 8 - h >= 12 ? r.top - 8 - h : Math.min(H - h - 12, r.bottom + 8); }
+    helpBox.style.left = left + 'px'; helpBox.style.top = top + 'px';
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.help');
+    if (btn) { if (helpFor === btn) closeHelp(); else openHelp(btn); }
+    else if (helpFor && !helpBox.contains(/** @type {Node} */ (e.target))) closeHelp();
+  });
+  window.addEventListener('resize', closeHelp);
+
+  /* ---------------- Preferences and Keys ---------------- */
+  // Two dialogs opened from the foot of the settings: what is set once (the language, the name card's size, the sound,
+  // the notes), and the keys for the mode in use. Closed by their X, a click beside them, or Esc.
+  function setDialog(id) {
+    if (dialog) $(dialog).hidden = true;
+    dialog = id || null;
+    if (!dialog) return;
+    closeHelp();
+    if (dialog === 'keys') renderKeys();
+    $(dialog).hidden = false;
+    ($(dialog).querySelector('.primary:not([hidden])') || $(dialog).querySelector('.card-x')).focus({ preventScroll: true });
+  }
+  // The keys for what is on the screen: a Name it question has only its own (the others type the answer). Each text
+  // is a row of "<kbd>key</kbd> what it does" parts joined by " · ": our own markup, from the text table.
+  function renderKeys() {
+    const texts = naming() ? [t('keys_name_' + state.mode)] : [t(state.mode === 'study' ? 'keys_study' : 'keys_quiz'), t('keys_common')].concat(window.SiteSound ? [t('keys_sound')] : []);
+    const rows = texts.concat([t('keys_turn')]).join(' · ').split(' · ');
+    $('keysList').replaceChildren(...rows.map(html => { const li = document.createElement('li'); li.innerHTML = html; return li; }));
+  }
+  $('prefsBtn').addEventListener('click', () => setDialog('prefs'));
+  $('keysBtn').addEventListener('click', () => setDialog('keys'));
+  for (const id of ['prefs', 'keys', 'start']) {
+    $(id).addEventListener('click', (e) => { if (e.target === $(id) || e.target.closest('.card-x')) setDialog(null); });
+  }
   $('hintSeg').addEventListener('click', (e) => { const v = e.target.closest('button')?.dataset.v; if (v) setHints(v === 'on'); });
-  // The Notes switch (#notesSeg): Study's lines about each piece, shown or not. The name alone is the default.
+  // The Sound switch (#soundSeg, and M): on or off for every tool on the site (/js/sound.js). Turned on, it says so.
+  function soundOn() { return !!window.SiteSound && SiteSound.on; }
+  function setSound(on, say = false) {
+    if (!window.SiteSound || on === SiteSound.on) return;
+    SiteSound.setOn(on);
+    if (on) sound.play('mode');
+    renderSegs();
+    if (say) toast(`${t('sound_title')}: ${t(on ? 'on' : 'off')}`);
+  }
+  $('soundSeg').closest('section').hidden = !window.SiteSound;   // (a copy of the page without /js/sound.js)
+  $('soundSeg').addEventListener('click', (e) => { const v = e.target.closest('button')?.dataset.v; if (v) setSound(v === 'on'); });
+  // The Notes switch (#notesSeg, in Preferences): Explore's lines about each piece, shown or not. The name alone is
+  // the default.
   $('notesSeg').addEventListener('click', (e) => {
     const v = e.target.closest('button')?.dataset.v; if (!v || state.notes === (v === 'on')) return;
     state.notes = v === 'on'; store.set('notes', state.notes);
@@ -1784,10 +2021,11 @@ export async function startAtlas(settings) {
   $('setSeg').addEventListener('click', (e) => {
     const v = e.target.closest('button')?.dataset.v; if (!v || v === state.set) return;
     guardTest(t(v === 'all' ? 'what_all' : 'what_names'), () => {
-      state.set = v; store.set('set', v); renderSegs(); renderRail(); renderBest(); startSession();
+      state.set = v; store.set('set', v); renderSegs(); renderRail(); renderBest(); renderKnow(); startSession();
     });
   });
   function setXray(on) {
+    sound.play(on ? 'xrayOn' : 'xrayOff');
     state.xray = on;
     $('xrayBtn').setAttribute('aria-pressed', String(on));
     applyVisibility();
@@ -1812,7 +2050,7 @@ export async function startAtlas(settings) {
       const p = parseSection(state.section);
       if (p.sub && SUB[p.sub].sex && SUB[p.sub].sex !== v) setSection(p.region, false);   // the other body's part: step up to its system
       occ.key = '';
-      applyVisibility(); renderSegs(); renderRail(); renderZoom(); renderBest(); renderSearch();
+      applyVisibility(); renderSegs(); renderRail(); renderZoom(); renderBest(); renderKnow(); renderSearch();
       startSession();
       if (say) toast(pair('body_toast')[v === 'M' ? 0 : 1]);
     };
@@ -1823,7 +2061,7 @@ export async function startAtlas(settings) {
     $('sexSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.sex)));
   }
   // (a page without a Layers control or a Bones button simply doesn't have that feature: Bone Atlas)
-  $('layerSeg')?.addEventListener('click', (e) => { const v = Number(e.target.closest('button')?.dataset.v); if (v) setLayer(v); });
+  $('layerSeg')?.addEventListener('click', (e) => { const v = Number(e.target.closest('button')?.dataset.v); if (v && v !== state.layer) { setLayer(v); sound.play('layer'); } });
   function setBonesShown(on) {
     state.bones = on; store.set('bones', on);
     $('bonesBtn')?.setAttribute('aria-pressed', String(on));
@@ -1837,9 +2075,9 @@ export async function startAtlas(settings) {
   $('skipBtn').addEventListener('click', skip);
   $('prevBtn').addEventListener('click', () => studyStep(-1));
   $('nextBtn').addEventListener('click', () => studyStep(1));
-  $('settingsBtn').addEventListener('click', () => setSheet('settings'));
+  $('settingsBtn').addEventListener('click', () => toggleSheet('settings'));
   $('closeSheet').addEventListener('click', () => setSheet(null));
-  function setClean(on) { state.clean = on; document.body.classList.toggle('clean', on); resize(); }
+  function setClean(on) { state.clean = on; document.body.classList.toggle('clean', on); if (on) { setSheet(null); setDialog(null); } resize(); }
 
   /* ---------------- language switch ---------------- */
   // /js/language.js runs the menu and puts the page's fixed text (data-i18n) in the new language; everything this
@@ -1848,7 +2086,8 @@ export async function startAtlas(settings) {
     everyName = null;
     relabelItems();
     if (review) renderReviewLabels();
-    renderSegs(); renderRail(); renderZoom(); renderPrompt(); renderStats(); renderBest(); renderSearch();
+    renderSegs(); renderRail(); renderZoom(); renderPrompt(); renderStats(); renderBest(); renderKnow(); renderSearch();
+    if (dialog === 'start') for (const b of $('startModes').querySelectorAll('button')) b.lastElementChild.textContent = t('hint_' + b.dataset.mode);
     applyVisibility();   // "Show N hidden pieces"
     if (voice.on) voiceStatus(t('voice_listening'));
     drawPlatform();
@@ -1885,6 +2124,7 @@ export async function startAtlas(settings) {
   window.addEventListener('keyup', (e) => { if (e.key === 'Control' && ctrlAlone) { ctrlAlone = false; turnView(); } });
   for (const type of ['pointerdown', 'wheel', 'blur']) window.addEventListener(type, () => { ctrlAlone = false; }, { passive: true });
   window.addEventListener('keydown', (e) => {
+    if (dialog) { if (e.key === 'Escape') { e.preventDefault(); setDialog(null); } return; }   // (Preferences or Keys is up: Esc closes it, and the atlas's keys wait)
     if (pendingConfirm) {   // while the end-test question is up, only Esc / Tab / Enter on its buttons do anything
       if (e.key === 'Escape') { e.preventDefault(); closeConfirm(false); }
       else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('confirmNo') ? $('confirmYes') : $('confirmNo')).focus(); }
@@ -1907,26 +2147,34 @@ export async function startAtlas(settings) {
       else if ((e.key.length === 1 && !(k === ' ' && onButton)) || k === 'backspace') $('answerBox').focus({ preventScroll: true });
       return;
     }
-    if (k === 'arrowright' || (k === ' ' && state.mode === 'study')) { if (state.mode === 'study') { e.preventDefault(); studyStep(1); } }
-    else if (k === 'arrowleft') { if (state.mode === 'study') { e.preventDefault(); studyStep(-1); } }
+    // (the arrow towards Next: right, or left in a language written right to left, where Next stands on the left)
+    const fwd = document.documentElement.dir === 'rtl' ? 'arrowleft' : 'arrowright', back = fwd === 'arrowleft' ? 'arrowright' : 'arrowleft';
+    if (k === fwd || (k === ' ' && state.mode === 'study')) { if (state.mode === 'study') { e.preventDefault(); studyStep(1); } }
+    else if (k === back) { if (state.mode === 'study') { e.preventDefault(); studyStep(-1); } }
     else if (k === 's') skip();
     else if (k === 'x') setXray(!state.xray);
-    else if (k === 'l' && settings.layers) setLayer(state.layer % (settings.layers === true ? 3 : settings.layers) + 1, true);   // layers: true = three, or how many
+    else if (k === 'l' && settings.layers) { setLayer(state.layer % (settings.layers === true ? 3 : settings.layers) + 1, true); sound.play('layer'); }   // layers: true = three, or how many
     else if (k === 'g' && settings.bodies) setSex(state.sex === 'M' ? 'F' : 'M', true);
     else if (own.key && own.key(k)) { /* one of the atlas's own keys */ }
     else if (k === 'b' && $('bonesBtn')) setBonesShown(!state.bones);
     else if (k === 'h') setHints(!state.hints);
+    else if (k === 'm') setSound(!soundOn(), true);
     else if (k === 'v') setVoice(!voice.on);
     else if (/^[0-9]$/.test(k)) zoomKey((Number(k) + 9) % 10);
     else if (k === 'c') setClean(!state.clean);
+    else if (e.key === '?') setDialog('keys');
     else if (k === 'r') { if (own.resetView) own.resetView(); else frameSection(); }
+    // Esc, one step at a time, in the same order in every atlas and map tool: close what is open (an explanation, a
+    // phone's sheet; in the Engine, stop it running), then clear what is selected (the piece in Explore, the name
+    // shown on a piece clicked after a round), then leave clean view, then zoom back out.
     else if (k === 'escape') {
-      const sheetOpen = /(^|\s)(sheet|view)-open(\s|$)/.test(document.body.className);
-      if (sheetOpen) setSheet(null);
+      if (helpFor) closeHelp();
+      else if (sheetOpen()) setSheet(null);
       else if (own.stop && own.stop()) { /* Esc first stops what was running */ }
-      else if (settings.escClearsSelection !== false && state.mode === 'study' && study && (study.peek || glowing.length)) clearStudySelection();   // first Esc: clear the selection
-      else if (zoomed()) { if (own.zoomOut) own.zoomOut(); else setView('all', 'both'); }                    // then zoom back out
+      else if (state.mode === 'study' && study && (study.peek || glowing.length)) clearStudySelection();
+      else if (review && callout.item) setCallout(null);
       else if (state.clean) setClean(false);
+      else if (zoomed()) { if (own.zoomOut) own.zoomOut(); else setView('all', 'both'); sound.play('zoom'); }
     }
     else if (k === 'enter' && session && session.phase === 'reveal') { clearQuizVisuals(); nextItem(); }
   });
@@ -1938,17 +2186,20 @@ export async function startAtlas(settings) {
   }
 
   /* ---------------- layout ---------------- */
-  // The 3D view is full-bleed, but the prompt, region map, dock and (desktop) panel cover parts of it.
-  // The projection is shifted so the skeleton is centred in the uncovered area and fitted to it.
+  // The 3D view is full-bleed, but the name card, the score, the region list, the view card, the buttons under the
+  // model and (desktop) the settings cover parts of it. The projection is shifted so the skeleton is centred in the
+  // uncovered area and fitted to it.
+  const FADE_TOP = 0.5;   // (how long the dark bar's fade is at the top, as a share of its length under the model)
   function measureInsets() {
     const w = window.innerWidth, h = window.innerHeight, wide = w > 900;
     const vis = (el) => el && !el.hidden && el.offsetParent !== null;
     let top = 0, bottom = 0, left = 0, right = 0;
-    const tops = ['prompt', 'stats'].concat(wide ? [] : ['rail']);
+    const under = wide && card.place === 'bottom' && vis($('prompt'));   // (Preferences: the name under the model, no card)
+    const tops = (under ? [] : ['prompt']).concat(['stats'], wide ? [] : ['rail']);
     for (const id of tops) { const el = $(id); if (vis(el)) top = Math.max(top, el.getBoundingClientRect().bottom + 6); }
-    // Study shows a few lines about the piece in the prompt; Practice and Test don't. Reserve them either way, so the
+    // Explore shows a few lines about the piece in the name card; Learn and Test don't. Reserve them either way, so the
     // body stays put when switching modes.
-    if (wide && $('pTip').hidden && $('review').hidden && vis($('prompt'))) {
+    if (wide && !under && $('pTip').hidden && $('review').hidden && vis($('prompt'))) {
       const tip = getComputedStyle($('pTip')), gap = parseFloat(getComputedStyle($('prompt')).rowGap) || 4;
       let room = Math.max(parseFloat(tip.minHeight) || 0, parseFloat(tip.lineHeight) || 18) + (parseFloat(tip.marginTop) || 0) + gap;
       // (a Name it answer line is taller than a name: it takes its extra height out of that reserve, so the body is
@@ -1956,18 +2207,51 @@ export async function startAtlas(settings) {
       if (NAME && vis($('answer'))) room = Math.max(0, room - Math.max(0, $('answer').offsetHeight - (parseFloat($('pName').style.lineHeight) || 0)));
       top += room;
     }
-    const dockBtns = [...document.querySelectorAll('.dock .btn')].filter(vis);
-    if (dockBtns.length) bottom = h - Math.min(...dockBtns.map(b => b.getBoundingClientRect().top)) + 6;
+    // (the row of buttons under the model: its room is kept in Explore too, where it has none, so the model doesn't
+    // move as the mode changes)
+    if (!state.clean) bottom = h - document.querySelector('.dock').getBoundingClientRect().top + 6;
+    else { const b = [...document.querySelectorAll('.dock .btn')].filter(vis); if (b.length) bottom = h - Math.min(...b.map(x => x.getBoundingClientRect().top)) + 6; }
+    if (under) bottom = Math.max(bottom, h - $('prompt').getBoundingClientRect().top + 6);
+    // (Gradient: the name stands on a dark bar that fades into the model. Under the model it fades in over a third of the
+    // window's height, down to the top of the name; at the top it is dark down to the foot of the name and fades out
+    // over a shorter run, so the top of the model stays clear)
+    if (card.fade) {
+      const run = Math.round(Math.min(520, Math.max(240, h * 0.36))), p = $('prompt').getBoundingClientRect(), short = Math.round(run * FADE_TOP);
+      card.fade.hidden = !vis($('prompt'));
+      card.fade.style.setProperty('--run', (under ? run : short) + 'px');
+      card.fade.style.top = under ? Math.round(p.top - run) + 'px' : '';
+      card.fade.style.height = under ? '' : Math.round(p.bottom + short) + 'px';
+    }
+    // the settings panel and the regions column, on whichever side they are (they swap in a right-to-left language)
     if (wide && !state.clean) {
-      if (vis($('panel'))) right = w - $('panel').getBoundingClientRect().left + 8;
-      for (const id of ['rail', 'viewCard']) if (vis($(id))) left = Math.max(left, $(id).getBoundingClientRect().right + 8);
+      const room = (r) => (r.left + r.right < w ? r.right + 8 : w - r.left + 8);
+      let panel = 0, side = 0, panelLeft = false;
+      if (vis($('panel'))) { const r = $('panel').getBoundingClientRect(); panelLeft = r.left + r.right < w; panel = room(r); }
+      for (const id of ['rail', 'viewCard']) if (vis($(id))) side = Math.max(side, room($(id).getBoundingClientRect()));
+      right = Math.max(right, panelLeft ? side : panel);
+      left = Math.max(left, panelLeft ? panel : side);
     }
     // a phone's keyboard, up for a Name it answer, covers the bottom of the page: the model is fitted above it
     const vv = NAME && window.visualViewport, keyboard = vv ? h - vv.height - vv.offsetTop : 0;
     if (keyboard > 120) return { w, h, top: Math.min(top, h * 0.45), bottom: Math.min(keyboard, h * 0.6), left: 0, right: 0 };
     return { w, h, top: Math.min(top, h * 0.45), bottom: Math.min(bottom, h * 0.3), left: Math.min(left, w * 0.3), right: Math.min(right, w * 0.35) };
   }
+  // Previous and Next stand outside the name card, beside it, where there is room between it and the columns either
+  // side; where there isn't (a narrower window, a bigger card), inside its edges.
+  function fitFlanks() {
+    const body = document.body; body.classList.remove('flank-in');
+    if (narrow() || state.clean) return;
+    // (the columns are on whichever side they are: they swap in a right-to-left language)
+    const c = $('prompt').getBoundingClientRect(), vis = (el) => el && !el.hidden && el.offsetParent !== null;
+    const near = ['rail', 'viewCard', 'panel'].some((id) => {
+      if (!vis($(id))) return false;
+      const r = $(id).getBoundingClientRect();
+      return (r.right <= c.left ? c.left - r.right : r.left >= c.right ? r.left - c.right : 0) < 60;
+    });
+    body.classList.toggle('flank-in', near);
+  }
   function resize() {
+    fitFlanks();
     const ins = measureInsets();
     const { w, h } = ins;
     renderer.setSize(w, h, false);
@@ -1987,6 +2271,47 @@ export async function startAtlas(settings) {
     const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { resize(); scrollRailToSelection(); }); });
     ['prompt', 'rail', 'viewCard', 'panel'].forEach(id => ro.observe($(id)));
     ro.observe(document.querySelector('.dock'));
+  }
+
+  /* ---------------- the card's size ---------------- */
+  // How big the name is, in every mode and every atlas (saved once for all of them): the Size slider in Preferences (with its place, Top or Bottom,
+  // and its style, Card or Gradient: in a card, or straight on the model on a dark bar that fades into it),
+  // 60% to 200%, of a size that already grows with the window. The card was drawn for a 1440 x 900 window and, held
+  // to the same pixels, looked small on a big monitor (a 40 px name is 4% of a laptop's height and under 3% of a
+  // 1440p screen's): 100% is the same share of the window everywhere, and no smaller than it was. The card's width
+  // and its small print grow with it, the small print half as fast. On a phone the slider does half as much.
+  {
+    const fade = document.createElement('div'); fade.className = 'card-fade';   // (Gradient: the dark bar the name stands on)
+    const apply = () => {
+      const wide = window.innerWidth > 900;
+      const fits = wide ? Math.min(2, Math.max(1, Math.min(window.innerHeight / 900, window.innerWidth / 1440))) : 1;
+      const scale = wide ? fits * card.scale : 1 + (card.scale - 1) * 0.5;
+      document.body.style.setProperty('--card-scale', scale.toFixed(3));
+      // (the card grows with the name, as far as the columns beside it leave room: the region list, the settings, and
+      // Previous and Next between them and the card)
+      document.body.style.setProperty('--card-w', Math.max(1, Math.min(scale, (window.innerWidth - 760) / 560)).toFixed(3));
+      document.body.classList.toggle('card-bottom', card.place === 'bottom');
+      document.body.classList.toggle('name-flat', card.style === 'flat');
+    };
+    const range = $('cardSize'), pct = $('cardSizeOut');
+    range.value = Math.round(card.scale * 100); pct.textContent = range.value + '%';
+    range.addEventListener('input', () => {
+      card.scale = range.value / 100; shared.set('cardScale', card.scale); pct.textContent = range.value + '%';
+      apply(); renderPrompt(); resize();
+    });
+    $('placeSeg').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]'); if (!b) return;
+      card.place = b.dataset.v; shared.set('cardPlace', card.place);
+      apply(); renderSegs(); renderPrompt(); resize();
+    });
+    $('styleSeg').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]'); if (!b) return;
+      card.style = b.dataset.v; shared.set('cardStyle', card.style);
+      apply(); renderSegs(); renderPrompt(); resize();
+    });
+    window.addEventListener('resize', () => { apply(); renderPrompt(); resize(); });
+    canvas.parentElement.after(fade); card.fade = fade;
+    apply();
   }
 
   /* ---------------- presentation ---------------- */
@@ -2083,8 +2408,17 @@ export async function startAtlas(settings) {
     const show = it && (state.mode === 'study' || !!review || (session && session.phase === 'reveal'));
     let rec = null;
     if (show) {
-      if (callout.anchorId && it.accept.has(callout.anchorId)) rec = bones.get(callout.anchorId);
-      else {   // point at whichever member is nearest the middle of the free area, preferring the side nearer the camera
+      const ready = dotPlace.done && dotPlace.itemKey === dotItemKey(it);
+      if (callout.anchorId && it.accept.has(callout.anchorId)) rec = ready || performance.now() - dotPlace.since > DOT_WAIT ? bones.get(callout.anchorId) || null : null;
+      else if (ready && dotPlace.pair && dotPlace.pair.every(isLive)) {
+        // of a left and right pair, the one it is on, until the other is clearly nearer
+        const [a, b] = dotPlace.pair, on = dotPlace.on && dotPlace.pair.includes(dotPlace.on) ? dotPlace.on : nearerOf(a, b), other = on === a ? b : a, e = dotEye();
+        rec = other.center.distanceTo(e) < DOT_SWITCH * on.center.distanceTo(e) ? other : on;
+        dotPlace.on = rec;
+      }
+      else if (ready && dotPlace.pick && it.accept.has(dotPlace.pick.id) && isLive(dotPlace.pick)) rec = dotPlace.pick;
+      else if (!ready && performance.now() - dotPlace.since < DOT_WAIT) rec = null;   // (its waypoints are being worked out: a moment)
+      else {   // the old guess: whichever member is nearest the middle of the free area, preferring the side nearer the camera
         // (seen from the side, a left and right pair project onto the same spot: the far one would be behind the near one)
         const cx = layout.left + layout.freeW / 2, cy = layout.top + layout.freeH / 2;
         let bestD = Infinity, nearest = Infinity;
@@ -2097,7 +2431,7 @@ export async function startAtlas(settings) {
       }
     }
     callout.rec = rec;
-    const p = rec ? projectPx(rec.anchor) : null;
+    const p = rec ? projectPx(dotAt(rec)) : null;
     if (!p || p.behind) { box.hidden = true; line.setAttribute('x1', 0); line.setAttribute('x2', 0); line.setAttribute('y1', 0); line.setAttribute('y2', 0); dot.setAttribute('r', 0); return; }
     box.hidden = false;
     if (settings.calloutWraps) box.style.maxWidth = Math.max(140, Math.min(560, layout.freeW - 12)) + 'px';   // long names wrap within the free area
@@ -2115,6 +2449,126 @@ export async function startAtlas(settings) {
     line.setAttribute('x1', p.x.toFixed(1)); line.setAttribute('y1', p.y.toFixed(1));
     line.setAttribute('x2', ex.toFixed(1)); line.setAttribute('y2', ey.toFixed(1));
     dot.setAttribute('cx', p.x.toFixed(1)); dot.setAttribute('cy', p.y.toFixed(1)); dot.setAttribute('r', 3.5);
+  }
+  /* Which piece the callout points at, and where its dot lands. Pranay (Nov 22): the dot shouldn't move about once it
+     is there; of a left and right pair, point at the nearer one. So when an item is shown, the engine works out, once,
+     a waypoint on each of its pieces in view (up to six, nearest first), for the view the camera is going to (where it
+     is flying, or where it is): of points spread over the piece, those with nothing in front of them from there
+     (things faded out of the way don't count; where too little is in plain sight and the piece glows through what
+     lies over it, the part under that counts too) inside the free area of the screen, and of those the one nearest all
+     the others on the screen, so it is in the middle of the part in sight, and on the piece even where that part is
+     curved. Of a left and right pair, the far one's waypoint is worked out from the mirror image of that view: it is
+     where the dot goes when the model is turned round. Each waypoint is then fixed on its piece: it rides with the
+     model as the camera flies and as the model is turned, and nothing slides or is worked out again until another
+     item is shown. The label points at: of a left and right pair, the one more in sight when it was shown (seen from
+     the front both are about as near), then whichever is clearly nearer the camera as the model is turned (the other
+     must be 12% nearer, checked every frame, so it doesn't flicker); of any other item, the piece most in sight when
+     it was shown. While the waypoints are worked out (a few milliseconds of lines of
+     sight a frame, usually within the first tenth of a second of the camera's flight) the label waits; only if they
+     took longer than 2 s would it point at the old guess. A piece with nothing in sight from that view
+     has its fixed anchor (rec.anchor, the point of its surface nearest its middle). (Before Nov 22 the dot pointed at
+     the fixed anchor of whichever piece was nearest the middle of the screen: the far one of a pair, seen from the
+     side, or the near one's anchor under a neighbour, so the label seemed to name another piece. For a few hours that
+     day it then slid to the middle of the part in sight once the camera stopped; Pranay didn't like the slide.) */
+  const dotPlace = { itemKey: '', job: null, ways: new Map(), pick: null, pair: null, on: null, since: 0, done: false, budget: 0 };   // ways: piece -> waypoint in its own space (a piece may move)
+  const DOT_POINTS = 120, DOT_POINTS_EACH = 48, DOT_MS_PER_FRAME = 10, DOT_WAIT = 2000, DOT_SWITCH = 0.88;   // points tried (one piece, several); time a frame, ms (budget: the tests' own); ms the label waits at most; how much nearer the other of a pair must be
+  function dotSamples(rec) {   // points spread evenly through the piece's mesh, in its own space, with their normals
+    if (!rec.dotPts) {
+      const pos = rec.mesh.geometry.attributes.position, nor = rec.mesh.geometry.attributes.normal, n = Math.min(DOT_POINTS, pos.count);
+      rec.dotPts = Array.from({ length: n }, (_, i) => { const k = Math.floor((i + 0.5) * pos.count / n);
+        return { p: new THREE.Vector3().fromBufferAttribute(pos, k), n: nor ? new THREE.Vector3().fromBufferAttribute(nor, k) : null }; });
+    }
+    return rec.dotPts;
+  }
+  const dotPoint = new THREE.Vector3(), dotW = new THREE.Vector3(), dotN = new THREE.Vector3(), dotQ = new THREE.Vector3(), dotNM = new THREE.Matrix3(), dotSph = new THREE.Spherical();
+  function dotAt(rec) {
+    const way = dotPlace.ways.get(rec);
+    return way ? dotPoint.copy(way).applyMatrix4(rec.mesh.matrixWorld) : rec.anchor;
+  }
+  // the camera as it will be when it gets where it is going (mirrored across x = mirrorX, for the far one of a pair)
+  function dotView(mirrorX) {
+    const cam = camera.clone(), target = fly ? fly.t1.clone() : controls.target.clone();
+    if (fly) cam.position.setFromSpherical(dotSph.set(fly.r1, fly.ph1, fly.th0 + fly.dth)).add(fly.t1);
+    if (mirrorX != null) { cam.position.x = 2 * mirrorX - cam.position.x; target.x = 2 * mirrorX - target.x; }
+    cam.lookAt(target); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    return cam;
+  }
+  // where the camera is, or where it is flying to (the label goes to the nearer one of a pair as it will be when the
+  // camera gets there, so it doesn't hop from one to the other on the way)
+  const dotEyeV = new THREE.Vector3();
+  const dotEye = () => fly ? dotEyeV.setFromSpherical(dotSph.set(fly.r1, fly.ph1, fly.th0 + fly.dth)).add(fly.t1) : camera.position;
+  const nearerOf = (a, b) => { const e = dotEye(); return a.center.distanceTo(e) <= b.center.distanceTo(e) ? a : b; };
+  const isLive = (r) => liveMeshes.includes(r.mesh);   // (drawn as far as the engine is concerned: not a piece an atlas is still sliding away)
+  function dotItemKey(it) { return (it.key || it.name) + '|' + (callout.anchorId && it.accept.has(callout.anchorId) ? callout.anchorId : ''); }
+  function placeDot(now, show) {
+    const it = callout.item;
+    if (!it || !show) { dotPlace.itemKey = ''; dotPlace.job = null; dotPlace.ways.clear(); dotPlace.done = false; return; }
+    const itemKey = dotItemKey(it);
+    if (itemKey !== dotPlace.itemKey) {
+      Object.assign(dotPlace, { itemKey, job: null, pick: null, pair: null, on: null, since: performance.now(), done: false }); dotPlace.ways.clear();
+    }
+    if (dotPlace.done) return;
+    if (own.occKey && own.occKey() === null) return;   // (pieces the atlas moves itself are moving: wait till they stop)
+    if (!dotPlace.job) {
+      const want = callout.anchorId && it.accept.has(callout.anchorId) ? bones.get(callout.anchorId) : null;
+      const members = [...it.accept].map(id => bones.get(id)).filter(r => r && isLive(r));
+      const sides = members.map(r => r.data.side).sort().join('');
+      const view = dotView();
+      let cands = want ? [want] : members.sort((a, b) => a.center.distanceTo(view.position) - b.center.distanceTo(view.position)).slice(0, 6);
+      if (!want && members.length === 2 && sides === 'LR') dotPlace.pair = members;   // (sorted: the near one first)
+      // the far one of a pair is seen from the mirror image of the view
+      const mirrorX = dotPlace.pair ? (members[0].center.x + members[1].center.x) / 2 : null;
+      const fade = new Set([...occ.recs].map(r => r.mesh).concat([...occ.ctx]));
+      // (both of a pair from the view itself, to see which is more in sight from there; the far one from the mirror image
+      // too, for its waypoint when the model is turned round)
+      const looks = cands.map(rec => ({ rec, cam: view, seen: [], through: [], mirror: false }));
+      if (dotPlace.pair) looks.push({ rec: cands[1], cam: dotView(mirrorX), seen: [], through: [], mirror: true });
+      dotPlace.job = { c: 0, i: 0, cands: looks,
+        each: cands.length > 1 ? DOT_POINTS_EACH : DOT_POINTS, blockers: liveMeshes.filter(m => !fade.has(m)) };
+    }
+    const job = dotPlace.job, until = performance.now() + (dotPlace.budget || DOT_MS_PER_FRAME);
+    for (let rays = 0; job.c < job.cands.length && (rays < 4 || performance.now() < until);) {
+      const cand = job.cands[job.c], rec = cand.rec, eye = cand.cam.position, pts = dotSamples(rec), n = Math.min(job.each, pts.length);
+      if (job.i >= n) { job.c++; job.i = 0; continue; }
+      if (job.i === 0) { rec.mesh.updateMatrixWorld(); dotNM.getNormalMatrix(rec.mesh.matrixWorld); }
+      const s = pts[Math.floor((job.i + 0.5) * pts.length / n)]; job.i++;
+      dotW.copy(s.p).applyMatrix4(rec.mesh.matrixWorld);
+      sightDir.copy(dotW).sub(eye); const dist = sightDir.length(); sightDir.normalize();
+      if (s.n && dotN.copy(s.n).applyMatrix3(dotNM).dot(sightDir) > 0.05) continue;   // (facing away: hidden by the piece itself)
+      rays++;
+      raycaster.set(eye, sightDir); raycaster.near = 0; raycaster.far = dist + 0.002;
+      // in sight: nothing in front of it (or the piece's own front). In an atlas that isn't solid the piece shown also
+      // glows through an outer layer or something much bigger round it (which would be faded when it hides most of the
+      // piece): a point under one of those is kept apart, used only when too little is in plain sight
+      const hits = raycaster.intersectObjects(job.blockers, false);
+      raycaster.far = Infinity;
+      const own = (h) => !!h && h.object === rec.mesh && h.distance > dist - 0.0015;
+      const plain = !hits[0] || own(hits[0]);
+      if (!plain && (SOLID || !own(hits.find(h => h.object === rec.mesh || !inFrontOf(rec, h))))) continue;
+      dotQ.copy(dotW).project(cand.cam);
+      const x = (dotQ.x + 1) / 2 * layout.w, y = (1 - dotQ.y) / 2 * layout.h;
+      if (dotQ.z <= 1 && x >= layout.left && x <= layout.w - layout.right && y >= layout.top && y <= layout.h - layout.bottom) (plain ? cand.seen : cand.through).push({ local: s.p, x, y });
+    }
+    if (job.c < job.cands.length) return;   // (more next frame)
+    // where too little of a piece is in plain sight (under a quarter of what shows, glowing through included), the
+    // part that glows through counts too
+    for (const cand of job.cands) if (cand.seen.length < Math.max(6, 0.25 * (cand.seen.length + cand.through.length))) cand.seen = cand.seen.concat(cand.through);
+    // each piece's waypoint: of its points in sight, the one nearest all the others on the screen
+    const middle = (seen) => { let best = null, bestD = Infinity; for (const v of seen) { let d = 0; for (const w of seen) d += Math.hypot(w.x - v.x, w.y - v.y); if (d < bestD) { best = v; bestD = d; } } return best.local.clone(); };
+    let most = null;
+    for (const cand of job.cands) {
+      if (cand.mirror || !cand.seen.length) continue;
+      dotPlace.ways.set(cand.rec, middle(cand.seen));
+      if (!most || cand.seen.length > most.seen.length) most = cand;
+    }
+    dotPlace.pick = most ? most.rec : job.cands[0] ? job.cands[0].rec : null;
+    if (dotPlace.pair) {
+      dotPlace.on = dotPlace.pick;   // (a pair starts on the one more in sight)
+      // the other one's waypoint is where it will be seen when the model is turned round: from the mirror image
+      const other = dotPlace.pair.find(r => r !== dotPlace.pick), mirrored = job.cands.find(c => c.mirror && c.rec === other);
+      if (mirrored && mirrored.seen.length) dotPlace.ways.set(other, middle(mirrored.seen));
+    }
+    dotPlace.job = null; dotPlace.done = true;
   }
   function sameSet(a, b) { if (a.size !== b.size) return false; for (const x of a) if (!b.has(x)) return false; return true; }
   // What is in front of the piece being shown is faded, so it is never buried (Study, a practice reveal, search): the
@@ -2217,6 +2671,7 @@ export async function startAtlas(settings) {
     if (session && !session.end && state.mode !== 'study' && !pendingConfirm) $('sTime').textContent = fmtTime(now - session.start);
     camera.updateMatrixWorld();
     own.frame?.();
+    placeDot(now, !!callout.item && (state.mode === 'study' || !!review || (!!session && session.phase === 'reveal')));
     updateCallout();
     if (present.on && present.labels) updateLabels(now);
     if (!SOLID) updateOccluders();
@@ -2293,8 +2748,8 @@ export async function startAtlas(settings) {
     window.__atlas = { bones: bones.size, missing, context: ctxPieces.length };
     if (location.hash === '#selftest') {
       window.__atlas.t = { THREE, bones, state, camera, controls, pickAt, applyVisibility, setSection, setXray, setMode, startSession,
-        frameSection, getSession: () => session, getStudy: () => study, setHints, setView, zoomKey, studyStep, renderPrompt, cancelFly, buildItems, countFor, layout,
-        ctxPieces, CONTEXT_CLICKABLE, projectPx, parseVoice, setVoice, voice, standardView, areaFor, setLayer, setBonesShown, UNIT, DATA, contextNote, showBones, clearAutoView: () => { autoView = ''; }, callout, occ, studyPick, scopeSphere,
+        frameSection, getSession: () => session, getStudy: () => study, getReview: () => review, setHints, setView, zoomKey, studyStep, renderPrompt, cancelFly, buildItems, countFor, layout,
+        ctxPieces, CONTEXT_CLICKABLE, projectPx, parseVoice, setVoice, voice, standardView, areaFor, setLayer, setBonesShown, UNIT, DATA, contextNote, showBones, clearAutoView: () => { autoView = ''; }, callout, dotPlace, occ, studyPick, reviewPick, scopeSphere,
         setLang: lang.set, ...(settings.bodies ? { setSex } : {}), i18n: () => ({ LANG: lang.code, t, label, viewLabel, sectionLabel }), renderSearch, hideBone: (id) => hideBone(bones.get(id)), answer, finishSession: () => finishSession(),
         ...own.handles,
         flyNow: () => { own.flyNow?.(); if (!fly) { if (own.flyNow) { controls.update(); camera.updateMatrixWorld(); } return; } controls.target.copy(fly.t1); sphNow.set(fly.r1, fly.ph1, fly.th0 + fly.dth).makeSafe(); camera.position.setFromSpherical(sphNow).add(controls.target); fly = null; controls.update(); camera.updateMatrixWorld(); } };
@@ -2309,7 +2764,27 @@ export async function startAtlas(settings) {
     if (STAGE.startInPlace && fly) { controls.target.copy(fly.t1); sphNow.set(fly.r1, fly.ph1, fly.th0 + fly.dth).makeSafe(); camera.position.setFromSpherical(sphNow).add(controls.target); fly = null; }
     $('loading').hidden = true;
     startSession();
+    renderKnow();
+    welcome();
   }
+  // A first visit (nothing saved for this atlas yet) opens on a card with the three modes, each with its one line (the
+  // atlas's own, the same the "?" beside the modes gives). Picking one starts it; closing the card leaves Explore.
+  // (Not under the tests' #selftest, which start from an empty browser every time, unless the address asks: ?welcome.)
+  function welcome() {
+    if (store.get('seen', false)) return;
+    const fresh = store.get('mode', null) === null && !Object.keys(store.get('stats', {})).length;
+    store.set('seen', true);
+    if (!fresh || state.clean || (location.hash === '#selftest' && !new URLSearchParams(location.search).has('welcome'))) return;
+    $('startName').textContent = $('toolName').textContent.replace(/\s+/g, ' ').trim();
+    for (const b of $('startModes').querySelectorAll('button')) b.lastElementChild.textContent = t('hint_' + b.dataset.mode);
+    setDialog('start');
+    $('startModes').querySelector('button').focus({ preventScroll: true });
+  }
+  $('startModes').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-mode]'); if (!b) return;
+    setDialog(null);
+    if (b.dataset.mode !== state.mode) setMode(b.dataset.mode);
+  });
   function onModelError(err) {
     console.error(err);
     $('loadMsg').textContent = SiteLanguage.bootText('model_fail');

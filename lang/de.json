@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "Automotor in 3D. Ziehen zum Drehen, scrollen oder zusammenziehen zum Zoomen, auf ein Teil klicken, um es auszuwählen.",
+		"rail_aria": "Motorsysteme",
+		"loading_name": "Motor",
+		"sub": "Lerne jedes Teil eines Motors",
+		"review_hint": "Klicke auf ein Teil, um seinen Namen zu sehen.",
+		"voice_title": "Sprachbefehle (V), nur auf Englisch. Sag ein System oder eine Ansicht, z. B. „cooling“, „take it apart“, „run the engine“ oder „whole engine“.",
+		"explode": "Zerlegen",
+		"explode_aria": "Wie weit der Motor zerlegt ist",
+		"ex_0": "Montiert",
+		"ex_1": "Deckel ab",
+		"ex_2": "Kopf ab",
+		"ex_3": "Ganz zerlegt",
+		"ex_0_title": "Der ganze Motor, wie er im Auto sitzt",
+		"ex_1_title": "Deckel, Krümmer und Anbauteile abgehoben",
+		"ex_2_title": "Dazu Zylinderkopf und Steuerkette vom Block",
+		"ex_3_title": "Jedes Teil für sich: Kolben heraus, Kurbelwelle unten, Ventile aus dem Kopf",
+		"look_front": "Vorne",
+		"look_rear": "Hinten",
+		"look_intake": "Einlass",
+		"look_exhaust": "Auslass",
+		"look_bottom": "Unten",
+		"look_front_title": "Die Vorderseite des Motors: der Riemen und hinter seinem Deckel die Steuerkette",
+		"look_rear_title": "Die Rückseite: die Seite mit dem Schwungrad",
+		"look_intake_title": "Die Einlassseite: Drosselklappe, Ansaugkrümmer und Einspritzdüsen",
+		"look_exhaust_title": "Die Auslassseite: Abgaskrümmer und Katalysator",
+		"run_speed": "Drehzahl",
+		"run_slow": "Langsam",
+		"run_medium": "Mittel",
+		"run_fast": "Schnell",
+		"run_btn": "Motor laufen lassen",
+		"run_stop": "Stopp",
+		"run_title": "Lass den Motor in Zeitlupe laufen und sieh dir die vier Takte an (G). Die Gehäuse werden zu Glas, damit die beweglichen Teile zu sehen sind.",
+		"run_study_only": "Der Motor läuft im Modus Erkunden. Wechsle zu Erkunden, um ihn anzusehen.",
+		"run_eyebrow": "Läuft · der Viertaktzyklus",
+		"run_name": "Ansaugen · Verdichten · Arbeiten · Ausstoßen",
+		"run_meta": "Zündfolge 1–3–4–2 · die Kurbelwelle dreht sich zweimal pro Zyklus, die Nockenwellen einmal · G oder Esc zum Anhalten",
+		"stroke_intake": "Ansaugen",
+		"stroke_compression": "Verdichten",
+		"stroke_power": "Arbeiten",
+		"stroke_exhaust": "Ausstoßen",
+		"stroke_intake_text": "Der Kolben geht nach unten, und die offenen Einlassventile lassen einen Nebel aus Luft und Benzin herein (blau).",
+		"stroke_compression_text": "Alle vier Ventile sind zu; der Kolben kommt hoch und presst das Gemisch auf ein Zehntel seines Volumens zusammen (violett).",
+		"stroke_power_text": "Der Funke zündet es; das brennende Gas drückt den Kolben nach unten (orange). Nur dieser Takt erzeugt Kraft.",
+		"stroke_exhaust_text": "Die Auslassventile öffnen, und der steigende Kolben schiebt das verbrannte Gas hinaus (grau). Dann beginnt alles von vorn.",
+		"xray_title": "Durch alles hindurchsehen und das Teil dahinter anklicken (X)",
+		"peel_title": "Klicke auf ein Teil, um es auszublenden und zu sehen, was dahinter liegt. Umschalt-Klick tut dasselbe.",
+		"reset_title": "Den Motor oder das gezeigte Teil neu ausrichten (R)",
+		"view_hint_narrow": "Zoom zeigt ein System; das Quiz läuft weiter. Zerlegen öffnet den Motor. Mit Röntgen tippst du ein Teil durch alles davor an.",
+		"bones": "Teile",
+		"set_names": "Wichtigste 44",
+		"set_all": "Alle 61",
+		"set_hint_names": "Die 44 Teile, von denen jeder Autofahrer schon gehört hat, vom Ventildeckel bis zur Kurbelwelle. Jedes Teil eines Satzes zählt: Klicke auf irgendeinen Kolben für „Kolben“.",
+		"set_hint_all": "Alle 61 Teile, bis zu den Lagerschalen, Pleueldeckeln, der Kettenführung und den Sensoren.",
+		"find_bone": "Teil suchen",
+		"search_ph": "z. B. Kolben, Lichtmaschine, Nocken",
+		"credit": "3D-Modell: für dieses Tool in Code gebaut, {cc}. Von @samplesize_1.",
+		"what_all": "Wechsel zu allen 61",
+		"what_names": "Wechsel zu den wichtigsten 44",
+		"thats_the_reveal": "Das ist: {name}. Klicke auf das leuchtende Teil.",
+		"show_hidden": {
+			"one": "{n} ausgeblendetes Teil zeigen",
+			"other": "{n} ausgeblendete Teile zeigen"
+		},
+		"zoom_key_title": "Taste {k}. Zeigt dieses System deckend und blendet den Rest aus.",
+		"not_in_quiz": "{area}: Dieses System gehört nicht zu diesem Quiz.",
+		"zoom_electrical": "Elektrik",
+		"zoom_bottom": "Unterteil",
+		"zoom_top": "Motoroberteil",
+		"zoom_air": "Ansaugung",
+		"zoom_exhaust": "Abgasanlage",
+		"zoom_lube": "Schmierung",
+		"zoom_cooling": "Kühlung",
+		"zoom_belt": "Riementrieb",
+		"voice_listening": "Ich höre zu … sag „cooling“, „bottom end“, „take it apart“, „run the engine“, „whole engine“",
+		"study_meta": "{i} von {n} · ← → zum Weitergehen (der Motor öffnet sich, je tiefer du gehst), auf ein Teil klicken, Esc zum Aufheben",
+		"peek_meta": "Nicht in diesem Satz: Stell Teile auf alle 61, um danach gefragt zu werden · ← → zurück zur Liste",
+		"no_bones": "Keine Teile in dieser Auswahl",
+		"reveal_eyebrow": "Hier ist es. Klicke auf das leuchtende Teil",
+		"rail_title": "Ein System nach dem anderen lernen",
+		"whole_body": "Ganzer Motor",
+		"hint_study": "Geh die Teile mit den Pfeilen von außen nach innen durch: Der Motor wird zerlegt, je tiefer du gehst. Klicke auf ein Teil, um es zu benennen, oder drück auf „Motor laufen lassen“, um ihm bei der Arbeit zuzusehen. Keine Punkte.",
+		"hint_practice": "Finde jedes Teil. Fehler kommen ein paar Fragen später wieder, bis du sie richtig hast. Der Motor öffnet sich so weit, wie jedes Teil es braucht; mit Zerlegen oder Röntgen erreichst du den Rest.",
+		"hint_test": "Jedes Teil einmal, auf Zeit, ohne Hilfe. Deine Bestleistung wird in diesem Browser gespeichert.",
+		"hints_hint_on": "Namen tragen ihre anderen gängigen Namen und einen Hinweis, z. B. „Ölwanne (Ölsumpf)“ oder „Kurbelwellenriemenscheibe (Schwingungsdämpfer)“.",
+		"hints_hint_off": "Nur Namen, z. B. „Ölwanne“ und „Kurbelwellenriemenscheibe“.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> zurück / weiter · <kbd>G</kbd> Motor laufen lassen",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> auf ein System zoomen · <kbd>[</kbd> <kbd>]</kbd> zerlegen / zusammenbauen · <kbd>Esc</kbd> Auswahl aufheben, dann herauszoomen · <kbd>V</kbd> Sprachbefehle · <kbd>H</kbd> Hinweise · <kbd>X</kbd> Röntgen · <kbd>C</kbd> klare Ansicht · <kbd>R</kbd> Ansicht zurücksetzen",
+		"toast_hints_off": "Hinweise aus: nur einfache Namen",
+		"peel_on": "Ausblenden an: Ein Klick auf ein Teil blendet es aus.",
+		"note_does": "Aufgabe:",
+		"note_where": "Lage:",
+		"note_fails": "Wenn es ausfällt:"
+	},
+	"units": {
+		"valve_cover": [
+			"Ventildeckel (Zylinderkopfhaube)",
+			"Ventildeckel"
+		],
+		"oil_cap": [
+			"Öleinfülldeckel (hier wird Öl nachgefüllt)",
+			"Öleinfülldeckel"
+		],
+		"ignition_coils": [
+			"Zündspulen (Stabzündspulen)",
+			"Zündspulen"
+		],
+		"oil_pan": [
+			"Ölwanne (Ölsumpf)",
+			"Ölwanne"
+		],
+		"drain_plug": [
+			"Ölablassschraube (Ölwannenschraube)",
+			"Ölablassschraube"
+		],
+		"throttle_body": [
+			"Drosselklappe (das Luftventil, das das Gaspedal steuert)",
+			"Drosselklappe"
+		],
+		"intake_manifold": [
+			"Ansaugkrümmer (Saugrohr)",
+			"Ansaugkrümmer"
+		],
+		"fuel_rail": [
+			"Kraftstoffverteiler (Rail; versorgt die Einspritzdüsen)",
+			"Kraftstoffverteiler"
+		],
+		"injectors": [
+			"Einspritzdüsen (Injektoren)",
+			"Einspritzdüsen"
+		],
+		"exhaust_manifold": [
+			"Abgaskrümmer (Fächerkrümmer)",
+			"Abgaskrümmer"
+		],
+		"cat": [
+			"Katalysator (Kat)",
+			"Katalysator"
+		],
+		"o2_sensor": [
+			"Lambdasonde (Sauerstoffsensor)",
+			"Lambdasonde"
+		],
+		"crank_pulley": [
+			"Kurbelwellenriemenscheibe (Schwingungsdämpfer)",
+			"Kurbelwellenriemenscheibe"
+		],
+		"belt": [
+			"Keilrippenriemen (Antriebsriemen, Nebenaggregateriemen)",
+			"Keilrippenriemen"
+		],
+		"belt_tensioner": [
+			"Riemenspanner (hält den Riemen straff)",
+			"Riemenspanner"
+		],
+		"idler_pulley": [
+			"Umlenkrolle (führt den Riemen)",
+			"Umlenkrolle"
+		],
+		"alternator": [
+			"Lichtmaschine (Generator; erzeugt den Strom)",
+			"Lichtmaschine"
+		],
+		"ac_compressor": [
+			"Klimakompressor (Pumpe der Klimaanlage)",
+			"Klimakompressor"
+		],
+		"water_pump": [
+			"Wasserpumpe (Kühlmittelpumpe)",
+			"Wasserpumpe"
+		],
+		"thermostat_housing": [
+			"Thermostatgehäuse (Kühlmittelauslass)",
+			"Thermostatgehäuse"
+		],
+		"coolant_sensor": [
+			"Kühlmitteltemperatursensor",
+			"Kühlmitteltemperatursensor"
+		],
+		"starter": [
+			"Anlasser (Starter)",
+			"Anlasser"
+		],
+		"flywheel": [
+			"Schwungrad",
+			"Schwungrad"
+		],
+		"oil_filter": [
+			"Ölfilter",
+			"Ölfilter"
+		],
+		"dipstick": [
+			"Ölmessstab (Peilstab)",
+			"Ölmessstab"
+		],
+		"oil_pressure_switch": [
+			"Öldruckschalter (Öldrucksensor)",
+			"Öldruckschalter"
+		],
+		"crank_sensor": [
+			"Kurbelwellensensor (Kurbelwellenpositionssensor)",
+			"Kurbelwellensensor"
+		],
+		"knock_sensor": [
+			"Klopfsensor (hört auf Klingeln)",
+			"Klopfsensor"
+		],
+		"cam_sensor": [
+			"Nockenwellensensor (Nockenwellenpositionssensor)",
+			"Nockenwellensensor"
+		],
+		"timing_cover": [
+			"Steuergehäusedeckel (Stirndeckel)",
+			"Steuergehäusedeckel"
+		],
+		"head": [
+			"Zylinderkopf (der Kopf)",
+			"Zylinderkopf"
+		],
+		"block": [
+			"Zylinderblock (Motorblock)",
+			"Zylinderblock"
+		],
+		"thermostat": [
+			"Thermostat",
+			"Thermostat"
+		],
+		"timing_chain": [
+			"Steuerkette",
+			"Steuerkette"
+		],
+		"cam_sprockets": [
+			"Nockenwellenräder (Nockenwellen-Kettenräder)",
+			"Nockenwellenräder"
+		],
+		"crank_sprocket": [
+			"Kurbelwellenrad (Kurbelwellen-Kettenrad)",
+			"Kurbelwellenrad"
+		],
+		"chain_tensioner": [
+			"Kettenspanner (Steuerkettenspanner)",
+			"Kettenspanner"
+		],
+		"chain_guide": [
+			"Kettenführung (Gleitschiene)",
+			"Kettenführung"
+		],
+		"intake_cam": [
+			"Einlassnockenwelle (öffnet die Einlassventile)",
+			"Einlassnockenwelle"
+		],
+		"exhaust_cam": [
+			"Auslassnockenwelle (öffnet die Auslassventile)",
+			"Auslassnockenwelle"
+		],
+		"cam_caps": [
+			"Nockenwellenlagerdeckel",
+			"Nockenwellenlagerdeckel"
+		],
+		"head_gasket": [
+			"Zylinderkopfdichtung",
+			"Zylinderkopfdichtung"
+		],
+		"oil_pump": [
+			"Ölpumpe",
+			"Ölpumpe"
+		],
+		"oil_pickup": [
+			"Ölansaugrohr (mit Ansaugsieb)",
+			"Ölansaugrohr"
+		],
+		"head_bolts": [
+			"Zylinderkopfschrauben",
+			"Zylinderkopfschrauben"
+		],
+		"spark_plugs": [
+			"Zündkerzen",
+			"Zündkerzen"
+		],
+		"tappets": [
+			"Tassenstößel (Ventilstößel)",
+			"Tassenstößel"
+		],
+		"retainers": [
+			"Ventilfederteller",
+			"Ventilfederteller"
+		],
+		"valve_springs": [
+			"Ventilfedern",
+			"Ventilfedern"
+		],
+		"intake_valves": [
+			"Einlassventile (Ansaugventile)",
+			"Einlassventile"
+		],
+		"exhaust_valves": [
+			"Auslassventile",
+			"Auslassventile"
+		],
+		"pistons": [
+			"Kolben",
+			"Kolben"
+		],
+		"comp_rings": [
+			"Verdichtungsringe (die oberen zwei Kolbenringe)",
+			"Verdichtungsringe"
+		],
+		"oil_rings": [
+			"Ölabstreifringe (der unterste Kolbenring)",
+			"Ölabstreifringe"
+		],
+		"piston_pins": [
+			"Kolbenbolzen (Kolbenzapfen)",
+			"Kolbenbolzen"
+		],
+		"rods": [
+			"Pleuel (Pleuelstangen)",
+			"Pleuel"
+		],
+		"rod_caps": [
+			"Pleuellagerdeckel (Pleueldeckel)",
+			"Pleuellagerdeckel"
+		],
+		"rod_bearings": [
+			"Pleuellager (Pleuellagerschalen)",
+			"Pleuellager"
+		],
+		"crankshaft": [
+			"Kurbelwelle",
+			"Kurbelwelle"
+		],
+		"main_bearings": [
+			"Hauptlager (Kurbelwellenlagerschalen)",
+			"Hauptlager"
+		],
+		"main_caps": [
+			"Hauptlagerdeckel",
+			"Hauptlagerdeckel"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Ventildeckel (Zylinderkopfhaube)",
+			"Ventildeckel"
+		],
+		"oil_cap": [
+			"Öleinfülldeckel (hier wird Öl nachgefüllt)",
+			"Öleinfülldeckel"
+		],
+		"ignition_coils": [
+			"Zündspulen (Stabzündspulen)",
+			"Zündspulen"
+		],
+		"oil_pan": [
+			"Ölwanne (Ölsumpf)",
+			"Ölwanne"
+		],
+		"drain_plug": [
+			"Ölablassschraube (Ölwannenschraube)",
+			"Ölablassschraube"
+		],
+		"throttle_body": [
+			"Drosselklappe (das Luftventil, das das Gaspedal steuert)",
+			"Drosselklappe"
+		],
+		"intake_manifold": [
+			"Ansaugkrümmer (Saugrohr)",
+			"Ansaugkrümmer"
+		],
+		"fuel_rail": [
+			"Kraftstoffverteiler (Rail; versorgt die Einspritzdüsen)",
+			"Kraftstoffverteiler"
+		],
+		"injectors": [
+			"Einspritzdüsen (Injektoren)",
+			"Einspritzdüsen"
+		],
+		"exhaust_manifold": [
+			"Abgaskrümmer (Fächerkrümmer)",
+			"Abgaskrümmer"
+		],
+		"cat": [
+			"Katalysator (Kat)",
+			"Katalysator"
+		],
+		"o2_sensor": [
+			"Lambdasonde (Sauerstoffsensor)",
+			"Lambdasonde"
+		],
+		"crank_pulley": [
+			"Kurbelwellenriemenscheibe (Schwingungsdämpfer)",
+			"Kurbelwellenriemenscheibe"
+		],
+		"belt": [
+			"Keilrippenriemen (Antriebsriemen, Nebenaggregateriemen)",
+			"Keilrippenriemen"
+		],
+		"belt_tensioner": [
+			"Riemenspanner (hält den Riemen straff)",
+			"Riemenspanner"
+		],
+		"idler_pulley": [
+			"Umlenkrolle (führt den Riemen)",
+			"Umlenkrolle"
+		],
+		"alternator": [
+			"Lichtmaschine (Generator; erzeugt den Strom)",
+			"Lichtmaschine"
+		],
+		"ac_compressor": [
+			"Klimakompressor (Pumpe der Klimaanlage)",
+			"Klimakompressor"
+		],
+		"water_pump": [
+			"Wasserpumpe (Kühlmittelpumpe)",
+			"Wasserpumpe"
+		],
+		"thermostat_housing": [
+			"Thermostatgehäuse (Kühlmittelauslass)",
+			"Thermostatgehäuse"
+		],
+		"coolant_sensor": [
+			"Kühlmitteltemperatursensor",
+			"Kühlmitteltemperatursensor"
+		],
+		"starter": [
+			"Anlasser (Starter)",
+			"Anlasser"
+		],
+		"flywheel": [
+			"Schwungrad",
+			"Schwungrad"
+		],
+		"oil_filter": [
+			"Ölfilter",
+			"Ölfilter"
+		],
+		"dipstick": [
+			"Ölmessstab (Peilstab)",
+			"Ölmessstab"
+		],
+		"oil_pressure_switch": [
+			"Öldruckschalter (Öldrucksensor)",
+			"Öldruckschalter"
+		],
+		"crank_sensor": [
+			"Kurbelwellensensor (Kurbelwellenpositionssensor)",
+			"Kurbelwellensensor"
+		],
+		"knock_sensor": [
+			"Klopfsensor (hört auf Klingeln)",
+			"Klopfsensor"
+		],
+		"cam_sensor": [
+			"Nockenwellensensor (Nockenwellenpositionssensor)",
+			"Nockenwellensensor"
+		],
+		"timing_cover": [
+			"Steuergehäusedeckel (Stirndeckel)",
+			"Steuergehäusedeckel"
+		],
+		"head": [
+			"Zylinderkopf (der Kopf)",
+			"Zylinderkopf"
+		],
+		"block": [
+			"Zylinderblock (Motorblock)",
+			"Zylinderblock"
+		],
+		"thermostat": [
+			"Thermostat",
+			"Thermostat"
+		],
+		"timing_chain": [
+			"Steuerkette",
+			"Steuerkette"
+		],
+		"cam_sprockets": [
+			"Nockenwellenräder (Nockenwellen-Kettenräder)",
+			"Nockenwellenräder"
+		],
+		"crank_sprocket": [
+			"Kurbelwellenrad (Kurbelwellen-Kettenrad)",
+			"Kurbelwellenrad"
+		],
+		"chain_tensioner": [
+			"Kettenspanner (Steuerkettenspanner)",
+			"Kettenspanner"
+		],
+		"chain_guide": [
+			"Kettenführung (Gleitschiene)",
+			"Kettenführung"
+		],
+		"camshafts": [
+			"Nockenwellen (Nocken)",
+			"Nockenwellen"
+		],
+		"cam_caps": [
+			"Nockenwellenlagerdeckel",
+			"Nockenwellenlagerdeckel"
+		],
+		"head_gasket": [
+			"Zylinderkopfdichtung",
+			"Zylinderkopfdichtung"
+		],
+		"oil_pump": [
+			"Ölpumpe",
+			"Ölpumpe"
+		],
+		"oil_pickup": [
+			"Ölansaugrohr (mit Ansaugsieb)",
+			"Ölansaugrohr"
+		],
+		"head_bolts": [
+			"Zylinderkopfschrauben",
+			"Zylinderkopfschrauben"
+		],
+		"spark_plugs": [
+			"Zündkerzen",
+			"Zündkerzen"
+		],
+		"tappets": [
+			"Tassenstößel (Ventilstößel)",
+			"Tassenstößel"
+		],
+		"retainers": [
+			"Ventilfederteller",
+			"Ventilfederteller"
+		],
+		"valve_springs": [
+			"Ventilfedern",
+			"Ventilfedern"
+		],
+		"intake_valves": [
+			"Einlassventile (Ansaugventile)",
+			"Einlassventile"
+		],
+		"exhaust_valves": [
+			"Auslassventile",
+			"Auslassventile"
+		],
+		"pistons": [
+			"Kolben",
+			"Kolben"
+		],
+		"piston_rings": [
+			"Kolbenringe",
+			"Kolbenringe"
+		],
+		"piston_pins": [
+			"Kolbenbolzen (Kolbenzapfen)",
+			"Kolbenbolzen"
+		],
+		"rods": [
+			"Pleuel (Pleuelstangen)",
+			"Pleuel"
+		],
+		"rod_bearings": [
+			"Pleuellager (Pleuellagerschalen)",
+			"Pleuellager"
+		],
+		"crankshaft": [
+			"Kurbelwelle",
+			"Kurbelwelle"
+		],
+		"main_bearings": [
+			"Hauptlager (Kurbelwellenlagerschalen)",
+			"Hauptlager"
+		],
+		"main_caps": [
+			"Hauptlagerdeckel",
+			"Hauptlagerdeckel"
+		]
+	},
+	"regions": {
+		"bottom": "Motorunterteil",
+		"top": "Motoroberteil",
+		"air": "Luft & Kraftstoff",
+		"exhaust": "Abgasanlage",
+		"electrical": "Zündung & Elektrik",
+		"lube": "Schmierung",
+		"cooling": "Kühlung",
+		"belt": "Riementrieb"
+	},
+	"subs": {
+		"b_block": "Block & Kurbelwelle",
+		"b_pistons": "Kolben & Pleuel",
+		"t_head": "Kopf & Deckel",
+		"t_valves": "Nocken & Ventile",
+		"t_timing": "Steuertrieb",
+		"air_all": "Luft & Kraftstoff",
+		"exhaust_all": "Abgasanlage",
+		"e_ignition": "Zündung",
+		"e_power": "Starten & Laden",
+		"e_sensors": "Sensoren",
+		"lube_all": "Schmierung",
+		"cooling_all": "Kühlung",
+		"belt_all": "Riementrieb"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Verschließt den Zylinderkopf oben dicht, damit das Öl, das über die Nockenwellen spritzt, im Motor bleibt. Rundum am Rand läuft eine Gummidichtung.",
+			"where": "Der Deckel ganz oben auf dem Motor; auf ihm sitzen die Zündspulen und der Öleinfülldeckel.",
+			"fails": "Seine Dichtung wird mit dem Alter hart, und Öl läuft an der Seite des Motors herunter: eines der häufigsten Öllecks, und eines, das sich günstig beheben lässt."
+		},
+		"oil_cap": {
+			"does": "Verschließt die Öffnung, durch die frisches Öl eingefüllt wird.",
+			"where": "Oben auf dem Ventildeckel, meist mit einem Ölkannen-Symbol oder der Viskositätsklasse des Öls gekennzeichnet.",
+			"fails": "Sitzt er lose oder fehlt er, spritzt Öl über den Motor. Ein mayonnaiseartiger Schlamm darunter kann auf viele Kurzstrecken hindeuten oder darauf, dass Kühlmittel ins Öl gelangt."
+		},
+		"ignition_coils": {
+			"does": "Transformieren die 12 Volt der Batterie auf die Zehntausende Volt, die ein Zündfunke braucht. Hier hat jede Zündkerze ihre eigene Spule, die direkt auf ihr sitzt (Stabzündspule).",
+			"where": "Vier in einer Reihe auf dem Ventildeckel, jede mit einem elektrischen Stecker.",
+			"fails": "Eine defekte Spule lässt einen Zylinder ohne Zündung: ein Zündaussetzer. Der Motor schüttelt, verliert Leistung, und die Motorkontrollleuchte blinkt."
+		},
+		"head": {
+			"does": "Schließt die Zylinder oben ab und bildet das Dach jedes Brennraums. Trägt die Ventile, Nockenwellen und Zündkerzen, mit Kanälen für die einströmende Luft, die ausströmenden Abgase, das Kühlmittel und das Öl.",
+			"where": "Das große Aluminiumgussteil zwischen Zylinderblock und Ventildeckel.",
+			"fails": "Überhitzung kann ihn verziehen oder reißen lassen, und ein verzogener Kopf kann die Zylinderkopfdichtung durchbrennen lassen."
+		},
+		"block": {
+			"does": "Der Hauptkörper des Motors. Seine vier Zylinder führen die Kolben, die Kurbelwelle dreht sich in Lagern entlang seiner Unterseite, und durch Kanäle rund um die Zylinder fließt Kühlmittel.",
+			"where": "Das größte Gussteil, mitten in allem; fast jedes andere Teil ist an ihn geschraubt.",
+			"fails": "Fällt selten aus. Starke Überhitzung oder gefrierendes Kühlmittel kann ihn reißen lassen; abgenutzte Zylinderwände führen dazu, dass der Motor Öl verbrennt."
+		},
+		"oil_pan": {
+			"does": "Fasst den Ölvorrat des Motors (hier vier bis fünf Liter) und schließt den Motor nach unten ab.",
+			"where": "Die Wanne unter dem Zylinderblock: der tiefste Teil des Motors.",
+			"fails": "Sie sitzt tief, deshalb können ein Bordstein oder Gegenstände auf der Straße sie eindellen; ihre Dichtung und die Ölablassschraube sind häufige Leckstellen."
+		},
+		"drain_plug": {
+			"does": "Wird bei jedem Ölwechsel herausgeschraubt, damit das alte Öl abläuft.",
+			"where": "Eine einzelne Schraube unten an der Seite des tiefen Teils der Ölwanne.",
+			"fails": "Zu festes Anziehen überdreht das Gewinde der Ölwanne; wird der alte Dichtring wiederverwendet, kann es tropfen."
+		},
+		"throttle_body": {
+			"does": "Ein Gehäuse mit einer Klappe (der eigentlichen Drosselklappe), die festlegt, wie viel Luft der Motor ansaugt. Ein Tritt aufs Gaspedal öffnet sie; mehr Luft, mit entsprechend mehr Kraftstoff, bedeutet mehr Leistung.",
+			"where": "Am Eingang des Ansaugkrümmers, wo die Leitung vom Luftfilter ankommt.",
+			"fails": "Um die Klappe setzt sich Ölkohle ab: ein unruhiger oder schwankender Leerlauf. Eine Reinigung behebt das meist."
+		},
+		"intake_manifold": {
+			"does": "Verteilt die angesaugte Luft gleichmäßig auf die vier Zylinder: ein Sammelbehälter (der Sammler) mit je einem Rohr (Saugrohr) zu den Einlasskanälen jedes Zylinders.",
+			"where": "Die vier gebogenen Rohre auf der Einlassseite des Zylinderkopfs.",
+			"fails": "Eine undichte Dichtung oder ein gerissener Krümmer lässt Luft herein, die das Motorsteuergerät nicht gemessen hat (Falschluft): unruhiger Leerlauf und ein Fehlercode für zu mageres Gemisch."
+		},
+		"fuel_rail": {
+			"does": "Ein Rohr, das Benzin unter Druck hält und alle vier Einspritzdüsen versorgt.",
+			"where": "Das gerade Rohr quer über den Oberseiten der Einspritzdüsen.",
+			"fails": "Fällt selbst selten aus; undichte Dichtringe der Einspritzdüsen, wo sie in den Verteiler stecken, verursachen Benzingeruch, und das ist eine Brandgefahr."
+		},
+		"injectors": {
+			"does": "Elektrisch geöffnete Düsen, die einen feinen Benzinnebel in die Luft kurz vor den Einlassventilen sprühen; jede öffnet für wenige Tausendstelsekunden. Dieser Motor spritzt in die Einlasskanäle ein; viele neuere sprühen direkt in den Zylinder (Direkteinspritzung).",
+			"where": "Eine pro Zylinder, zwischen Kraftstoffverteiler und Ansaugkrümmer.",
+			"fails": "Verstopfte oder undichte Einspritzdüsen verursachen Zündaussetzer, unrunden Motorlauf und hohen Kraftstoffverbrauch."
+		},
+		"exhaust_manifold": {
+			"does": "Sammelt das verbrannte Gas aus den vier Auslasskanälen und führt es in ein einziges Rohr.",
+			"where": "Die vier Rohre auf der Auslassseite des Zylinderkopfs: eines der heißesten Teile außen am Motor.",
+			"fails": "Durch das ständige Aufheizen und Abkühlen reißt er, oder seine Dichtung brennt durch: ein tickendes Geräusch, das bei kaltem Motor am lautesten ist."
+		},
+		"cat": {
+			"does": "Reinigt die Abgase. Innen wandelt ein Keramikwabenkörper, beschichtet mit Platin, Palladium und Rhodium, Kohlenmonoxid, unverbrannten Kraftstoff und Stickoxide in Kohlendioxid, Wasser und Stickstoff um.",
+			"where": "Der Behälter im Abgasstrang direkt hinter dem Krümmer.",
+			"fails": "Verstopft oder hört auf zu arbeiten nach Zündaussetzern oder Ölverbrennung: Leistungsverlust, Geruch nach faulen Eiern, eine nicht bestandene Abgasuntersuchung. Diebe stehlen ihn außerdem wegen seiner Edelmetalle."
+		},
+		"o2_sensor": {
+			"does": "Misst den im Abgas verbliebenen Sauerstoff, damit das Motorsteuergerät das Luft-Kraftstoff-Gemisch richtig halten kann.",
+			"where": "In den Abgasstrang geschraubt, direkt vor dem Katalysator; die meisten Autos haben eine zweite dahinter, die hier nicht gezeigt ist.",
+			"fails": "Eine träge oder tote Sonde erhöht den Verbrauch und schaltet die Motorkontrollleuchte ein."
+		},
+		"crank_pulley": {
+			"does": "Sie ist vorn an die Kurbelwelle geschraubt und treibt den Riemen an. Ein Gummiring in ihr dämpft die Drehschwingungen der Kurbelwelle: daher ihr anderer Name „Schwingungsdämpfer“.",
+			"where": "Die große Riemenscheibe unten an der Vorderseite des Motors.",
+			"fails": "Der Gummi wird mit dem Alter rissig, und der äußere Ring rutscht oder eiert: quietschender Riemen, Vibrationen, Einstellmarken, die nicht mehr übereinstimmen."
+		},
+		"belt": {
+			"does": "Ein einziger langer Rippenriemen, der die Drehung der Kurbelwelle auf Lichtmaschine, Wasserpumpe und Klimakompressor überträgt.",
+			"where": "Läuft in einer Schleife um die Riemenscheiben vorn am Motor.",
+			"fails": "Wird mit dem Alter rissig und quietscht. Reißt er, wird die Batterie nicht mehr geladen und (hier) bleibt die Wasserpumpe stehen, sodass der Motor innerhalb von Minuten überhitzt."
+		},
+		"belt_tensioner": {
+			"does": "Ein federbelasteter Arm mit einer Rolle, der auf den Riemen drückt und ihn straff hält, während er sich dehnt und verschleißt.",
+			"where": "Eine glatte Rolle an einem gefederten Arm, die auf die Rückseite des Riemens drückt.",
+			"fails": "Eine schwache Feder lässt den Riemen rutschen und quietschen; ein verschlissenes Rollenlager heult oder rumpelt."
+		},
+		"idler_pulley": {
+			"does": "Eine frei drehende Rolle, die den Riemen führt und ein langes Stück von ihm ruhig hält.",
+			"where": "Eine kleine glatte Rolle, die am oberen Trum die Rückseite des Riemens berührt.",
+			"fails": "Ihr Lager trocknet aus und heult oder rumpelt."
+		},
+		"alternator": {
+			"does": "Ein vom Riemen angetriebener Generator. Er versorgt bei laufendem Motor alles Elektrische mit Strom und lädt die Batterie wieder auf.",
+			"where": "Die Aluminiumtrommel vorn auf der Einlassseite, mit einem Band aus Kupferwicklungen um ihre Mitte.",
+			"fails": "Ladekontrollleuchte, schwächer werdendes Licht, dann eine leere Batterie."
+		},
+		"ac_compressor": {
+			"does": "Pumpt das Kältemittel durch die Klimaanlage. Eine elektromagnetische Kupplung in seiner Riemenscheibe kuppelt nur ein, wenn Kühlung gebraucht wird.",
+			"where": "Unten vorn am Motor, unter der Lichtmaschine, mit zwei Anschlüssen für Kältemittelleitungen.",
+			"fails": "Keine kalte Luft; ein festgefressener Kompressor kann den Riemen zerfetzen."
+		},
+		"water_pump": {
+			"does": "Drückt Kühlmittel durch Block und Kopf und hinaus zum Kühler. Ein Flügelrad im Inneren wird vom Riemen angetrieben.",
+			"where": "Vorn am Motor auf der Auslassseite, hinter ihrer Riemenscheibe, mit einem Schlauchstutzen.",
+			"fails": "Ihre Wellendichtung leckt (Kühlmittel tropft vorn) oder ihr Lager brummt. Bleibt sie stehen, überhitzt der Motor."
+		},
+		"thermostat_housing": {
+			"does": "Der Weg des Kühlmittels aus dem Kopf zum Kühlerschlauch; im Inneren sitzt der Thermostat.",
+			"where": "Ein kleines Winkelstück aus Aluminium mit einem Schlauchstutzen, hier hinten am Zylinderkopf.",
+			"fails": "Seine Dichtung versagt oder ein Kunststoffgehäuse reißt, und Kühlmittel läuft aus."
+		},
+		"thermostat": {
+			"does": "Ein Ventil, das von einer Wachspatrone betätigt wird. Kalt bleibt es geschlossen, damit der Motor schnell warm wird; bei etwa 90 °C schmilzt das Wachs und dehnt sich aus, drückt das Ventil auf, und Kühlmittel fließt zum Kühler.",
+			"where": "Im Thermostatgehäuse.",
+			"fails": "Hängt er geschlossen, überhitzt der Motor. Hängt er offen, wird der Motor nie richtig warm, und die Heizung bläst kühle Luft."
+		},
+		"coolant_sensor": {
+			"does": "Meldet dem Motorsteuergerät und der Temperaturanzeige im Armaturenbrett, wie heiß das Kühlmittel ist. Ein kalter Motor bekommt zusätzlichen Kraftstoff.",
+			"where": "In das Thermostatgehäuse geschraubt.",
+			"fails": "Falsche Werte führen zu schlechtem Anspringen, hohem Verbrauch oder einem Kühlerlüfter, der nie anläuft."
+		},
+		"starter": {
+			"does": "Ein kräftiger Elektromotor, der den Motor zum Starten durchdreht. Sein Magnetschalter schiebt ein kleines Zahnrad in den Zahnkranz des Schwungrads und schaltet den Elektromotor ein.",
+			"where": "Unten auf der Einlassseite hinten am Block, neben dem Schwungrad; der kleine Zylinder obendrauf ist der Magnetschalter.",
+			"fails": "Ein Klicken, aber der Motor dreht sich nicht, oder er dreht nur langsam, selbst mit einer guten Batterie."
+		},
+		"flywheel": {
+			"does": "Ein schweres Stahlrad hinten an der Kurbelwelle. Sein Schwung trägt den Motor gleichmäßig von einem Arbeitstakt zum nächsten. Der Anlasser dreht es über den Zahnkranz an seinem Rand, und die Kupplung drückt gegen seine Stirnfläche.",
+			"where": "Die große gezahnte Scheibe hinten am Motor.",
+			"fails": "Seine Reibfläche verglast oder bekommt Risse, wenn die Kupplung verschleißt; beschädigte Zähne am Zahnkranz lassen den Anlasser knirschen."
+		},
+		"oil_filter": {
+			"does": "Hält Schmutz und Metallteilchen zurück, während die Ölpumpe das gesamte Öl hindurchdrückt.",
+			"where": "Die Filterpatrone, die auf der Einlassseite an den Block geschraubt ist.",
+			"fails": "Wird bei jedem Ölwechsel ersetzt. Ein verstopfter Filter öffnet sein Bypassventil und lässt schmutziges Öl durch."
+		},
+		"dipstick": {
+			"does": "Ein Metallstreifen mit Markierungen, der bis in die Ölwanne hinunterreicht, zum Prüfen des Ölstands.",
+			"where": "Der Ringgriff (oft gelb) oben an einem dünnen Rohr.",
+			"fails": "Steckt er nicht ganz drin, entweicht Ölnebel; ein Ölstand, der immer weiter sinkt, bedeutet, dass der Motor Öl verbrennt oder verliert."
+		},
+		"oil_pressure_switch": {
+			"does": "Schaltet die rote Öldruck-Warnleuchte (das Ölkännchen) ein, wenn der Öldruck zu tief sinkt.",
+			"where": "In den Block geschraubt, nahe dem Ölfilter.",
+			"fails": "Ein defekter Schalter leckt Öl oder warnt fälschlich. Eine echte Warnung bedeutet, dass der Motor sofort abgestellt werden muss."
+		},
+		"crank_sensor": {
+			"does": "Erfasst die genaue Stellung und Drehzahl der Kurbelwelle, damit das Motorsteuergerät weiß, wann es jeden Funken und jede Einspritzdüse auslösen muss.",
+			"where": "Auf der Einlassseite des Blocks, nahe dem Schwungrad.",
+			"fails": "Der Motor geht aus oder springt nicht an: Er ist einer der wenigen Sensoren, ohne die ein Motor nicht laufen kann."
+		},
+		"knock_sensor": {
+			"does": "Ein mikrofonähnlicher Sensor, der an den Block geschraubt ist. Er hört Klopfen (Kraftstoff, der explodiert, statt gleichmäßig zu verbrennen), damit das Motorsteuergerät den Zündzeitpunkt nach spät verstellen kann.",
+			"where": "Auf der Einlassseite des Blocks, zwischen den beiden mittleren Zylindern.",
+			"fails": "Das Motorsteuergerät verstellt den Zündzeitpunkt sicherheitshalber nach spät: weniger Leistung, höherer Verbrauch."
+		},
+		"cam_sensor": {
+			"does": "Erfasst die Stellung der Nockenwelle; daran erkennt das Motorsteuergerät, in welchem Takt jeder Zylinder gerade ist.",
+			"where": "Auf dem Ventildeckel, über dem hinteren Ende der Auslassnockenwelle.",
+			"fails": "Langsames Anspringen, unrunder Motorlauf, ein Fehlercode."
+		},
+		"timing_cover": {
+			"does": "Umschließt die Steuerkette und hält ihr Öl drinnen. In ihm sitzt der Dichtring um das vordere Ende der Kurbelwelle.",
+			"where": "Der hohe Aluminiumdeckel vorn am Motor, hinter dem Riemen.",
+			"fails": "Seine Dichtung oder der Kurbelwellendichtring wird undicht, und Öl läuft vorn am Motor herunter."
+		},
+		"timing_chain": {
+			"does": "Verbindet die Kurbelwelle mit den beiden Nockenwellen, damit sie genau im Takt bleiben: Auf zwei Umdrehungen der Kurbelwelle drehen sich die Nockenwellen einmal. Viele Motoren haben stattdessen einen Zahnriemen aus Gummi.",
+			"where": "Hinter dem Steuergehäusedeckel, in einer Schleife um drei Kettenräder.",
+			"fails": "Längt sich mit dem Verschleiß und rasselt beim Kaltstart. Springt sie über Zähne oder reißt sie, öffnen die Ventile zum falschen Zeitpunkt und können auf die Kolben schlagen."
+		},
+		"cam_sprockets": {
+			"does": "Die Zahnräder vorn an den Nockenwellen, die von der Kette gedreht werden. Jedes hat doppelt so viele Zähne wie das Kurbelwellenrad, deshalb drehen sich die Nockenwellen mit halber Drehzahl.",
+			"where": "Die beiden großen Kettenräder oben an der Kette.",
+			"fails": "Abgenutzte, hakenförmige Zähne lassen die Kette überspringen."
+		},
+		"crank_sprocket": {
+			"does": "Das kleine Zahnrad vorn an der Kurbelwelle, das die Steuerkette antreibt.",
+			"where": "Unten an der Kette, halb so groß wie die Nockenwellenräder.",
+			"fails": "Verschleißt zusammen mit der Kette; wird mit ihr als Satz ersetzt."
+		},
+		"chain_tensioner": {
+			"does": "Gleicht das Durchhängen der Kette aus: Ein Druckkolben, geschoben von einer Feder und vom Öldruck, presst eine schwenkbare Schiene gegen das lose Trum der Kette.",
+			"where": "Die gebogene Schiene entlang des auslassseitigen Kettentrums und das kleine Gehäuse, das auf sie drückt.",
+			"fails": "Ein schwacher Kettenspanner lässt die Kette schlagen: ein Rasseln beim Start, bevor sich der Öldruck aufbaut."
+		},
+		"chain_guide": {
+			"does": "Eine feste Schiene mit einer gleitfähigen Kunststofffläche, die das straffe Trum der Kette ruhig hält.",
+			"where": "Entlang des einlassseitigen Kettentrums, gegenüber dem Kettenspanner.",
+			"fails": "Die Kunststofffläche schleift sich durch oder zerbricht, und die Stücke landen in der Ölwanne."
+		},
+		"camshafts": {
+			"does": "Wellen mit eiförmigen Nocken. Dreht sich eine Nockenwelle, drückt jeder Nocken ein Ventil auf und lässt es wieder schließen. Zwei Nockenwellen oben auf dem Kopf machen diesen Motor zu einem Motor mit „zwei obenliegenden Nockenwellen“ (DOHC).",
+			"where": "Sie liegen längs oben auf dem Kopf unter dem Ventildeckel; eine betätigt die Einlassventile, die andere die Auslassventile.",
+			"fails": "Ohne ausreichend Öl verschleißen die Nocken: Die Ventile öffnen weniger weit, und der Motor tickt und verliert Leistung."
+		},
+		"intake_cam": {
+			"does": "Ihre acht Nocken öffnen die Einlassventile und lassen Luft und Kraftstoff in jeden Zylinder, während sein Kolben nach unten geht.",
+			"where": "Die Nockenwelle auf der Ansaugkrümmerseite des Kopfes.",
+			"fails": "Ohne ausreichend Öl verschleißen die Nocken: Die Ventile öffnen weniger weit, und der Motor tickt und verliert Leistung."
+		},
+		"exhaust_cam": {
+			"does": "Ihre acht Nocken öffnen die Auslassventile und lassen das verbrannte Gas hinaus, während jeder Kolben nach oben geht.",
+			"where": "Die Nockenwelle auf der Abgaskrümmerseite des Kopfes.",
+			"fails": "Ohne ausreichend Öl verschleißen die Nocken: Die Ventile öffnen weniger weit, und der Motor tickt und verliert Leistung."
+		},
+		"cam_caps": {
+			"does": "Klemmen jede Nockenwelle in ihre Lager im Kopf.",
+			"where": "Die Reihe kleiner Bögen, die über jede Nockenwelle geschraubt sind.",
+			"fails": "Jeder muss wieder an seinen eigenen Platz und in der vorgeschriebenen Reihenfolge angezogen werden; ein vertauschter oder zu fest angezogener Deckel kann eine Nockenwelle festfressen oder brechen lassen."
+		},
+		"head_gasket": {
+			"does": "Dichtet die Verbindung zwischen Block und Kopf ab: Sie hält das brennende Gas in den Zylindern und Kühlmittel und Öl in ihren eigenen Kanälen.",
+			"where": "Die dünne Platte zwischen Block und Kopf, mit einem Stahlring um jeden Zylinder.",
+			"fails": "Eine „durchgebrannte“ Dichtung lässt Gas, Kühlmittel und Öl sich vermischen: weißer Rauch aus dem Auspuff, Kühlmittelverlust, milchiges Öl, Überhitzung."
+		},
+		"oil_pump": {
+			"does": "Sie wird vom vorderen Ende der Kurbelwelle angetrieben, saugt Öl aus der Wanne und drückt es unter Druck durch den Filter zu jedem Lager.",
+			"where": "Um das vordere Ende der Kurbelwelle herum, hinter der Steuerkette.",
+			"fails": "Niedriger Öldruck. Ohne Öl können Lager innerhalb von Sekunden zerstört werden."
+		},
+		"oil_pickup": {
+			"does": "Der Trinkhalm der Ölpumpe: ein Rohr, das bis zum Boden der Wanne hinunterreicht, mit einem Sieb, das grobe Teile fernhält.",
+			"where": "In der Ölwanne.",
+			"fails": "Ölschlamm kann das Sieb verstopfen, sodass die Pumpe kein Öl mehr bekommt."
+		},
+		"head_bolts": {
+			"does": "Zehn lange Schrauben, die den Kopf auf Dichtung und Block pressen, jede mit einer Kraft von mehreren Tonnen.",
+			"where": "Senkrecht durch den Kopf, zwischen den Nockenwellen.",
+			"fails": "Sie dehnen sich beim Anziehen, deshalb sind viele nur einmal verwendbar; ungleichmäßiges Anziehen kann den Kopf verziehen."
+		},
+		"spark_plugs": {
+			"does": "Erzeugen den Funken, der das Luft-Kraftstoff-Gemisch entzündet: Die Hochspannung der Spule springt über den kleinen Elektrodenabstand an der Spitze der Kerze, im Brennraum.",
+			"where": "Eine pro Zylinder, in die Mitte des Brennraumdachs geschraubt, am Grund eines tiefen Schachts.",
+			"fails": "Abgenutzte oder verrußte Kerzen verursachen Zündaussetzer und schlechtes Anspringen. Ihre Farbe zeigt, wie der Motor verbrennt."
+		},
+		"tappets": {
+			"does": "Tassen, die zwischen einem Nocken und dem Ende eines Ventils sitzen: Der Nocken drückt auf den Stößel, der Stößel auf das Ventil.",
+			"where": "Sie gleiten in Bohrungen im Kopf, einer über jedem Ventil.",
+			"fails": "Durch Verschleiß entsteht Spiel zwischen Nocken und Stößel: Der Motor tickt."
+		},
+		"retainers": {
+			"does": "Ein kleiner Teller, oben am Ventilschaft fest verriegelt, der das obere Ende der Feder hält, damit die Feder das Ventil zuziehen kann.",
+			"where": "Oben auf jeder Ventilfeder.",
+			"fails": "Löst sich einer, fällt das Ventil in den Zylinder und zerstört den Motor."
+		},
+		"valve_springs": {
+			"does": "Lassen jedes Ventil wieder zuschnappen, sobald der Nocken vorbei ist.",
+			"where": "Um jeden Ventilschaft gewunden, unter seinem Tassenstößel.",
+			"fails": "Eine schwache oder gebrochene Feder lässt das Ventil bei hoher Drehzahl flattern (zu spät schließen): ein Zündaussetzer, und das Ventil kann den Kolben treffen."
+		},
+		"intake_valves": {
+			"does": "Öffnen, um Luft und Kraftstoff in den Zylinder zu lassen, und schließen ihn dann für Verdichtung und Verbrennung dicht ab. Sie sind das größere Paar, weil Gas anzusaugen schwerer ist, als es hinauszudrücken.",
+			"where": "Zwei pro Zylinder, auf der Einlassseite jedes Brennraums.",
+			"fails": "Ölkohle am Ventil oder an seinem Sitz verhindert, dass es dicht schließt: Kompressionsverlust."
+		},
+		"exhaust_valves": {
+			"does": "Öffnen, um das verbrannte Gas hinauszulassen. Sie sind das kleinere Paar und werden glühend heiß, deshalb bestehen sie aus hitzebeständigem Stahl.",
+			"where": "Zwei pro Zylinder, auf der Auslassseite jedes Brennraums.",
+			"fails": "Ein „verbranntes“ Ventil dichtet nicht mehr: ein toter Zylinder mit niedriger Kompression."
+		},
+		"pistons": {
+			"does": "Gleiten in den Zylindern auf und ab. Brennendes Gas drückt jeden mit einer Kraft von mehreren Tonnen nach unten: Dieser Druck ist die Leistung des Motors.",
+			"where": "Die Aluminiumteile in den Zylindern; die Taschen in ihren Kolbenböden schaffen Platz für die Ventile.",
+			"fails": "Überhitzung oder Klopfen kann sie reißen oder schmelzen lassen. Abgenutzte Kolben klappern im kalten Zustand („Kolbenkippen“)."
+		},
+		"piston_rings": {
+			"does": "Federnde, geschlitzte Ringe in Nuten rund um den Kolben. Die oberen zwei dichten das Gas über dem Kolben ab; der unterste streift Öl von der Zylinderwand.",
+			"where": "Drei Ringe nahe der Oberseite jedes Kolbens.",
+			"fails": "Abgenutzte Ringe lassen Gas vorbeiblasen (Kompressionsverlust) und Öl verbrennen (blauer Rauch)."
+		},
+		"comp_rings": {
+			"does": "Die oberen zwei Ringe: Sie dichten das brennende Gas über dem Kolben ab und leiten die Wärme des Kolbens an die Zylinderwand ab.",
+			"where": "Die zwei schmalen Ringe ganz oben an jedem Kolben.",
+			"fails": "Abgenutzte Ringe lassen Gas ins Kurbelgehäuse vorbeiblasen: Verlust von Kompression und Leistung."
+		},
+		"oil_rings": {
+			"does": "Der unterste Ring: Er streift überschüssiges Öl von der Zylinderwand und leitet es durch Bohrungen im Kolben hinter ihm zurück in die Wanne.",
+			"where": "Der breitere, unterste Ring an jedem Kolben.",
+			"fails": "Ist er abgenutzt oder sitzt er fest, lässt er Öl in den Brennraum hinauf, wo es verbrennt: blauer Rauch und sinkender Ölstand."
+		},
+		"piston_pins": {
+			"does": "Ein hohler Stahlbolzen, der den Kolben gelenkig mit dem oberen Ende seines Pleuels verbindet.",
+			"where": "Quer durch jeden Kolben, durch Bohrungen in seinen Seiten knapp unter den Ringen.",
+			"fails": "Verschleiß verursacht ein leichtes doppeltes Klopfen."
+		},
+		"rods": {
+			"does": "Verbinden jeden Kolben mit der Kurbelwelle und wandeln die Auf-und-ab-Bewegung des Kolbens in die Drehung der Kurbelwelle um.",
+			"where": "Unter jedem Kolben: Das kleine Pleuelauge hält den Kolbenbolzen, und das große Pleuelauge, geteilt und mit einem angeschraubten Deckel, umschließt einen Hubzapfen.",
+			"fails": "„Pleuelabriss“: Ein Pleuel bricht oder sein Lager versagt, und das Pleuel kann ein Loch in den Block schlagen."
+		},
+		"rod_caps": {
+			"does": "Die untere Hälfte des großen Pleuelauges, um den Hubzapfen herum angeschraubt.",
+			"where": "Unter jedem Hubzapfen, von zwei Schrauben gehalten.",
+			"fails": "Jeder Deckel ist zusammen mit seinem Pleuel bearbeitet und muss wieder auf dieses, richtig herum, sonst kann das Lager versagen."
+		},
+		"rod_bearings": {
+			"does": "Dünne Schalen aus weichem Metall zwischen Pleuel und Hubzapfen. Bei laufendem Motor schwimmt der Zapfen auf einem Film aus Drucköl und berührt sie nicht.",
+			"where": "Als Hälften im großen Auge jedes Pleuels.",
+			"fails": "Ohne ausreichend Öl verschleißen sie und klopfen („Pleuellagerklopfen“), drehen sich dann im Pleuel mit und zerstören den Hubzapfen."
+		},
+		"crankshaft": {
+			"does": "Wandelt die Auf-und-ab-Bewegung der Kolben in Drehung um. Jedes Pleuel drückt auf einen außermittigen Hubzapfen (eine Kröpfung); gegenüberliegende Gegengewichte gleichen ihn aus.",
+			"where": "Längs unten im Block, in fünf Hauptlagern. Ihr vorderes Ende trägt das Steuerkettenrad und die Riemenscheibe, ihr hinteres Ende das Schwungrad.",
+			"fails": "Ohne ausreichend Öl verschleißen ihre Lagerzapfen und bekommen Riefen; selten reißt sie."
+		},
+		"main_bearings": {
+			"does": "Schalen aus weichem Lagermetall, in denen sich die Kurbelwelle dreht, schwimmend auf Drucköl.",
+			"where": "Fünf Paare: die oberen Hälften im Block, die unteren in den Hauptlagerdeckeln.",
+			"fails": "Abgenutzte Lager verursachen niedrigen Öldruck und ein tiefes Klopfen unter Last."
+		},
+		"main_caps": {
+			"does": "Fünf Eisenbögen, die von unten an den Block geschraubt werden und die Kurbelwelle in ihren Lagern halten.",
+			"where": "Unter der Kurbelwelle, von der Ölwanne verdeckt.",
+			"fails": "Jeder ist am Block zusammen mit diesem bearbeitet und muss wieder an dieselbe Stelle, richtig herum, sonst klemmt die Kurbelwelle."
+		}
+	}
+}

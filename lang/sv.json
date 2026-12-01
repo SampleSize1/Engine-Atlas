@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "Bilmotor i 3D. Dra för att vrida, scrolla eller nyp för att zooma, klicka på en del för att välja den.",
+		"rail_aria": "Motorns system",
+		"loading_name": "Motor",
+		"sub": "Lär dig varje del i en motor",
+		"review_hint": "Klicka på valfri del för att se namnet.",
+		"voice_title": "Röstkommandon (V), bara på engelska. Säg ett system eller en vy, till exempel ”cooling”, ”take it apart”, ”run the engine” eller ”whole engine”.",
+		"explode": "Ta isär",
+		"explode_aria": "Hur långt isär motorn är",
+		"ex_0": "Hopsatt",
+		"ex_1": "Kåpor av",
+		"ex_2": "Topplock av",
+		"ex_3": "Helt isär",
+		"ex_0_title": "Hela motorn, som den sitter i bilen",
+		"ex_1_title": "Kåporna, grenrören och de påskruvade delarna lyfta bort",
+		"ex_2_title": "Även topplocket och kamkedjan av från blocket",
+		"ex_3_title": "Varje del för sig: kolvarna ute, vevaxeln nere, ventilerna ute ur topplocket",
+		"look_front": "Fram",
+		"look_rear": "Bak",
+		"look_intake": "Insug",
+		"look_exhaust": "Avgas",
+		"look_bottom": "Under",
+		"look_front_title": "Motorns framsida: remmen och, bakom sin kåpa, kamkedjan",
+		"look_rear_title": "Baksidan: svänghjulsänden",
+		"look_intake_title": "Insugssidan: gasspjällhus, insugningsrör och spridare",
+		"look_exhaust_title": "Avgassidan: avgasgrenrör och katalysator",
+		"run_speed": "Hastighet",
+		"run_slow": "Långsam",
+		"run_medium": "Mellan",
+		"run_fast": "Snabb",
+		"run_btn": "Kör motorn",
+		"run_stop": "Stopp",
+		"run_title": "Kör motorn i slow motion och se de fyra takterna (G). Höljena blir glas så att de rörliga delarna syns.",
+		"run_study_only": "Motorn går i Utforska. Byt till Utforska för att se den.",
+		"run_eyebrow": "Går · fyrtaktscykeln",
+		"run_name": "Insug · Kompression · Arbete · Avgas",
+		"run_meta": "Tändföljd 1–3–4–2 · vevaxeln varvar två gånger per cykel, kamaxlarna en · G eller Esc för att stoppa",
+		"stroke_intake": "Insug",
+		"stroke_compression": "Kompression",
+		"stroke_power": "Arbete",
+		"stroke_exhaust": "Avgas",
+		"stroke_intake_text": "kolven går ner och de öppna insugningsventilerna släpper in en dimma av luft och bensin (blå).",
+		"stroke_compression_text": "alla fyra ventilerna stänger; kolven går upp och pressar ihop blandningen till en tiondel av sin volym (violett).",
+		"stroke_power_text": "gnistan tänder den; den brinnande gasen trycker ner kolven (orange). Det här är den enda takten som ger kraft.",
+		"stroke_exhaust_text": "avgasventilerna öppnar och den stigande kolven trycker ut de brända gaserna (grå). Sedan börjar allt om.",
+		"xray_title": "Se igenom allt och klicka på delen under (X)",
+		"peel_title": "Klicka på en del för att dölja den och se vad som finns bakom. Skift-klick gör samma sak.",
+		"reset_title": "Rama in motorn, eller delen som visas, igen (R)",
+		"view_hint_narrow": "Zoom visar ett system; förhöret fortsätter. Ta isär öppnar motorn. Röntgen låter dig trycka på en del genom allt framför den.",
+		"bones": "Delar",
+		"set_names": "Viktigaste 44",
+		"set_all": "Alla 61",
+		"set_hint_names": "De 44 delar varje bilförare har hört talas om, från ventilkåpan till vevaxeln. Vilken som helst i en uppsättning räknas: klicka på valfri kolv för ”Kolvar”.",
+		"set_hint_all": "Alla 61 delar, ända ner till lagerskålar, vevstaksöverfall, kedjestyrning och givare.",
+		"find_bone": "Hitta en del",
+		"search_ph": "t.ex. kolv, generator, kamaxel",
+		"credit": "3D-modell: byggd i kod för det här verktyget, {cc}. Gjord av @samplesize_1.",
+		"what_all": "Att byta till alla 61",
+		"what_names": "Att byta till de viktigaste 44",
+		"thats_the_reveal": "Det är {name}. Klicka på den lysande delen.",
+		"show_hidden": {
+			"one": "Visa {n} dold del",
+			"other": "Visa {n} dolda delar"
+		},
+		"zoom_key_title": "Tangent {k}. Visar systemet heltäckande och tonar ner resten.",
+		"not_in_quiz": "{area}: det systemet ingår inte i det här förhöret.",
+		"zoom_electrical": "El",
+		"zoom_bottom": "Nederdel",
+		"zoom_top": "Överdel",
+		"zoom_air": "Luft/bränsle",
+		"zoom_exhaust": "Avgaser",
+		"zoom_lube": "Smörjning",
+		"zoom_cooling": "Kylning",
+		"zoom_belt": "Remdrift",
+		"voice_listening": "Lyssnar… säg ”cooling”, ”bottom end”, ”take it apart”, ”run the engine”, ”whole engine”",
+		"study_meta": "{i} av {n} · ← → för att bläddra (motorn öppnas ju djupare du går), klicka på valfri del, Esc för att avmarkera",
+		"peek_meta": "Inte i den här uppsättningen: ställ Delar på alla 61 för att få frågor om den · ← → tillbaka till listan",
+		"no_bones": "Inga delar i det här urvalet",
+		"reveal_eyebrow": "Här är den. Klicka på den lysande delen",
+		"rail_title": "Studera ett system i taget",
+		"whole_body": "Hela motorn",
+		"hint_study": "Stega genom delarna med pilarna, utifrån och in: motorn tas isär ju djupare du går. Klicka på valfri del för att se namnet, eller tryck på Kör motorn för att se den arbeta. Ingen poäng.",
+		"hint_practice": "Hitta varje del. Missar kommer tillbaka några frågor senare tills du får dem rätt. Motorn öppnas så långt varje del kräver; använd Ta isär eller Röntgen för att nå resten.",
+		"hint_test": "Varje del en gång, på tid, utan hjälp. Ditt bästa resultat sparas i den här webbläsaren.",
+		"hints_hint_on": "Namnen har sina andra vanliga namn och en vink, som ”Oljetråg (sump)” eller ”Vevaxelremskiva (vibrationsdämpare)”.",
+		"hints_hint_off": "Bara namnen, som ”Oljetråg” och ”Vevaxelremskiva”.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> föregående / nästa · <kbd>G</kbd> kör motorn",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> zooma till ett system · <kbd>[</kbd> <kbd>]</kbd> ta isär / sätt ihop · <kbd>Esc</kbd> avmarkera, sedan zooma ut · <kbd>V</kbd> röst · <kbd>H</kbd> ledtrådar · <kbd>X</kbd> röntgen · <kbd>C</kbd> ren vy · <kbd>R</kbd> återställ vy",
+		"toast_hints_off": "Ledtrådar av: bara namnen",
+		"peel_on": "Dölj-läge på: ett klick på en del döljer den.",
+		"note_does": "Gör:",
+		"note_where": "Var:",
+		"note_fails": "När den går sönder:"
+	},
+	"units": {
+		"valve_cover": [
+			"Ventilkåpa (kamkåpa)",
+			"Ventilkåpa"
+		],
+		"oil_cap": [
+			"Oljepåfyllningslock (där oljan hälls i)",
+			"Oljepåfyllningslock"
+		],
+		"ignition_coils": [
+			"Tändspolar (spolpaket)",
+			"Tändspolar"
+		],
+		"oil_pan": [
+			"Oljetråg (sump)",
+			"Oljetråg"
+		],
+		"drain_plug": [
+			"Avtappningsplugg (oljeplugg)",
+			"Avtappningsplugg"
+		],
+		"throttle_body": [
+			"Gasspjällhus (luftventilen som gaspedalen styr)",
+			"Gasspjällhus"
+		],
+		"intake_manifold": [
+			"Insugningsrör (insugsgrenrör)",
+			"Insugningsrör"
+		],
+		"fuel_rail": [
+			"Bränsleskena (matar spridarna)",
+			"Bränsleskena"
+		],
+		"injectors": [
+			"Bränslespridare (insprutare)",
+			"Bränslespridare"
+		],
+		"exhaust_manifold": [
+			"Avgasgrenrör (grenrör)",
+			"Avgasgrenrör"
+		],
+		"cat": [
+			"Katalysator (katt)",
+			"Katalysator"
+		],
+		"o2_sensor": [
+			"Lambdasond (syresensor, O2-givare)",
+			"Lambdasond"
+		],
+		"crank_pulley": [
+			"Vevaxelremskiva (vibrationsdämpare)",
+			"Vevaxelremskiva"
+		],
+		"belt": [
+			"Drivrem (multirem, generatorrem)",
+			"Drivrem"
+		],
+		"belt_tensioner": [
+			"Remspännare (håller remmen sträckt)",
+			"Remspännare"
+		],
+		"idler_pulley": [
+			"Brythjul (styr remmen)",
+			"Brythjul"
+		],
+		"alternator": [
+			"Generator (gör elen)",
+			"Generator"
+		],
+		"ac_compressor": [
+			"AC-kompressor (luftkonditioneringens pump)",
+			"AC-kompressor"
+		],
+		"water_pump": [
+			"Vattenpump (kylvätskepump)",
+			"Vattenpump"
+		],
+		"thermostat_housing": [
+			"Termostathus (kylvätskeutlopp)",
+			"Termostathus"
+		],
+		"coolant_sensor": [
+			"Kylvätsketemperaturgivare",
+			"Kylvätsketemperaturgivare"
+		],
+		"starter": [
+			"Startmotor (startern)",
+			"Startmotor"
+		],
+		"flywheel": [
+			"Svänghjul",
+			"Svänghjul"
+		],
+		"oil_filter": [
+			"Oljefilter",
+			"Oljefilter"
+		],
+		"dipstick": [
+			"Oljesticka (mätsticka för oljenivån)",
+			"Oljesticka"
+		],
+		"oil_pressure_switch": [
+			"Oljetrycksgivare (oljetryckskontakt)",
+			"Oljetrycksgivare"
+		],
+		"crank_sensor": [
+			"Vevaxelgivare (varvtalsgivare)",
+			"Vevaxelgivare"
+		],
+		"knock_sensor": [
+			"Knackgivare (lyssnar efter spikning)",
+			"Knackgivare"
+		],
+		"cam_sensor": [
+			"Kamaxelgivare (fasgivare)",
+			"Kamaxelgivare"
+		],
+		"timing_cover": [
+			"Kamkedjekåpa (främre kåpa)",
+			"Kamkedjekåpa"
+		],
+		"head": [
+			"Topplock (toppen)",
+			"Topplock"
+		],
+		"block": [
+			"Cylinderblock (motorblock)",
+			"Cylinderblock"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Kamkedja",
+			"Kamkedja"
+		],
+		"cam_sprockets": [
+			"Kamdrev (kamaxeldrev)",
+			"Kamdrev"
+		],
+		"crank_sprocket": [
+			"Vevaxeldrev (vevdrev)",
+			"Vevaxeldrev"
+		],
+		"chain_tensioner": [
+			"Kamkedjespännare",
+			"Kamkedjespännare"
+		],
+		"chain_guide": [
+			"Kamkedjestyrning",
+			"Kamkedjestyrning"
+		],
+		"intake_cam": [
+			"Insugskamaxel (öppnar insugningsventilerna)",
+			"Insugskamaxel"
+		],
+		"exhaust_cam": [
+			"Avgaskamaxel (öppnar avgasventilerna)",
+			"Avgaskamaxel"
+		],
+		"cam_caps": [
+			"Kamaxellageröverfall (kamöverfall)",
+			"Kamaxellageröverfall"
+		],
+		"head_gasket": [
+			"Topplockspackning",
+			"Topplockspackning"
+		],
+		"oil_pump": [
+			"Oljepump",
+			"Oljepump"
+		],
+		"oil_pickup": [
+			"Oljeupptagningsrör (sugrör och sil)",
+			"Oljeupptagningsrör"
+		],
+		"head_bolts": [
+			"Topplocksbultar",
+			"Topplocksbultar"
+		],
+		"spark_plugs": [
+			"Tändstift",
+			"Tändstift"
+		],
+		"tappets": [
+			"Ventillyftare (koppventillyftare, kamföljare)",
+			"Ventillyftare"
+		],
+		"retainers": [
+			"Ventilfjäderbrickor",
+			"Ventilfjäderbrickor"
+		],
+		"valve_springs": [
+			"Ventilfjädrar",
+			"Ventilfjädrar"
+		],
+		"intake_valves": [
+			"Insugningsventiler (insugsventiler)",
+			"Insugningsventiler"
+		],
+		"exhaust_valves": [
+			"Avgasventiler",
+			"Avgasventiler"
+		],
+		"pistons": [
+			"Kolvar",
+			"Kolvar"
+		],
+		"comp_rings": [
+			"Kompressionsringar (de två översta kolvringarna)",
+			"Kompressionsringar"
+		],
+		"oil_rings": [
+			"Oljeringar (den nedersta kolvringen)",
+			"Oljeringar"
+		],
+		"piston_pins": [
+			"Kolvbultar (kolvtappar)",
+			"Kolvbultar"
+		],
+		"rods": [
+			"Vevstakar (vevstänger)",
+			"Vevstakar"
+		],
+		"rod_caps": [
+			"Vevstaksöverfall (storändeöverfall)",
+			"Vevstaksöverfall"
+		],
+		"rod_bearings": [
+			"Vevstakslager (storändelager)",
+			"Vevstakslager"
+		],
+		"crankshaft": [
+			"Vevaxel (veven)",
+			"Vevaxel"
+		],
+		"main_bearings": [
+			"Ramlager (vevaxellager)",
+			"Ramlager"
+		],
+		"main_caps": [
+			"Ramlageröverfall (lageröverfall)",
+			"Ramlageröverfall"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Ventilkåpa (kamkåpa)",
+			"Ventilkåpa"
+		],
+		"oil_cap": [
+			"Oljepåfyllningslock (där oljan hälls i)",
+			"Oljepåfyllningslock"
+		],
+		"ignition_coils": [
+			"Tändspolar (spolpaket)",
+			"Tändspolar"
+		],
+		"oil_pan": [
+			"Oljetråg (sump)",
+			"Oljetråg"
+		],
+		"drain_plug": [
+			"Avtappningsplugg (oljeplugg)",
+			"Avtappningsplugg"
+		],
+		"throttle_body": [
+			"Gasspjällhus (luftventilen som gaspedalen styr)",
+			"Gasspjällhus"
+		],
+		"intake_manifold": [
+			"Insugningsrör (insugsgrenrör)",
+			"Insugningsrör"
+		],
+		"fuel_rail": [
+			"Bränsleskena (matar spridarna)",
+			"Bränsleskena"
+		],
+		"injectors": [
+			"Bränslespridare (insprutare)",
+			"Bränslespridare"
+		],
+		"exhaust_manifold": [
+			"Avgasgrenrör (grenrör)",
+			"Avgasgrenrör"
+		],
+		"cat": [
+			"Katalysator (katt)",
+			"Katalysator"
+		],
+		"o2_sensor": [
+			"Lambdasond (syresensor, O2-givare)",
+			"Lambdasond"
+		],
+		"crank_pulley": [
+			"Vevaxelremskiva (vibrationsdämpare)",
+			"Vevaxelremskiva"
+		],
+		"belt": [
+			"Drivrem (multirem, generatorrem)",
+			"Drivrem"
+		],
+		"belt_tensioner": [
+			"Remspännare (håller remmen sträckt)",
+			"Remspännare"
+		],
+		"idler_pulley": [
+			"Brythjul (styr remmen)",
+			"Brythjul"
+		],
+		"alternator": [
+			"Generator (gör elen)",
+			"Generator"
+		],
+		"ac_compressor": [
+			"AC-kompressor (luftkonditioneringens pump)",
+			"AC-kompressor"
+		],
+		"water_pump": [
+			"Vattenpump (kylvätskepump)",
+			"Vattenpump"
+		],
+		"thermostat_housing": [
+			"Termostathus (kylvätskeutlopp)",
+			"Termostathus"
+		],
+		"coolant_sensor": [
+			"Kylvätsketemperaturgivare",
+			"Kylvätsketemperaturgivare"
+		],
+		"starter": [
+			"Startmotor (startern)",
+			"Startmotor"
+		],
+		"flywheel": [
+			"Svänghjul",
+			"Svänghjul"
+		],
+		"oil_filter": [
+			"Oljefilter",
+			"Oljefilter"
+		],
+		"dipstick": [
+			"Oljesticka (mätsticka för oljenivån)",
+			"Oljesticka"
+		],
+		"oil_pressure_switch": [
+			"Oljetrycksgivare (oljetryckskontakt)",
+			"Oljetrycksgivare"
+		],
+		"crank_sensor": [
+			"Vevaxelgivare (varvtalsgivare)",
+			"Vevaxelgivare"
+		],
+		"knock_sensor": [
+			"Knackgivare (lyssnar efter spikning)",
+			"Knackgivare"
+		],
+		"cam_sensor": [
+			"Kamaxelgivare (fasgivare)",
+			"Kamaxelgivare"
+		],
+		"timing_cover": [
+			"Kamkedjekåpa (främre kåpa)",
+			"Kamkedjekåpa"
+		],
+		"head": [
+			"Topplock (toppen)",
+			"Topplock"
+		],
+		"block": [
+			"Cylinderblock (motorblock)",
+			"Cylinderblock"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Kamkedja",
+			"Kamkedja"
+		],
+		"cam_sprockets": [
+			"Kamdrev (kamaxeldrev)",
+			"Kamdrev"
+		],
+		"crank_sprocket": [
+			"Vevaxeldrev (vevdrev)",
+			"Vevaxeldrev"
+		],
+		"chain_tensioner": [
+			"Kamkedjespännare",
+			"Kamkedjespännare"
+		],
+		"chain_guide": [
+			"Kamkedjestyrning",
+			"Kamkedjestyrning"
+		],
+		"camshafts": [
+			"Kamaxlar (kammar)",
+			"Kamaxlar"
+		],
+		"cam_caps": [
+			"Kamaxellageröverfall (kamöverfall)",
+			"Kamaxellageröverfall"
+		],
+		"head_gasket": [
+			"Topplockspackning",
+			"Topplockspackning"
+		],
+		"oil_pump": [
+			"Oljepump",
+			"Oljepump"
+		],
+		"oil_pickup": [
+			"Oljeupptagningsrör (sugrör och sil)",
+			"Oljeupptagningsrör"
+		],
+		"head_bolts": [
+			"Topplocksbultar",
+			"Topplocksbultar"
+		],
+		"spark_plugs": [
+			"Tändstift",
+			"Tändstift"
+		],
+		"tappets": [
+			"Ventillyftare (koppventillyftare, kamföljare)",
+			"Ventillyftare"
+		],
+		"retainers": [
+			"Ventilfjäderbrickor",
+			"Ventilfjäderbrickor"
+		],
+		"valve_springs": [
+			"Ventilfjädrar",
+			"Ventilfjädrar"
+		],
+		"intake_valves": [
+			"Insugningsventiler (insugsventiler)",
+			"Insugningsventiler"
+		],
+		"exhaust_valves": [
+			"Avgasventiler",
+			"Avgasventiler"
+		],
+		"pistons": [
+			"Kolvar",
+			"Kolvar"
+		],
+		"piston_rings": [
+			"Kolvringar",
+			"Kolvringar"
+		],
+		"piston_pins": [
+			"Kolvbultar (kolvtappar)",
+			"Kolvbultar"
+		],
+		"rods": [
+			"Vevstakar (vevstänger)",
+			"Vevstakar"
+		],
+		"rod_bearings": [
+			"Vevstakslager (storändelager)",
+			"Vevstakslager"
+		],
+		"crankshaft": [
+			"Vevaxel (veven)",
+			"Vevaxel"
+		],
+		"main_bearings": [
+			"Ramlager (vevaxellager)",
+			"Ramlager"
+		],
+		"main_caps": [
+			"Ramlageröverfall (lageröverfall)",
+			"Ramlageröverfall"
+		]
+	},
+	"regions": {
+		"bottom": "Motorns nederdel",
+		"top": "Motorns överdel",
+		"air": "Luft och bränsle",
+		"exhaust": "Avgaser",
+		"electrical": "Tändning och el",
+		"lube": "Smörjning",
+		"cooling": "Kylning",
+		"belt": "Remdrift"
+	},
+	"subs": {
+		"b_block": "Block och vevaxel",
+		"b_pistons": "Kolvar och vevstakar",
+		"t_head": "Topplock och kåpor",
+		"t_valves": "Kamaxlar och ventiler",
+		"t_timing": "Kamdrivning",
+		"air_all": "Luft och bränsle",
+		"exhaust_all": "Avgaser",
+		"e_ignition": "Tändning",
+		"e_power": "Start och laddning",
+		"e_sensors": "Givare",
+		"lube_all": "Smörjning",
+		"cooling_all": "Kylning",
+		"belt_all": "Remdrift"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Tätar topplockets ovansida så att oljan som stänker över kamaxlarna stannar kvar. En gummipackning löper runt kanten.",
+			"where": "Locket högst upp på motorn; tändspolarna och oljepåfyllningslocket sitter på det.",
+			"fails": "Packningen hårdnar med åren och läcker olja nerför motorns sida: ett av de vanligaste oljeläckagen, och billigt att åtgärda."
+		},
+		"oil_cap": {
+			"does": "Stänger hålet där ny olja hälls i.",
+			"where": "Ovanpå ventilkåpan, oftast märkt med en oljekanna eller oljans viskositetsklass.",
+			"fails": "Sitter det löst eller saknas, sprutar olja över motorn. En majonnäsliknande sörja under det kan tyda på många korta resor, eller på att kylvätska kommer in i oljan."
+		},
+		"ignition_coils": {
+			"does": "Höjer batteriets 12 volt till de tiotusentals volt som en gnista behöver. Här har varje tändstift en egen spole som sitter direkt ovanpå (direkttändning).",
+			"where": "En rad om fyra på ventilkåpan, var och en med en elektrisk kontakt.",
+			"fails": "En trasig spole gör att en cylinder inte tänder: en misständning. Motorn skakar, tappar effekt och motorlampan blinkar."
+		},
+		"head": {
+			"does": "Stänger cylindrarnas ovansida och bildar taket i varje förbränningsrum. Bär ventilerna, kamaxlarna och tändstiften, med kanaler för luften in, avgaserna ut, kylvätskan och oljan.",
+			"where": "Det stora gjutstycket i aluminium mellan cylinderblocket och ventilkåpan.",
+			"fails": "Överhettning kan få det att slå sig eller spricka, och ett skevt topplock kan få topplockspackningen att gå sönder."
+		},
+		"block": {
+			"does": "Motorns huvudkropp. Dess fyra cylindrar styr kolvarna, vevaxeln roterar i lager längs undersidan och kylvätska strömmar genom kanaler runt cylindrarna.",
+			"where": "Det största gjutstycket, mitt i allt; nästan alla andra delar är fastskruvade i det.",
+			"fails": "Går sällan sönder. Kraftig överhettning, eller kylvätska som fryser, kan spräcka det; slitna cylinderväggar gör att motorn bränner olja."
+		},
+		"oil_pan": {
+			"does": "Rymmer motorns oljeförråd (fyra till fem liter här) och stänger motorns undersida.",
+			"where": "Tråget under cylinderblocket: motorns lägsta del.",
+			"fails": "Det sitter lågt, så en trottoarkant eller skräp på vägen kan buckla till det; packningen och avtappningspluggen är vanliga läckställen."
+		},
+		"drain_plug": {
+			"does": "Skruvas ur vid varje oljebyte så att den gamla oljan kan rinna ut.",
+			"where": "En enda bult lågt på sidan av oljetrågets djupa del.",
+			"fails": "För hård åtdragning förstör gängan i tråget; återanvänds den gamla tätningsbrickan kan det droppa."
+		},
+		"throttle_body": {
+			"does": "Ett hus med ett vridbart spjäll (gasspjället) som bestämmer hur mycket luft motorn suger in. När du trycker på gaspedalen öppnas det; mer luft, med bränsle som matchar, ger mer effekt.",
+			"where": "Vid insugningsrörets mynning, där kanalen från luftfiltret ansluter.",
+			"fails": "Sotavlagringar byggs upp runt spjället: ojämn eller instabil tomgång. Rengöring brukar hjälpa."
+		},
+		"intake_manifold": {
+			"does": "Fördelar den inkommande luften lika mellan de fyra cylindrarna: en behållare (plenumkammaren) med ett rör (en kanal) till varje cylinders insugsportar.",
+			"where": "De fyra böjda rören på topplockets insugssida.",
+			"fails": "En läckande packning eller ett sprucket insugningsrör släpper in luft som motorstyrenheten inte har mätt (falskluft): ojämn tomgång och en felkod om mager blandning."
+		},
+		"fuel_rail": {
+			"does": "Ett rör som håller bensinen under tryck och matar alla fyra spridarna.",
+			"where": "Det raka röret tvärs över spridarnas ovansidor.",
+			"fails": "Går sällan sönder själv; läckande spridartätningar där spridarna möter skenan ger bensinlukt, och det är en brandrisk."
+		},
+		"injectors": {
+			"does": "Elektriskt öppnade munstycken som sprutar en fin dimma av bensin i luften strax före insugningsventilerna; var och en öppnar under några tusendels sekunder. Den här motorn sprutar in i insugsportarna; många nyare motorer sprutar direkt in i cylindern (direktinsprutning).",
+			"where": "En per cylinder, mellan bränsleskenan och insugningsröret.",
+			"fails": "Igensatta eller läckande spridare ger misständningar, ojämn gång och hög bränsleförbrukning."
+		},
+		"exhaust_manifold": {
+			"does": "Samlar de förbrända gaserna från de fyra avgasportarna och leder dem in i ett enda rör.",
+			"where": "De fyra rören på topplockets avgassida: en av de hetaste delarna på motorns utsida.",
+			"fails": "Upprepad uppvärmning och avsvalning får det att spricka eller packningen att blåsa: ett tickande ljud som hörs mest när motorn är kall."
+		},
+		"cat": {
+			"does": "Renar avgaserna. Inuti omvandlar en keramisk bikakestruktur belagd med platina, palladium och rodium kolmonoxid, oförbränt bränsle och kväveoxider till koldioxid, vatten och kväve.",
+			"where": "Burken i avgassystemet direkt efter grenröret.",
+			"fails": "Sätts igen eller slutar fungera efter misständningar eller oljeförbränning: tappad effekt, lukt av ruttna ägg, underkänd avgasmätning. Tjuvar stjäl den också för ädelmetallernas skull."
+		},
+		"o2_sensor": {
+			"does": "Mäter syret som finns kvar i avgaserna så att motorstyrenheten kan hålla luft-bränsleblandningen rätt.",
+			"where": "Inskruvad i avgassystemet strax före katalysatorn; de flesta bilar har en andra efter den, som inte visas här.",
+			"fails": "En trög eller död sond ökar bränsleförbrukningen och tänder motorlampan."
+		},
+		"crank_pulley": {
+			"does": "Den är fastskruvad i vevaxelns främre ände och driver remmen. En gummiring inuti dämpar vevaxelns vridsvängningar: därav dess andra namn, ”vibrationsdämpare”.",
+			"where": "Den stora remskivan längst ner på motorns framsida.",
+			"fails": "Gummit spricker med åren och ytterringen slirar eller vinglar: gnisslande rem, vibrationer, inställningsmärken som inte längre stämmer."
+		},
+		"belt": {
+			"does": "En enda lång räfflad rem som för över vevaxelns rotation till generatorn, vattenpumpen och AC-kompressorn.",
+			"where": "Löper i en slinga runt remskivorna på motorns framsida.",
+			"fails": "Spricker och gnisslar med åren. Går den av slutar batteriet laddas och (här) stannar vattenpumpen, så motorn överhettas inom några minuter."
+		},
+		"belt_tensioner": {
+			"does": "En fjäderbelastad arm med en remskiva som trycker på remmen för att hålla den sträckt när den töjs och slits.",
+			"where": "En slät remskiva på en fjädrande arm, som trycker mot remmens baksida.",
+			"fails": "En svag fjäder låter remmen slira och gnissla; ett slitet lager i remskivan tjuter eller mullrar."
+		},
+		"idler_pulley": {
+			"does": "En fritt roterande remskiva som styr remmens väg och stadgar en lång sträcka av den.",
+			"where": "En liten slät remskiva som ligger mot remmens baksida på dess övre sträcka.",
+			"fails": "Lagret torkar ut och tjuter eller mullrar."
+		},
+		"alternator": {
+			"does": "En generator som drivs av remmen. Den försörjer allt elektriskt medan motorn går och laddar batteriet.",
+			"where": "Aluminiumtrumman framtill, på insugssidan, med ett band av kopparlindningar runt mitten.",
+			"fails": "Laddningslampan tänds, belysningen blir svagare, sedan ett urladdat batteri."
+		},
+		"ac_compressor": {
+			"does": "Pumpar köldmediet runt i luftkonditioneringen. En elektromagnetisk koppling i remskivan kopplar bara in när det behövs kylning.",
+			"where": "Lågt på motorns framsida, under generatorn, med två anslutningar för köldmedierör.",
+			"fails": "Ingen kall luft; en kärvad kompressor kan slita sönder remmen."
+		},
+		"water_pump": {
+			"does": "Trycker kylvätska genom blocket och topplocket och ut till kylaren. Ett pumphjul inuti drivs runt av remmen.",
+			"where": "På motorns framsida, på avgassidan, bakom sin remskiva, med en slangstos.",
+			"fails": "Axeltätningen läcker (kylvätska droppar framtill) eller lagret brummar. Stannar den överhettas motorn."
+		},
+		"thermostat_housing": {
+			"does": "Kylvätskans väg ut ur topplocket till kylarslangen; termostaten sitter inuti.",
+			"where": "En liten vinkel i aluminium med en slangstos, här baktill på topplocket.",
+			"fails": "Packningen går sönder, eller ett plasthus spricker, och kylvätska läcker ut."
+		},
+		"thermostat": {
+			"does": "En ventil som styrs av en vaxkapsel. Den är stängd när motorn är kall så att den blir varm snabbt; vid ungefär 90 °C smälter vaxet och expanderar, trycker upp ventilen och låter kylvätskan flöda till kylaren.",
+			"where": "Inuti termostathuset.",
+			"fails": "Fastnar den stängd överhettas motorn. Fastnar den öppen blir motorn aldrig ordentligt varm och värmen blåser sval luft."
+		},
+		"coolant_sensor": {
+			"does": "Talar om för motorstyrenheten och temperaturmätaren på instrumentbrädan hur varm kylvätskan är. En kall motor får extra bränsle.",
+			"where": "Inskruvad i termostathuset.",
+			"fails": "Felaktiga värden ger startproblem, hög förbrukning eller en kylfläkt som aldrig startar."
+		},
+		"starter": {
+			"does": "En kraftig elmotor som drar runt motorn för att starta den. Dess solenoid skjuter in ett litet drev i svänghjulets startkrans och slår på elmotorn.",
+			"where": "Lågt på insugssidan baktill på blocket, bredvid svänghjulet; den lilla cylindern ovanpå är solenoiden.",
+			"fails": "Ett klick men motorn går inte runt, eller den går runt långsamt trots ett bra batteri."
+		},
+		"flywheel": {
+			"does": "Ett tungt stålhjul på vevaxelns bakre ände. Dess rörelseenergi bär motorn mjukt från en arbetstakt till nästa. Startmotorn vrider det via startkransen på kanten, och kopplingen trycker mot dess yta.",
+			"where": "Den stora kuggade skivan baktill på motorn.",
+			"fails": "Friktionsytan glaseras eller spricker när kopplingen slits; skadade kuggar på startkransen får startmotorn att skrapa."
+		},
+		"oil_filter": {
+			"does": "Fångar smuts och metallpartiklar när oljepumpen trycker all olja genom det.",
+			"where": "Burken som är fastskruvad på blockets insugssida.",
+			"fails": "Byts vid varje oljebyte. Ett igensatt filter öppnar sin bypassventil och släpper igenom smutsig olja."
+		},
+		"dipstick": {
+			"does": "En märkt metallremsa som når ner i oljetråget, för att kontrollera oljenivån.",
+			"where": "Ringhandtaget (ofta gult) upptill på ett tunt rör.",
+			"fails": "Är den inte helt intryckt pyser oljedimma ut; en nivå som hela tiden sjunker betyder att motorn bränner eller läcker olja."
+		},
+		"oil_pressure_switch": {
+			"does": "Tänder den röda oljetryckslampan (oljekannan) om oljetrycket blir för lågt.",
+			"where": "Inskruvad i blocket nära oljefiltret.",
+			"fails": "En trasig givare läcker olja eller ger falsk varning. En verklig varning betyder att motorn måste stängas av genast."
+		},
+		"crank_sensor": {
+			"does": "Läser vevaxelns exakta läge och varvtal, så att motorstyrenheten vet när den ska utlösa varje gnista och varje spridare.",
+			"where": "På blockets insugssida, nära svänghjulet.",
+			"fails": "Motorn stannar eller startar inte: det är en av få givare som en motor inte kan gå utan."
+		},
+		"knock_sensor": {
+			"does": "En mikrofonliknande givare som är fastskruvad i blocket. Den hör spikning (bränsle som exploderar i stället för att brinna jämnt) så att motorstyrenheten kan senarelägga gnistan.",
+			"where": "På blockets insugssida, mellan de två mittersta cylindrarna.",
+			"fails": "Motorstyrenheten senarelägger gnistan för säkerhets skull: mindre effekt, högre bränsleförbrukning."
+		},
+		"cam_sensor": {
+			"does": "Läser kamaxelns läge, vilket talar om för motorstyrenheten vilken takt varje cylinder befinner sig i.",
+			"where": "På ventilkåpan, ovanför avgaskamaxelns bakre ände.",
+			"fails": "Långsam start, ojämn gång, en felkod."
+		},
+		"timing_cover": {
+			"does": "Omsluter kamkedjan och håller dess olja inne. Tätningen runt vevaxelns främre ände sitter i den.",
+			"where": "Den höga aluminiumkåpan på motorns framsida, bakom remmen.",
+			"fails": "Dess packning eller vevaxeltätningen läcker, och olja rinner nerför motorns framsida."
+		},
+		"timing_chain": {
+			"does": "Förbinder vevaxeln med de två kamaxlarna så att de går exakt i takt: kamaxlarna roterar ett varv för varannat varv vevaxeln gör. Många motorer använder i stället en kuggad gummirem.",
+			"where": "Bakom kamkedjekåpan, i en slinga runt tre drev.",
+			"fails": "Töjs ut med slitaget och skramlar vid kallstart. Hoppar den över kuggar eller går av, öppnar ventilerna vid fel tidpunkt och kan slå i kolvarna."
+		},
+		"cam_sprockets": {
+			"does": "Kugghjulen på kamaxlarnas främre ändar, som kedjan driver runt. Vart och ett har dubbelt så många kuggar som vevaxeldrevet, så kamaxlarna roterar med halva hastigheten.",
+			"where": "De två stora dreven upptill på kedjan.",
+			"fails": "Slitna, krokformade kuggar låter kedjan hoppa."
+		},
+		"crank_sprocket": {
+			"does": "Det lilla kugghjulet på vevaxelns främre ände som driver kamkedjan.",
+			"where": "Nedtill på kedjan, hälften så stort som kamdreven.",
+			"fails": "Slits tillsammans med kedjan; de byts som en sats."
+		},
+		"chain_tensioner": {
+			"does": "Tar upp slacket i kedjan: en kolv, som trycks av en fjäder och av oljetrycket, pressar en svängbar arm mot kedjans slaka sida.",
+			"where": "Den böjda armen längs kedjans sträcka på avgassidan, och den lilla kroppen som trycker på den.",
+			"fails": "En svag spännare låter kedjan slå: ett skrammel vid start innan oljetrycket har byggts upp."
+		},
+		"chain_guide": {
+			"does": "En fast skena med en hal plastyta som stadgar kedjans spända sträcka.",
+			"where": "Längs kedjans sträcka på insugssidan, mittemot spännaren.",
+			"fails": "Plastytan slits igenom eller faller sönder, och bitarna hamnar i oljetråget."
+		},
+		"camshafts": {
+			"does": "Axlar med äggformade kammar. När en kamaxel roterar trycker varje kam upp en ventil och låter den stänga igen. Två kamaxlar ovanpå topplocket gör det här till en motor med ”dubbla överliggande kamaxlar” (DOHC).",
+			"where": "De ligger längs topplockets ovansida under ventilkåpan; den ena styr insugningsventilerna, den andra avgasventilerna.",
+			"fails": "Utan tillräckligt med olja slits kammarna ner: ventilerna öppnar mindre, och motorn tickar och tappar effekt."
+		},
+		"intake_cam": {
+			"does": "Dess åtta kammar öppnar insugningsventilerna och släpper in luft och bränsle i varje cylinder medan dess kolv går nedåt.",
+			"where": "Kamaxeln på topplockets sida mot insugningsröret.",
+			"fails": "Utan tillräckligt med olja slits kammarna ner: ventilerna öppnar mindre, och motorn tickar och tappar effekt."
+		},
+		"exhaust_cam": {
+			"does": "Dess åtta kammar öppnar avgasventilerna och släpper ut de förbrända gaserna medan varje kolv går uppåt.",
+			"where": "Kamaxeln på topplockets sida mot avgasgrenröret.",
+			"fails": "Utan tillräckligt med olja slits kammarna ner: ventilerna öppnar mindre, och motorn tickar och tappar effekt."
+		},
+		"cam_caps": {
+			"does": "Klämmer fast varje kamaxel i dess lager i topplocket.",
+			"where": "Raden av små bågar som är fastskruvade över varje kamaxel.",
+			"fails": "Varje överfall måste tillbaka på sin egen plats och dras åt i rätt ordning; ett förväxlat eller för hårt åtdraget överfall kan få en kamaxel att kärva eller gå av."
+		},
+		"head_gasket": {
+			"does": "Tätar fogen mellan block och topplock: håller de brinnande gaserna i cylindrarna, och kylvätskan och oljan i sina egna kanaler.",
+			"where": "Den tunna skivan mellan blocket och topplocket, med en stålring runt varje cylinder.",
+			"fails": "En ”blåst” packning låter gaserna, kylvätskan och oljan blandas: vit rök ur avgasröret, kylvätskeförlust, mjölkig olja, överhettning."
+		},
+		"oil_pump": {
+			"does": "Den drivs av vevaxelns främre ände, suger olja ur tråget och trycker den under tryck genom filtret till varje lager.",
+			"where": "Runt vevaxelns främre ände, bakom kamkedjan.",
+			"fails": "Lågt oljetryck. Utan olja kan lager förstöras inom några sekunder."
+		},
+		"oil_pickup": {
+			"does": "Oljepumpens sugrör: ett rör som når ner till trågets botten, med en nätsil som håller borta större skräp.",
+			"where": "Inuti oljetråget.",
+			"fails": "Slam kan sätta igen silen så att pumpen svälter."
+		},
+		"head_bolts": {
+			"does": "Tio långa bultar som klämmer fast topplocket mot packningen och blocket, var och en med en kraft på flera ton.",
+			"where": "Rakt ner genom topplocket, mellan kamaxlarna.",
+			"fails": "De töjs när de dras åt, så många är engångsbultar; ojämn åtdragning kan få topplocket att slå sig."
+		},
+		"spark_plugs": {
+			"does": "Ger gnistan som tänder luft-bränsleblandningen: spolens högspänning hoppar över det lilla elektrodavståndet i tändstiftets spets, inne i förbränningsrummet.",
+			"where": "Ett per cylinder, inskruvat mitt i förbränningsrummets tak, längst ner i en djup brunn.",
+			"fails": "Slitna eller sotiga tändstift ger misständningar och startproblem. Deras färg visar hur motorn förbränner."
+		},
+		"tappets": {
+			"does": "Koppar som sitter mellan en kam och en ventils ände: kammen trycker på lyftaren, lyftaren trycker på ventilen.",
+			"where": "De glider i lopp i topplocket, en över varje ventil.",
+			"fails": "Slitage ger ett glapp mellan kam och lyftare: motorn tickar."
+		},
+		"retainers": {
+			"does": "En liten bricka som är låst vid toppen av ventilskaftet och håller fjäderns övre ände, så att fjädern kan dra ventilen stängd.",
+			"where": "Ovanpå varje ventilfjäder.",
+			"fails": "Släpper en, faller ventilen ner i cylindern och förstör motorn."
+		},
+		"valve_springs": {
+			"does": "Smäller igen varje ventil så snart kammen har passerat.",
+			"where": "Lindade runt varje ventilskaft, under dess lyftare.",
+			"fails": "En svag eller trasig fjäder låter ventilen fladdra (stänga för sent) vid höga varvtal: en misständning, och ventilen kan slå i kolven."
+		},
+		"intake_valves": {
+			"does": "Öppnar för att släppa in luft och bränsle i cylindern och tätar den sedan för kompression och förbränning. De är det större paret, eftersom det är svårare att suga in gas än att trycka ut den.",
+			"where": "Två per cylinder, på insugssidan av varje förbränningsrum.",
+			"fails": "Sotavlagringar på ventilen eller dess säte gör att den inte tätar: förlorad kompression."
+		},
+		"exhaust_valves": {
+			"does": "Öppnar för att släppa ut de förbrända gaserna. De är det mindre paret och blir rödglödgade, så de är gjorda av värmebeständigt stål.",
+			"where": "Två per cylinder, på avgassidan av varje förbränningsrum.",
+			"fails": "En ”bränd” ventil tätar inte längre: en död cylinder med låg kompression."
+		},
+		"pistons": {
+			"does": "Glider upp och ner i cylindrarna. Brinnande gas trycker ner var och en med en kraft på flera ton: den kraften är motorns effekt.",
+			"where": "Aluminiumdelarna inuti cylindrarna; fickorna i deras toppar ger plats åt ventilerna.",
+			"fails": "Överhettning eller spikning kan få dem att spricka eller smälta. Slitna kolvar slamrar när motorn är kall (”kolvslag”)."
+		},
+		"piston_rings": {
+			"does": "Fjädrande, delade ringar i spår runt kolven. De två översta tätar gasen ovanför kolven; den nedersta skrapar bort olja från cylinderväggen.",
+			"where": "Tre ringar nära toppen av varje kolv.",
+			"fails": "Slitna ringar låter gas blåsa förbi (förlorad kompression) och olja brännas (blå rök)."
+		},
+		"comp_rings": {
+			"does": "De två översta ringarna: de tätar den brinnande gasen ovanför kolven och leder kolvens värme ut till cylinderväggen.",
+			"where": "De två smala ringarna närmast toppen av varje kolv.",
+			"fails": "Slitna ringar låter gas blåsa förbi ner i vevhuset: förlorad kompression och effekt."
+		},
+		"oil_rings": {
+			"does": "Den nedersta ringen: skrapar bort överflödig olja från cylinderväggen och för tillbaka den till tråget genom hål i kolven bakom den.",
+			"where": "Den bredare, nedersta ringen på varje kolv.",
+			"fails": "Sliten eller fastnad släpper den upp olja i förbränningsrummet där den bränns: blå rök och en sjunkande oljenivå."
+		},
+		"piston_pins": {
+			"does": "En ihålig stålbult som ledar kolven mot vevstakens övre ände.",
+			"where": "Tvärs genom varje kolv, genom hål i sidorna strax under ringarna.",
+			"fails": "Slitage ger en lätt dubbelknackning."
+		},
+		"rods": {
+			"does": "Förbinder varje kolv med vevaxeln och omvandlar kolvens upp-och-nedrörelse till vevaxelns rotation.",
+			"where": "Under varje kolv: lilländen håller kolvbulten, och storänden, delad med ett fastskruvat överfall, går runt en vevtapp.",
+			"fails": "”Vevstake genom blocket”: en vevstake går av eller dess lager havererar, och vevstaken kan slå hål på blocket."
+		},
+		"rod_caps": {
+			"does": "Den nedre halvan av vevstakens storände, fastskruvad runt vevtappen.",
+			"where": "Under varje vevtapp, hållen av två bultar.",
+			"fails": "Varje överfall är bearbetat tillsammans med sin egen vevstake och måste tillbaka på den, åt samma håll, annars kan lagret haverera."
+		},
+		"rod_bearings": {
+			"does": "Tunna skålar av mjuk metall mellan vevstaken och vevtappen. När motorn går flyter tappen på en film av trycksatt olja och rör inte vid dem.",
+			"where": "I halvor inuti varje vevstakes storände.",
+			"fails": "Utan tillräckligt med olja slits de och knackar (”vevlagerknack”), och sedan snurrar de runt i vevstaken och förstör vevtappen."
+		},
+		"crankshaft": {
+			"does": "Omvandlar kolvarnas upp-och-nedrörelse till rotation. Varje vevstake trycker på en excentrisk vevtapp (en vev); motvikter mittemot balanserar den.",
+			"where": "Längs blockets undersida, i fem ramlager. Den främre änden bär kamkedjedrevet och remskivan, den bakre svänghjulet.",
+			"fails": "Utan tillräckligt med olja slits lagertapparna och blir repiga; i sällsynta fall spricker den."
+		},
+		"main_bearings": {
+			"does": "Skålar av mjuk lagermetall som vevaxeln roterar i, flytande på trycksatt olja.",
+			"where": "Fem par: de övre halvorna i blocket, de nedre i ramlageröverfallen.",
+			"fails": "Slitna lager ger lågt oljetryck och en djup knackning under belastning."
+		},
+		"main_caps": {
+			"does": "Fem järnbågar som skruvas fast underifrån i blocket och håller vevaxeln i dess lager.",
+			"where": "Under vevaxeln, dolda av oljetråget.",
+			"fails": "Varje överfall är bearbetat på plats tillsammans med blocket och måste tillbaka på samma ställe, åt samma håll, annars kärvar vevaxeln."
+		}
+	}
+}

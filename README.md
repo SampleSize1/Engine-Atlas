@@ -10,14 +10,15 @@ Learn the parts of a car engine on a 3D model you can take apart: the block, cra
 
 - A generic 2-litre four-cylinder petrol engine with 61 kinds of part: the 44 every driver has heard of (Main), or all of them down to the bearing shells and sensors (All). Any one of a set counts: click any piston for "Pistons"
 - **Take apart**: the engine comes apart in straight lines, in three stages (covers and bolt-on parts off, head and timing chain off, everything apart); a slider for anything in between
-- **Study**: step through the parts outside in, the engine opening as you go deeper; each part says what it does, where it is and what happens when it fails
+- **Explore**: step through the parts outside in, the engine opening as you go deeper; each part says what it does, where it is and what happens when it fails
 - **Run engine**: the housings turn to glass and the crankshaft turns; pistons, rods, valves, camshafts, chain and pulleys all move, the gas above each piston is coloured by stroke, and a label over each cylinder names its stroke
-- **Practice**: find each part; the engine opens as far as each needs, misses come back until you get them right
+- **Learn**: find each part; the engine opens as far as each needs, a miss comes back a few questions later, and once more after that
 - **Test**: every part once, timed, no help, with your best score saved
-- **Name it**: Practice and Test can also ask the other way round. One piece is shown on its own and you type its name: clues in Practice (its length, its first letter, then the name), close spellings count. Wide screens start on it, phones on Find it; the Questions switch in Settings changes it
+- **Name it**: Learn and Test can also ask the other way round. One piece is shown on its own and you type its name: in Learn a name that is new to you is shown to copy and comes back with less help each time (its first letter and length, then its length, then nothing), and close spellings count. Wide screens start on it, phones on Find it; the Questions switch in Settings changes it
 - Zoom to one system (bottom end, top end, air & fuel, exhaust, ignition & electrical, lubrication, cooling, belt drive) and the rest fades; look from the front, rear, intake side, exhaust side, top or bottom
 - Hints on or off: names with their other common names ("Oil pan (sump)", "Crankshaft pulley (harmonic balancer)") or plain names
 - X-ray and peel modes reach a part behind another; voice commands ("cooling", "take it apart", "run the engine", "whole engine") in Chrome, Edge and Safari
+- In English, German, Spanish, French, Italian, Dutch, Portuguese, Polish, Russian, Ukrainian, Japanese, Korean, Chinese (simplified and traditional), Turkish, Vietnamese, Indonesian and Swedish (the part names and the page; the study notes stay English); voice commands are English
 - Progress and best scores stay in your browser: no account, nothing is sent anywhere
 
 ## Run it yourself
@@ -42,6 +43,7 @@ Then open http://localhost:8000.
 | `atlas-engine/atlas.css` | The styles, shared by all the 3D atlases on [samplesize1.com](https://samplesize1.com/tools/) |
 | `atlas-engine/three-bundle.js` | [three.js](https://threejs.org/) r169, bundled into one file |
 | `progress.js` | Saves progress in the browser (localStorage) |
+| `sound.js` | The sounds (right and wrong answers, the end of a round…), made in the browser with Web Audio: no sound files |
 
 ## The model
 

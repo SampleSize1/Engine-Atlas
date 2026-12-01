@@ -4,7 +4,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f14">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://samplesize1.com/tools/engine-atlas/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Engine Atlas">
 <meta property="og:description" content="Learn the parts of a car engine on a 3D model you can take apart: block, crankshaft, pistons, valves, camshafts, timing chain, fuel, ignition, oil and cooling. Watch the four-stroke cycle run in slow motion, then study, practice and test yourself. Free, by SampleSize_1.">
@@ -16,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="./shell/shell.css">
 <link rel="stylesheet" href="./atlas-engine/atlas.css">
 <!-- Languages for the tools on this site (picking one, the menu, saving the choice) -->
 <script src="language.js"></script>
@@ -67,9 +67,12 @@ body.clean #strokes { display: block; }
       </a>
       <div class="mark" id="toolName">ENGINE <span>ATLAS</span> <i class="beta" title="Still being tested: tell me what breaks">Beta</i></div>
     </div>
+    <div class="sub" data-i18n="sub">Learn every part of an engine</div>
   </div>
 
   <div class="prompt" id="prompt" aria-live="polite">
+    <button class="flank prev" id="prevBtn" type="button" aria-label="Previous" data-i18n-aria="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="flank next" id="nextBtn" type="button" aria-label="Next" data-i18n-aria="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="eyebrow" id="pEyebrow" data-i18n="loading_eyebrow">Loading</div>
     <div class="pname" id="pName" data-i18n="loading_name">Engine</div>
     <!-- Name it questions: the answer is typed here, in the name's place -->
@@ -83,15 +86,25 @@ body.clean #strokes { display: block; }
     <div class="pmeta" id="pMeta">&nbsp;</div>
     <div class="ptip" id="pTip" hidden></div>
     <div class="pbar" id="pBarWrap"><i id="pBar"></i></div>
+    <!-- The result of a round, in the name's place (the engine fills it in): the model stays in view, coloured by how it went -->
+    <span class="pill" id="rBest" data-i18n="result_best" hidden>New best</span>
     <div class="review" id="review" hidden>
-      <div class="legend">
-        <span class="key ok"><i></i><b id="rOk">0</b> <span id="rOkLabel">correct</span></span>
-        <span class="key bad"><i></i><b id="rBad">0</b> <span id="rBadLabel">missed</span></span>
+      <div class="res-main">
+        <div class="res-score"><b id="rScore">0</b><span id="rTotal">/ 0</span></div>
+        <div class="res-tiles">
+          <div><b id="rTime">0:00</b><span data-i18n="stat_time">Time</span></div>
+          <div><b id="rAcc">0%</b><span data-i18n="stat_acc">Accuracy</span></div>
+          <div><b id="rStreak">0</b><span data-i18n="stat_streak">Streak</span></div>
+        </div>
       </div>
-      <p class="rhint" data-i18n="review_hint">Click any part to see its name.</p>
-      <div class="row ractions">
+      <div class="res-actions">
         <button class="btn primary" id="rAgain" type="button" data-i18n="go_again">Go again</button>
         <button class="btn" id="rPractice" type="button" data-i18n="practise_misses">Practise the misses</button>
+      </div>
+      <div class="res-foot">
+        <span class="key ok"><i></i><b id="rOk">0</b> <span id="rOkLabel">correct</span></span>
+        <span class="key bad"><i></i><b id="rBad">0</b> <span id="rBadLabel">missed</span></span>
+        <span class="rhint" data-i18n="review_hint">Click any part to see its name.</span>
       </div>
     </div>
   </div>
@@ -105,8 +118,8 @@ body.clean #strokes { display: block; }
   <div class="leftcol">
     <nav class="rail" id="rail" aria-label="Engine systems" data-i18n-aria="rail_aria"></nav>
 
-    <!-- One place for everything that changes the viewpoint. Always open on desktop so the 1–0 keys are visible;
-         on phones it is a sheet opened from the View button. -->
+    <!-- One place for everything that changes the viewpoint, and for finding a piece by name. Always open on a
+         desktop, so the 1–0 keys are in view; on phones it is a sheet opened from the View button. -->
     <section class="viewcard" id="viewCard" aria-label="View" data-i18n-aria="view">
       <div class="vc-head">
         <h3 data-i18n="view">View</h3>
@@ -133,11 +146,7 @@ body.clean #strokes { display: block; }
       <div class="vc-sec">
         <h4 data-i18n="look_from">Look from</h4>
         <div class="views">
-          <button class="btn" type="button" data-view="front" data-i18n="look_front" data-i18n-title="look_front_title">Front</button>
-          <button class="btn" type="button" data-view="intake" data-i18n="look_intake" data-i18n-title="look_intake_title">Intake</button>
           <button class="btn" type="button" data-view="top" data-i18n="look_top">Top</button>
-          <button class="btn" type="button" data-view="rear" data-i18n="look_rear" data-i18n-title="look_rear_title">Rear</button>
-          <button class="btn" type="button" data-view="exhaust" data-i18n="look_exhaust" data-i18n-title="look_exhaust_title">Exhaust</button>
           <button class="btn" type="button" data-view="bottom" data-i18n="look_bottom">Bottom</button>
         </div>
       </div>
@@ -153,8 +162,14 @@ body.clean #strokes { display: block; }
         <button class="btn" id="xrayBtn" type="button" aria-pressed="false" title="See through everything and click the part underneath (X)" data-i18n="xray" data-i18n-title="xray_title">X-ray</button>
         <button class="btn" id="peelBtn" type="button" aria-pressed="false" title="Click a part to hide it and see what is behind it. Shift-click does the same." data-i18n="peel" data-i18n-title="peel_title">Peel mode</button>
         <button class="btn" id="runBtn" type="button" aria-pressed="false" title="Run the engine in slow motion and watch the four strokes (G)" data-i18n="run_btn" data-i18n-title="run_title">Run engine</button>
-        <button class="btn" id="resetBtn" type="button" title="Re-frame the current zoom (R)" data-i18n="reset" data-i18n-title="reset_title">Reset view</button>
+        <button class="btn" id="resetBtn" type="button" data-i18n="reset" title="Re-frame the current zoom (R)" data-i18n-title="reset_title">Reset view</button>
         <button class="btn" id="unhideBtn" type="button" hidden>Show hidden</button>
+      </div>
+      <!-- Finding a piece by name (Explore) -->
+      <div class="vc-sec" id="searchBox">
+        <h4 data-i18n="find_bone">Find a part</h4>
+        <input id="search" type="search" placeholder="e.g. piston, alternator, cam" data-i18n-ph="search_ph" autocomplete="off">
+        <ul class="results-list" id="searchList"></ul>
       </div>
       <p class="hint narrow-only" data-i18n="view_hint_narrow">Zoom shows one system; the quiz carries on. Take apart opens the engine up. X-ray lets you tap a part through anything in front.</p>
     </section>
@@ -162,8 +177,10 @@ body.clean #strokes { display: block; }
 
   <aside class="panel" id="panel" aria-label="Settings" data-i18n-aria="panel_aria">
     <button class="btn close-sheet" id="closeSheet" type="button" data-i18n="done">Done</button>
+    <!-- The same rows in the same order in every mode, so nothing moves: a row that doesn't apply is greyed out.
+         What each row does is behind its "?" (the engine fills it in). -->
     <section id="langBox">
-      <h3><label for="langSel" data-i18n="lang_title">Language</label></h3>
+      <div class="sec-h"><h3><label for="langSel" data-i18n="lang_title">Language</label></h3></div>
       <span class="lang-pick">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>
         <select id="langSel"></select>
@@ -171,68 +188,61 @@ body.clean #strokes { display: block; }
       <p class="hint" id="langNote" style="margin-top:7px" hidden></p>
     </section>
     <section>
-      <h3 data-i18n="mode">Mode</h3>
+      <div class="sec-h"><h3 data-i18n="mode">Mode</h3><button class="help" type="button" data-help="mode" aria-label="What this does" data-i18n-aria="help_aria">i</button></div>
       <div class="seg" id="modeSeg">
-        <button type="button" data-v="study" data-i18n="mode_study">Study</button>
-        <button type="button" data-v="practice" data-i18n="mode_practice">Practice</button>
+        <button type="button" data-v="study" data-i18n="mode_study">Explore</button>
+        <button type="button" data-v="practice" data-i18n="mode_practice">Learn</button>
         <button type="button" data-v="test" data-i18n="mode_test">Test</button>
       </div>
-      <p class="hint" id="modeHint" style="margin-top:7px"></p>
     </section>
-    <section id="quizBox" hidden>
-      <h3 data-i18n="quiz">Questions</h3>
+    <section id="quizBox">
+      <div class="sec-h"><h3 data-i18n="quiz">Questions</h3><button class="help" type="button" data-help="quiz" aria-label="What this does" data-i18n-aria="help_aria">i</button></div>
       <div class="seg" id="quizSeg">
         <button type="button" data-v="find" data-i18n="quiz_find">Find it</button>
         <button type="button" data-v="name" data-i18n="quiz_name">Name it</button>
       </div>
     </section>
     <section>
-      <h3 data-i18n="bones">Parts</h3>
+      <div class="sec-h"><h3 data-i18n="bones">Parts</h3><button class="help" type="button" data-help="set" aria-label="What this does" data-i18n-aria="help_aria">i</button></div>
       <div class="seg" id="setSeg">
         <button type="button" data-v="names" data-i18n="set_names">Main</button>
         <button type="button" data-v="all" data-i18n="set_all">All</button>
       </div>
-      <p class="hint" id="setHint" style="margin-top:7px"></p>
     </section>
-    <section>
-      <h3 data-i18n="hints">Hints</h3>
-      <div class="seg" id="hintSeg">
-        <button type="button" data-v="on" data-i18n="hints_on">Hints on</button>
-        <button type="button" data-v="off" data-i18n="hints_off">Hints off</button>
-      </div>
-      <p class="hint" style="margin-top:7px" id="hintHint"></p>
-    </section>
-    <section id="notesBox">
-      <div class="seg" id="notesSeg">
-        <button type="button" data-v="on" data-i18n="notes_on">Notes on</button>
-        <button type="button" data-v="off" data-i18n="notes_off">Notes off</button>
+    <section class="sw">
+      <div class="sec-h"><h3 data-i18n="hints">Hints</h3><button class="help" type="button" data-help="hints" aria-label="What this does" data-i18n-aria="help_aria">i</button>
+        <div class="seg" id="hintSeg"><button type="button" data-v="on" data-i18n="on">On</button><button type="button" data-v="off" data-i18n="off">Off</button></div>
       </div>
     </section>
-    <section id="searchBox" hidden>
-      <h3 data-i18n="find_bone">Find a part</h3>
-      <input id="search" type="search" placeholder="e.g. piston, alternator, cam" data-i18n-ph="search_ph" autocomplete="off">
-      <ul class="results-list" id="searchList"></ul>
+    <section class="sw" id="notesBox">
+      <div class="sec-h"><h3 data-i18n="notes_title">Notes</h3><button class="help" type="button" data-help="notes" aria-label="What this does" data-i18n-aria="help_aria">i</button>
+        <div class="seg" id="notesSeg"><button type="button" data-v="on" data-i18n="on">On</button><button type="button" data-v="off" data-i18n="off">Off</button></div>
+      </div>
     </section>
     <section>
-      <div class="best" id="best"></div>
-      <div class="row" style="margin-top:8px">
+      <div class="row">
         <button class="btn primary" id="restartBtn" type="button" data-i18n="restart">Restart</button>
         <button class="btn" id="cleanBtn" type="button" data-i18n="clean">Clean view</button>
       </div>
-      <p class="hint" id="keysHint" style="margin-top:8px"></p>
+      <div class="best" id="best"></div>
+      <div class="know" id="know"></div>
     </section>
+    <div class="panel-foot">
+      <button class="linkbtn" id="prefsBtn" type="button" data-i18n="prefs">Preferences</button>
+      <button class="linkbtn wide-only" id="keysBtn" type="button" data-i18n="keys_title">Keys</button>
+    </div>
     <p class="credit" id="credit" data-i18n-html="credit">
       3D model: built in code for this tool, <a data-i18n-link="cc" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Made by @samplesize_1.
     </p>
   </aside>
 
   <div class="dock">
-    <button class="btn" id="prevBtn" type="button" data-i18n="prev">← Previous</button>
-    <button class="btn" id="nextBtn" type="button" data-i18n="next">Next →</button>
-    <button class="btn" id="skipBtn" type="button">Show me</button>
-    <button class="btn" id="viewBtn" type="button" aria-controls="viewCard">View</button>
-    <button class="btn" id="settingsBtn" type="button" data-i18n="settings">Settings</button>
-    <button class="btn" id="cleanExit" type="button" data-i18n="exit_clean">Exit clean view</button>
+    <div class="dock-row">
+      <button class="btn" id="skipBtn" type="button">Show me</button>
+      <button class="btn" id="viewBtn" type="button" aria-controls="viewCard" data-i18n="view">View</button>
+      <button class="btn" id="settingsBtn" type="button" aria-controls="panel" data-i18n="settings">Settings</button>
+      <button class="btn" id="cleanExit" type="button" data-i18n="exit_clean">Exit clean view</button>
+    </div>
   </div>
 </div>
 
@@ -249,6 +259,46 @@ body.clean #strokes { display: block; }
   </div>
 </div>
 
+<!-- Preferences: set once, kept in this browser. The name card's size and place hold for every atlas, the sound
+     for every tool on the site. -->
+<div class="overlay" id="prefs" hidden role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
+  <div class="card dlg">
+    <div class="dlg-head"><h2 id="prefsTitle" data-i18n="prefs">Preferences</h2><button class="card-x" id="prefsClose" type="button" aria-label="Close" data-i18n-aria="card_close">×</button></div>
+    <section>
+      <h3 data-i18n="card_title">Name card</h3>
+      <label class="card-row"><span data-i18n="card_size">Size</span><input id="cardSize" type="range" min="60" max="200" step="5" value="100"><output id="cardSizeOut">100%</output></label>
+      <div class="card-row wide-only" id="placeRow"><span data-i18n="card_place">Place</span><div class="seg" id="placeSeg"><button type="button" data-v="top" data-i18n="card_top">Top</button><button type="button" data-v="bottom" data-i18n="card_bottom">Bottom</button></div></div>
+      <div class="card-row" id="styleRow"><span data-i18n="card_style">Style</span><div class="seg" id="styleSeg"><button type="button" data-v="card" data-i18n="card_card">Card</button><button type="button" data-v="flat" data-i18n="card_flat">Gradient</button></div></div>
+    </section>
+    <section id="soundBox">
+      <div class="card-row"><span data-i18n="sound_title">Sound</span><div class="seg" id="soundSeg"><button type="button" data-v="on" data-i18n="on">On</button><button type="button" data-v="off" data-i18n="off">Off</button></div></div>
+    </section>
+  </div>
+</div>
+
+<!-- The keys, for the mode in use (the engine fills the list in) -->
+<div class="overlay" id="keys" hidden role="dialog" aria-modal="true" aria-labelledby="keysTitle">
+  <div class="card dlg">
+    <div class="dlg-head"><h2 id="keysTitle" data-i18n="keys_title">Keys</h2><button class="card-x" id="keysClose" type="button" aria-label="Close" data-i18n-aria="card_close">×</button></div>
+    <ul class="keys-list" id="keysList"></ul>
+  </div>
+</div>
+
+<!-- First visit: the three modes, one line each (the engine fills the lines in and shows it once) -->
+<div class="overlay" id="start" hidden role="dialog" aria-modal="true" aria-labelledby="startTitle">
+  <div class="card dlg start">
+    <div class="dlg-head"><div class="eyebrow" id="startName"></div><button class="card-x" id="startClose" type="button" aria-label="Close" data-i18n-aria="card_close">×</button></div>
+    <h2 id="startTitle" data-i18n="start_q">What would you like to do?</h2>
+    <div class="start-modes" id="startModes">
+      <button type="button" data-mode="study"><b data-i18n="mode_study">Explore</b><span></span></button>
+      <button type="button" data-mode="practice"><b data-i18n="mode_practice">Learn</b><span></span></button>
+      <button type="button" data-mode="test"><b data-i18n="mode_test">Test</b><span></span></button>
+    </div>
+    <p class="hint" data-i18n="start_foot">You can switch at any time.</p>
+  </div>
+</div>
+
+
 <div class="overlay" id="loading">
   <div class="card">
     <h2>Engine Atlas</h2>
@@ -259,6 +309,8 @@ body.clean #strokes { display: block; }
 
 <!-- Saved progress (scores, settings) for the tools on this site: stays in this browser -->
 <script src="progress.js"></script>
+<!-- The site's sounds, made in the browser: on or off for every tool (the Sound switch, or M) -->
+<script src="sound.js"></script>
 
 <script type="importmap">
 { "imports": {
@@ -272,10 +324,35 @@ body.clean #strokes { display: block; }
    on the site, then the browser's, then English. Picked before the app runs, so the loading card is in it too. */
 SiteLanguage.start({
   tool: 'engine-atlas',
-  langs: ['en'],
+  langs: ['en', 'de', 'es', 'fr', 'it', 'nl', 'pt', 'pl', 'ru', 'uk', 'ja', 'ko', 'zh', 'zht', 'tr', 'vi', 'id', 'sv', 'el', 'hu', 'hi', 'ar', 'fa', 'he', 'bn', 'ur'],
   legacy: ['engineatlas.lang'],   // where the choice was saved before the site-wide helper
   // start-up text, shown before the atlas's code runs ({err} is filled in)
-  boot: {"en": {"loading": "Loading the 3D engine…", "start_fail": "Engine Atlas couldn’t start ({err}). Try reloading. If it keeps happening in this browser only, an extension or privacy setting is probably blocking part of the page.", "engine_fail": "The 3D graphics code didn’t load. A content blocker, DNS filter or strict privacy setting may be blocking this page’s scripts.", "webgl_fail": "This browser has 3D graphics (WebGL) switched off or unavailable, so the model can’t be drawn. In Firefox, check that webgl.disabled is false in about:config and that hardware acceleration is on.", "model_fail": "The engine model didn’t load. Check your connection and reload the page.", "unknown": "unknown error"}},
+  boot: {"en": {"loading": "Loading the 3D engine…", "start_fail": "Engine Atlas couldn’t start ({err}). Try reloading. If it keeps happening in this browser only, an extension or privacy setting is probably blocking part of the page.", "engine_fail": "The 3D graphics code didn’t load. A content blocker, DNS filter or strict privacy setting may be blocking this page’s scripts.", "webgl_fail": "This browser has 3D graphics (WebGL) switched off or unavailable, so the model can’t be drawn. In Firefox, check that webgl.disabled is false in about:config and that hardware acceleration is on.", "model_fail": "The engine model didn’t load. Check your connection and reload the page.", "unknown": "unknown error"},
+    "de": {"loading": "Der 3D-Motor wird geladen …", "start_fail": "Engine Atlas konnte nicht starten ({err}). Lade die Seite neu. Wenn es nur in diesem Browser immer wieder passiert, blockiert wahrscheinlich eine Erweiterung oder Datenschutzeinstellung einen Teil der Seite.", "engine_fail": "Der 3D-Grafikcode wurde nicht geladen. Ein Inhaltsblocker, DNS-Filter oder eine strenge Datenschutzeinstellung blockiert vielleicht die Skripte dieser Seite.", "webgl_fail": "In diesem Browser ist 3D-Grafik (WebGL) ausgeschaltet oder nicht verfügbar, daher kann das Modell nicht gezeichnet werden. Prüfe in Firefox, ob webgl.disabled in about:config auf false steht und die Hardwarebeschleunigung an ist.", "model_fail": "Das Motormodell wurde nicht geladen. Prüfe deine Verbindung und lade die Seite neu.", "unknown": "unbekannter Fehler"},
+    "es": {"loading": "Cargando el motor en 3D…", "start_fail": "Engine Atlas no pudo arrancar ({err}). Prueba a recargar. Si solo pasa una y otra vez en este navegador, probablemente una extensión o un ajuste de privacidad bloquea parte de la página.", "engine_fail": "El código de gráficos 3D no se cargó. Puede que un bloqueador de contenido, un filtro DNS o un ajuste de privacidad estricto esté bloqueando los scripts de esta página.", "webgl_fail": "Este navegador tiene los gráficos 3D (WebGL) desactivados o no disponibles, así que no se puede dibujar el modelo. En Firefox, comprueba que webgl.disabled sea false en about:config y que la aceleración por hardware esté activada.", "model_fail": "El modelo del motor no se cargó. Comprueba tu conexión y recarga la página.", "unknown": "error desconocido"},
+    "fr": {"loading": "Chargement du moteur en 3D…", "start_fail": "Engine Atlas n’a pas pu démarrer ({err}). Essaie de recharger. Si ça se reproduit seulement dans ce navigateur, une extension ou un réglage de confidentialité bloque sans doute une partie de la page.", "engine_fail": "Le code graphique 3D ne s’est pas chargé. Un bloqueur de contenu, un filtre DNS ou un réglage de confidentialité strict bloque peut-être les scripts de cette page.", "webgl_fail": "Ce navigateur a les graphismes 3D (WebGL) désactivés ou indisponibles, donc le modèle ne peut pas être dessiné. Dans Firefox, vérifie que webgl.disabled vaut false dans about:config et que l’accélération matérielle est activée.", "model_fail": "Le modèle du moteur ne s’est pas chargé. Vérifie ta connexion et recharge la page.", "unknown": "erreur inconnue"},
+    "it": {"loading": "Caricamento del motore in 3D…", "start_fail": "Engine Atlas non è riuscito ad avviarsi ({err}). Prova a ricaricare. Se succede di nuovo solo in questo browser, probabilmente un’estensione o un’impostazione della privacy blocca parte della pagina.", "engine_fail": "Il codice della grafica 3D non si è caricato. Un blocco dei contenuti, un filtro DNS o un’impostazione della privacy rigida potrebbe bloccare gli script di questa pagina.", "webgl_fail": "In questo browser la grafica 3D (WebGL) è disattivata o non disponibile, quindi il modello non può essere disegnato. In Firefox, controlla che webgl.disabled sia false in about:config e che l’accelerazione hardware sia attiva.", "model_fail": "Il modello del motore non si è caricato. Controlla la connessione e ricarica la pagina.", "unknown": "errore sconosciuto"},
+    "nl": {"loading": "De 3D-motor wordt geladen…", "start_fail": "Engine Atlas kon niet starten ({err}). Probeer de pagina opnieuw te laden. Gebeurt het steeds alleen in deze browser, dan blokkeert waarschijnlijk een extensie of privacyinstelling een deel van de pagina.", "engine_fail": "De 3D-graphicscode is niet geladen. Een contentblocker, DNS-filter of strenge privacyinstelling blokkeert misschien de scripts van deze pagina.", "webgl_fail": "In deze browser staat 3D-graphics (WebGL) uit of is het niet beschikbaar, dus het model kan niet worden getekend. Controleer in Firefox of webgl.disabled op false staat in about:config en of hardwareversnelling aan staat.", "model_fail": "Het motormodel is niet geladen. Controleer je verbinding en laad de pagina opnieuw.", "unknown": "onbekende fout"},
+    "pt": {"loading": "Carregando o motor em 3D…", "start_fail": "O Engine Atlas não conseguiu iniciar ({err}). Tente recarregar. Se continuar acontecendo só neste navegador, provavelmente uma extensão ou configuração de privacidade está bloqueando parte da página.", "engine_fail": "O código dos gráficos 3D não carregou. Um bloqueador de conteúdo, filtro de DNS ou configuração de privacidade rígida pode estar bloqueando os scripts desta página.", "webgl_fail": "Este navegador está com os gráficos 3D (WebGL) desligados ou indisponíveis, então o modelo não pode ser desenhado. No Firefox, confira se webgl.disabled está como false em about:config e se a aceleração por hardware está ligada.", "model_fail": "O modelo do motor não carregou. Verifique sua conexão e recarregue a página.", "unknown": "erro desconhecido"},
+    "pl": {"loading": "Wczytywanie silnika 3D…", "start_fail": "Engine Atlas nie mógł się uruchomić ({err}). Spróbuj przeładować stronę. Jeśli powtarza się to tylko w tej przeglądarce, pewnie rozszerzenie albo ustawienie prywatności blokuje część strony.", "engine_fail": "Kod grafiki 3D się nie wczytał. Może blokuje go bloker treści, filtr DNS albo surowe ustawienie prywatności.", "webgl_fail": "W tej przeglądarce grafika 3D (WebGL) jest wyłączona albo niedostępna, więc modelu nie da się narysować. W Firefoksie sprawdź, czy webgl.disabled w about:config ma wartość false i czy przyspieszenie sprzętowe jest włączone.", "model_fail": "Model silnika się nie wczytał. Sprawdź połączenie i przeładuj stronę.", "unknown": "nieznany błąd"},
+    "ru": {"loading": "Загрузка 3D-двигателя…", "start_fail": "Engine Atlas не смог запуститься ({err}). Попробуйте перезагрузить страницу. Если это повторяется только в этом браузере, скорее всего, расширение или настройка конфиденциальности блокирует часть страницы.", "engine_fail": "Код 3D-графики не загрузился. Возможно, его блокирует блокировщик контента, DNS-фильтр или строгая настройка конфиденциальности.", "webgl_fail": "В этом браузере 3D-графика (WebGL) выключена или недоступна, поэтому модель нельзя нарисовать. В Firefox проверьте, что webgl.disabled в about:config равно false и аппаратное ускорение включено.", "model_fail": "Модель двигателя не загрузилась. Проверьте соединение и перезагрузите страницу.", "unknown": "неизвестная ошибка"},
+    "uk": {"loading": "Завантаження 3D-двигуна…", "start_fail": "Engine Atlas не зміг запуститися ({err}). Спробуйте перезавантажити сторінку. Якщо це повторюється лише в цьому браузері, найімовірніше, розширення або налаштування конфіденційності блокує частину сторінки.", "engine_fail": "Код 3D-графіки не завантажився. Можливо, його блокує блокувальник вмісту, DNS-фільтр або суворе налаштування конфіденційності.", "webgl_fail": "У цьому браузері 3D-графіка (WebGL) вимкнена або недоступна, тож модель не можна намалювати. У Firefox перевірте, що webgl.disabled в about:config має значення false і апаратне прискорення ввімкнене.", "model_fail": "Модель двигуна не завантажилася. Перевірте з’єднання й перезавантажте сторінку.", "unknown": "невідома помилка"},
+    "ja": {"loading": "3D エンジンを読み込んでいます…", "start_fail": "Engine Atlas を起動できませんでした（{err}）。再読み込みしてみてください。このブラウザでだけ繰り返し起きる場合は、拡張機能かプライバシー設定がページの一部をブロックしている可能性があります。", "engine_fail": "3D グラフィックのコードが読み込まれませんでした。コンテンツブロッカー、DNS フィルター、または厳しいプライバシー設定がこのページのスクリプトをブロックしている可能性があります。", "webgl_fail": "このブラウザでは 3D グラフィック（WebGL）がオフか使えないため、モデルを描けません。Firefox では about:config の webgl.disabled が false で、ハードウェアアクセラレーションがオンになっているか確認してください。", "model_fail": "エンジンのモデルが読み込まれませんでした。接続を確認して、ページを再読み込みしてください。", "unknown": "不明なエラー"},
+    "ko": {"loading": "3D 엔진을 불러오는 중…", "start_fail": "Engine Atlas를 시작하지 못했어요({err}). 새로고침해 보세요. 이 브라우저에서만 계속 그렇다면 확장 프로그램이나 개인 정보 보호 설정이 페이지 일부를 막고 있을 가능성이 커요.", "engine_fail": "3D 그래픽 코드가 로드되지 않았어요. 콘텐츠 차단기, DNS 필터, 엄격한 개인 정보 보호 설정이 이 페이지의 스크립트를 막고 있을 수 있어요.", "webgl_fail": "이 브라우저는 3D 그래픽(WebGL)이 꺼져 있거나 쓸 수 없어서 모델을 그릴 수 없어요. Firefox라면 about:config에서 webgl.disabled가 false이고 하드웨어 가속이 켜져 있는지 확인하세요.", "model_fail": "엔진 모델이 로드되지 않았어요. 연결을 확인하고 페이지를 새로고침하세요.", "unknown": "알 수 없는 오류"},
+    "zh": {"loading": "正在加载 3D 发动机…", "start_fail": "Engine Atlas 无法启动（{err}）。请尝试重新加载。如果只在这个浏览器里反复出现，可能是某个扩展或隐私设置拦截了页面的一部分。", "engine_fail": "3D 图形代码没有加载。可能是内容拦截器、DNS 过滤器或严格的隐私设置拦截了本页的脚本。", "webgl_fail": "这个浏览器关闭了 3D 图形（WebGL）或无法使用，因此无法绘制模型。在 Firefox 中，请检查 about:config 里的 webgl.disabled 是否为 false，并确认硬件加速已开启。", "model_fail": "发动机模型没有加载。请检查网络连接后重新加载页面。", "unknown": "未知错误"},
+    "zht": {"loading": "正在載入 3D 引擎…", "start_fail": "Engine Atlas 無法啟動（{err}）。請嘗試重新載入。如果只在這個瀏覽器裡反覆出現，可能是某個擴充套件或隱私設定攔截了頁面的一部分。", "engine_fail": "3D 圖形程式碼沒有載入。可能是內容攔截器、DNS 過濾器或嚴格的隱私設定攔截了本頁的指令碼。", "webgl_fail": "這個瀏覽器關閉了 3D 圖形（WebGL）或無法使用，因此無法繪製模型。在 Firefox 中，請檢查 about:config 裡的 webgl.disabled 是否為 false，並確認硬體加速已開啟。", "model_fail": "引擎模型沒有載入。請檢查網路連線後重新載入頁面。", "unknown": "未知錯誤"},
+    "tr": {"loading": "3D motor yükleniyor…", "start_fail": "Engine Atlas başlatılamadı ({err}). Sayfayı yeniden yüklemeyi deneyin. Bu yalnızca bu tarayıcıda tekrarlanıyorsa, büyük olasılıkla bir uzantı ya da gizlilik ayarı sayfanın bir kısmını engelliyordur.", "engine_fail": "3D grafik kodu yüklenmedi. Bir içerik engelleyici, DNS filtresi ya da katı bir gizlilik ayarı bu sayfanın betiklerini engelliyor olabilir.", "webgl_fail": "Bu tarayıcıda 3D grafikler (WebGL) kapalı ya da kullanılamıyor, bu yüzden model çizilemiyor. Firefox'ta about:config içinde webgl.disabled değerinin false olduğunu ve donanım hızlandırmanın açık olduğunu kontrol edin.", "model_fail": "Motor modeli yüklenmedi. Bağlantınızı kontrol edip sayfayı yeniden yükleyin.", "unknown": "bilinmeyen hata"},
+    "vi": {"loading": "Đang tải động cơ 3D…", "start_fail": "Engine Atlas không khởi động được ({err}). Hãy thử tải lại trang. Nếu chuyện này cứ lặp lại chỉ trong trình duyệt này, có lẽ một tiện ích mở rộng hoặc cài đặt quyền riêng tư đang chặn một phần trang.", "engine_fail": "Mã đồ họa 3D không tải được. Có thể trình chặn nội dung, bộ lọc DNS hoặc cài đặt quyền riêng tư nghiêm ngặt đang chặn các tập lệnh của trang này.", "webgl_fail": "Trình duyệt này đã tắt hoặc không có đồ họa 3D (WebGL), nên không vẽ được mô hình. Trong Firefox, hãy kiểm tra webgl.disabled trong about:config là false và tăng tốc phần cứng đang bật.", "model_fail": "Mô hình động cơ không tải được. Hãy kiểm tra kết nối rồi tải lại trang.", "unknown": "lỗi không xác định"},
+    "id": {"loading": "Memuat mesin 3D…", "start_fail": "Engine Atlas gagal dimulai ({err}). Coba muat ulang. Kalau terus terjadi hanya di browser ini, kemungkinan ekstensi atau pengaturan privasi memblokir sebagian halaman.", "engine_fail": "Kode grafis 3D tidak termuat. Pemblokir konten, filter DNS, atau pengaturan privasi yang ketat mungkin memblokir skrip halaman ini.", "webgl_fail": "Browser ini mematikan grafis 3D (WebGL) atau tidak mendukungnya, jadi modelnya tidak bisa digambar. Di Firefox, pastikan webgl.disabled di about:config bernilai false dan akselerasi perangkat keras menyala.", "model_fail": "Model mesin tidak termuat. Periksa koneksimu lalu muat ulang halaman.", "unknown": "galat tidak diketahui"},
+    "sv": {"loading": "Laddar 3D-motorn…", "start_fail": "Engine Atlas kunde inte starta ({err}). Prova att ladda om. Om det fortsätter bara i den här webbläsaren blockerar troligen ett tillägg eller en sekretessinställning en del av sidan.", "engine_fail": "Koden för 3D-grafiken laddades inte. En innehållsblockerare, ett DNS-filter eller en sträng sekretessinställning kan blockera sidans skript.", "webgl_fail": "Den här webbläsaren har 3D-grafik (WebGL) avstängd eller otillgänglig, så modellen kan inte ritas. I Firefox: kontrollera att webgl.disabled är false i about:config och att hårdvaruacceleration är på.", "model_fail": "Motormodellen laddades inte. Kontrollera anslutningen och ladda om sidan.", "unknown": "okänt fel"},
+    "el": {"loading": "Φόρτωση του τρισδιάστατου κινητήρα…", "start_fail": "Το Engine Atlas δεν μπόρεσε να ξεκινήσει ({err}). Δοκιμάστε να φορτώσετε ξανά τη σελίδα. Αν συμβαίνει μόνο σε αυτό το πρόγραμμα περιήγησης, πιθανότατα μια επέκταση ή μια ρύθμιση απορρήτου μπλοκάρει μέρος της σελίδας.", "engine_fail": "Ο κώδικας των τρισδιάστατων γραφικών δεν φορτώθηκε. Ένας αποκλειστής περιεχομένου, ένα φίλτρο DNS ή μια αυστηρή ρύθμιση απορρήτου ίσως μπλοκάρει τα σενάρια αυτής της σελίδας.", "webgl_fail": "Σε αυτό το πρόγραμμα περιήγησης τα τρισδιάστατα γραφικά (WebGL) είναι απενεργοποιημένα ή δεν είναι διαθέσιμα, οπότε το μοντέλο δεν μπορεί να σχεδιαστεί. Στον Firefox, ελέγξτε ότι το webgl.disabled είναι false στο about:config και ότι η επιτάχυνση υλικού είναι ενεργή.", "model_fail": "Το μοντέλο του κινητήρα δεν φορτώθηκε. Ελέγξτε τη σύνδεσή σας και φορτώστε ξανά τη σελίδα.", "unknown": "άγνωστο σφάλμα"},
+    "hu": {"loading": "A 3D motor betöltése…", "start_fail": "Az Engine Atlas nem tudott elindulni ({err}). Próbáld újratölteni. Ha csak ebben a böngészőben fordul elő, valószínűleg egy bővítmény vagy adatvédelmi beállítás blokkolja az oldal egy részét.", "engine_fail": "A 3D-grafika kódja nem töltődött be. Egy tartalomblokkoló, DNS-szűrő vagy szigorú adatvédelmi beállítás blokkolhatja az oldal szkriptjeit.", "webgl_fail": "Ebben a böngészőben a 3D-grafika (WebGL) ki van kapcsolva vagy nem érhető el, ezért a modell nem rajzolható ki. Firefoxban nézd meg, hogy az about:config oldalon a webgl.disabled értéke false, és be van-e kapcsolva a hardveres gyorsítás.", "model_fail": "A motor modellje nem töltődött be. Ellenőrizd a kapcsolatot, és töltsd újra az oldalt.", "unknown": "ismeretlen hiba"},
+    "hi": {"loading": "3D इंजन लोड हो रहा है…", "start_fail": "Engine Atlas शुरू नहीं हो सका ({err})। पेज दोबारा लोड करके देखें। अगर यह सिर्फ़ इसी ब्राउज़र में बार-बार होता है, तो शायद कोई एक्सटेंशन या निजता सेटिंग पेज का कुछ हिस्सा रोक रही है।", "engine_fail": "3D ग्राफ़िक्स का कोड लोड नहीं हुआ। कोई कंटेंट ब्लॉकर, DNS फ़िल्टर या सख़्त निजता सेटिंग इस पेज की स्क्रिप्ट रोक रही हो सकती है।", "webgl_fail": "इस ब्राउज़र में 3D ग्राफ़िक्स (WebGL) बंद है या उपलब्ध नहीं है, इसलिए मॉडल नहीं बन सकता। Firefox में देखें कि about:config में webgl.disabled false है और हार्डवेयर एक्सेलरेशन चालू है।", "model_fail": "इंजन का मॉडल लोड नहीं हुआ। अपना कनेक्शन जाँचें और पेज दोबारा लोड करें।", "unknown": "अज्ञात त्रुटि"},
+    "ar": {"loading": "جارٍ تحميل المحرّك ثلاثي الأبعاد…", "start_fail": "تعذّر تشغيل Engine Atlas ({err}). أعد تحميل الصفحة. إن حدث هذا في هذا المتصفح وحده، فربما تحجب إضافة أو إعداد خصوصية جزءًا من الصفحة.", "engine_fail": "لم تُحمَّل شيفرة الرسوم ثلاثية الأبعاد. قد يحجب مانع محتوى أو مرشّح DNS أو إعداد خصوصية صارم نصوص هذه الصفحة البرمجية.", "webgl_fail": "الرسوم ثلاثية الأبعاد (WebGL) معطّلة أو غير متاحة في هذا المتصفح، فلا يمكن رسم النموذج. في Firefox، تحقق من أن webgl.disabled في about:config قيمته false وأن تسريع العتاد مفعّل.", "model_fail": "لم يُحمَّل نموذج المحرّك. تحقق من اتصالك وأعد تحميل الصفحة.", "unknown": "خطأ غير معروف"},
+    "fa": {"loading": "در حال بارگذاری موتور سه‌بعدی…", "start_fail": "Engine Atlas راه‌اندازی نشد ({err}). صفحه را دوباره بارگذاری کنید. اگر فقط در این مرورگر رخ می‌دهد، احتمالاً یک افزونه یا تنظیم حریم خصوصی بخشی از صفحه را مسدود کرده است.", "engine_fail": "کد گرافیک سه‌بعدی بارگذاری نشد. ممکن است یک مسدودکنندهٔ محتوا، فیلتر DNS یا تنظیم سخت‌گیرانهٔ حریم خصوصی اسکریپت‌های این صفحه را مسدود کرده باشد.", "webgl_fail": "گرافیک سه‌بعدی (WebGL) در این مرورگر خاموش یا در دسترس نیست، پس مدل کشیده نمی‌شود. در Firefox بررسی کنید که webgl.disabled در about:config برابر false باشد و شتاب‌دهی سخت‌افزاری روشن باشد.", "model_fail": "مدل موتور بارگذاری نشد. اتصالتان را بررسی کنید و صفحه را دوباره بارگذاری کنید.", "unknown": "خطای ناشناخته"},
+    "he": {"loading": "טוען את המנוע בתלת־ממד…", "start_fail": "לא ניתן היה להפעיל את Engine Atlas ({err}). טענו מחדש את הדף. אם זה קורה רק בדפדפן הזה, כנראה שתוסף או הגדרת פרטיות חוסמים חלק מהדף.", "engine_fail": "קוד הגרפיקה בתלת־ממד לא נטען. ייתכן שחוסם תוכן, מסנן DNS או הגדרת פרטיות מחמירה חוסמים את הסקריפטים של הדף.", "webgl_fail": "גרפיקת תלת־ממד (WebGL) כבויה או לא זמינה בדפדפן הזה, ולכן אי אפשר לצייר את המודל. ב־Firefox, בדקו ש־webgl.disabled ב־about:config מוגדר ל־false ושהאצת החומרה פועלת.", "model_fail": "מודל המנוע לא נטען. בדקו את החיבור וטענו מחדש את הדף.", "unknown": "שגיאה לא ידועה"},
+    "bn": {"loading": "3D ইঞ্জিন লোড হচ্ছে…", "start_fail": "Engine Atlas চালু করা যায়নি ({err})। পাতাটি রিলোড করুন। শুধু এই ব্রাউজারেই এমন হলে সম্ভবত কোনো এক্সটেনশন বা গোপনীয়তার সেটিং পাতার একটি অংশ আটকে দিচ্ছে।", "engine_fail": "3D গ্রাফিক্সের কোড লোড হয়নি। কোনো কনটেন্ট ব্লকার, DNS ফিল্টার বা কড়া গোপনীয়তার সেটিং এই পাতার স্ক্রিপ্ট আটকে দিতে পারে।", "webgl_fail": "এই ব্রাউজারে 3D গ্রাফিক্স (WebGL) বন্ধ বা পাওয়া যাচ্ছে না, তাই মডেলটি আঁকা যাচ্ছে না। Firefox-এ দেখুন about:config-এ webgl.disabled false আছে আর হার্ডওয়্যার অ্যাক্সিলারেশন চালু আছে।", "model_fail": "ইঞ্জিনের মডেল লোড হয়নি। সংযোগ দেখে পাতাটি রিলোড করুন।", "unknown": "অজানা ত্রুটি"},
+    "ur": {"loading": "3D انجن لوڈ ہو رہا ہے…", "start_fail": "Engine Atlas شروع نہیں ہو سکا ({err})۔ صفحہ ری لوڈ کریں۔ اگر یہ صرف اسی براؤزر میں ہوتا ہے تو شاید کوئی ایکسٹینشن یا رازداری کی ترتیب صفحے کا کچھ حصہ روک رہی ہے۔", "engine_fail": "3D گرافکس کا کوڈ لوڈ نہیں ہوا۔ کوئی کنٹینٹ بلاکر، DNS فلٹر یا سخت رازداری کی ترتیب اس صفحے کی اسکرپٹس روک سکتی ہے۔", "webgl_fail": "اس براؤزر میں 3D گرافکس (WebGL) بند یا دستیاب نہیں، اس لیے ماڈل نہیں بن سکتا۔ Firefox میں دیکھیں کہ about:config میں webgl.disabled کی قدر false ہو اور ہارڈویئر ایکسیلیریشن آن ہو۔", "model_fail": "انجن کا ماڈل لوڈ نہیں ہوا۔ اپنا کنکشن دیکھ کر صفحہ ری لوڈ کریں۔", "unknown": "نامعلوم خرابی"}},
 });
 </script>
 

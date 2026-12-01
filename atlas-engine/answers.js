@@ -1,3 +1,4 @@
+// @ts-check
 // Typed answers, for the atlases' "Name it" questions: what counts as the right name, and the hints.
 // No page code here: atlas.js calls these with the names from an atlas's data (tests/unit/atlas-engine/).
 //
@@ -15,28 +16,37 @@ export function squash(s, fold = plain) { return fold(s).replace(/[^\p{L}\p{N}#]
 // The ways of writing an item's anatomical name, from its two names: [with its hint, anatomical].
 // "Latissimus dorsi (lats)" + "Latissimus dorsi" -> the anatomical name, and the two together.
 // Brackets that are part of the anatomical name itself say which one is meant ("Flexor digiti minimi brevis (hand)"):
-// the name counts with or without them. sides: words that only say which side ("right", "left"): with them, the name
+// the name counts with or without them (full-width brackets too, as Chinese and Japanese write them: "舟状骨（手）"). sides: words that only say which side ("right", "left"): with them, the name
 // also counts without its side ("femur" for the right femur; "left femur" stays wrong).
 export function forms([withHint, tech], fold = plain, sides = []) {
 	const out = new Set([squash(tech, fold), squash(withHint, fold)]);
-	const which = tech.match(/^(.*\S)\s*\([^)]*\)$/);
+	const which = tech.match(/^(.*\S)\s*[(（][^)）]*[)）]$/);
 	if (which) out.add(squash(which[1], fold));
 	const b = bare(tech, fold, sides);
 	if (b) out.add(b);
 	out.delete('');
 	return [...out];
 }
-// the anatomical name without its side ('' when it has none, or no sides are given)
+// the anatomical name without its side ('' when it has none, or no sides are given). A side word in Chinese or
+// Japanese is written onto the name ("左大腿骨"), so one of those is also taken off the front of a word.
 export function bare(tech, fold = plain, sides = []) {
 	if (!sides.length) return '';
-	const words = fold(tech).split(/[^\p{L}\p{N}]+/u).filter(Boolean), kept = words.filter((w) => !sides.includes(w));
-	return kept.length && kept.length < words.length ? kept.join('') : '';
+	sides = sides.map((s) => fold(s));   // (folded as the name is: a Korean syllable comes apart into its letters)
+	const words = fold(tech).split(/[^\p{L}\p{N}]+/u).filter(Boolean), wide = sides.filter((s) => isWide(s[0]));
+	const kept = words.filter((w) => !sides.includes(w)).map((w) => {
+		const s = wide.find((s) => w.length > s.length && w.startsWith(s));
+		return s ? w.slice(s.length) : w;
+	});
+	return kept.length && kept.join('') !== words.join('') ? kept.join('') : '';
 }
 // ...and its everyday names, the hint in brackets after the anatomical one: "lats"; "(UCL, Tommy John ligament)" is
-// two, "UCL" and "Tommy John ligament" ([] if it has none). A leading "the" is left off ("the wrist pulse").
+// two, "UCL" and "Tommy John ligament" ([] if it has none). A leading "the" is left off ("the wrist pulse"). The
+// bracket may follow without a space (Korean: "무릎뼈(슬개골)") or be full width, with full-width commas inside it
+// (Chinese and Japanese: "ヘッドカバー（カムカバー、ロッカーカバー）").
 export function everyday([withHint, tech], fold = plain) {
-	if (withHint === tech || !withHint.startsWith(tech + ' (') || !withHint.endsWith(')')) return [];
-	const parts = withHint.slice(tech.length + 2, -1).split(/[,;:·]|\s+or\s+/);
+	const open = [' (', '(', '（'].find((o) => withHint.startsWith(tech + o));
+	if (withHint === tech || !open || !/[)）]$/.test(withHint)) return [];
+	const parts = withHint.slice(tech.length + open.length, -1).split(/[,;:·、，；：]|\s+or\s+/);
 	return [...new Set(parts.map((p) => squash(p.trim().replace(/^(the|a|an)\s+/i, ''), fold)).filter(Boolean))];
 }
 
@@ -124,14 +134,22 @@ export function judge(typed, { answers, others, vague = [] }, { fold = plain, fi
 
 // The hints, one step at a time: 1 = how long the name is, 2 = its first letter as well (of the name, not of each
 // word), 3 = the name.
-// -> one entry per character: { ch, blank: a letter to be typed, shown: whether the hint gives it away }.
+// -> one entry per character: { ch, blank: a letter to be typed, shown: whether the hint gives it away, wide: a
+// full-width character (Chinese, Japanese, Korean), whose place is a square (1em) rather than a letter's width (1ch) }.
 // Spaces, commas, hyphens and brackets are always shown: they aren't letters to recall.
 export const HINTS = 3;
+export const isWide = (ch) => /[\u1100-\u115F\u2E80-\u303E\u3041-\u33FF\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch);
+// Does a name flow? Arabic script joins its letters, and Hebrew and the Indian scripts (with their vowel signs) have
+// letters of many widths, so in these a letter can't have a place of its own: the hint is one run of text instead.
+export const flows = (name) => /[\u0590-\u08FF\u0900-\u0DFF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(name);
+// Is a name written right to left (Arabic script, Hebrew)? The answer line takes the name's direction, not the page's:
+// an English name on a Hebrew page is typed left to right.
+export const rightToLeft = (name) => /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(name);
 export function hintSlots(name, level) {
 	let first = true;
 	return [...name].map((ch) => {
 		const letter = /[\p{L}\p{N}]/u.test(ch);
-		const slot = { ch, blank: letter, shown: !letter || level >= HINTS || (level >= 2 && first) };
+		const slot = { ch, blank: letter, shown: !letter || level >= HINTS || (level >= 2 && first), wide: isWide(ch) };
 		if (letter) first = false;
 		return slot;
 	});

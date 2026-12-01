@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "3D autómotor. Húzással forgathatod, görgetéssel vagy két ujjal nagyíthatsz, egy alkatrészre kattintva kiválaszthatod.",
+		"rail_aria": "A motor rendszerei",
+		"loading_name": "Motor",
+		"sub": "Tanuld meg egy motor minden alkatrészét",
+		"review_hint": "Kattints bármelyik alkatrészre, és látod a nevét.",
+		"voice_title": "Hangvezérlés (V), csak angolul. Mondj egy rendszert vagy nézetet, például „cooling”, „take it apart”, „run the engine” vagy „whole engine”.",
+		"explode": "Szétszerelés",
+		"explode_aria": "Mennyire van szétszedve a motor",
+		"ex_0": "Összeszerelve",
+		"ex_1": "Fedelek nélkül",
+		"ex_2": "Hengerfej nélkül",
+		"ex_3": "Teljesen szétszedve",
+		"ex_0_title": "Az egész motor, ahogy az autóban ül",
+		"ex_1_title": "A fedelek, a csonkok és a felcsavarozott alkatrészek leemelve",
+		"ex_2_title": "A hengerfej és a vezérműlánc is le a blokkról",
+		"ex_3_title": "Minden alkatrész külön: a dugattyúk kint, a főtengely lent, a szelepek kint a hengerfejből",
+		"look_front": "Elöl",
+		"look_rear": "Hátul",
+		"look_intake": "Szívóoldal",
+		"look_exhaust": "Kipufogóoldal",
+		"look_bottom": "Alul",
+		"look_front_title": "A motor eleje: a szíj és a fedele mögött a vezérműlánc",
+		"look_rear_title": "A hátulja: a lendkerék felőli vég",
+		"look_intake_title": "A szívóoldal: fojtószelepház, szívócsonk és befecskendezők",
+		"look_exhaust_title": "A kipufogóoldal: kipufogó-gyűjtőcső és katalizátor",
+		"run_speed": "Járási sebesség",
+		"run_slow": "Lassú",
+		"run_medium": "Közepes",
+		"run_fast": "Gyors",
+		"run_btn": "Motor indítása",
+		"run_stop": "Leállítás",
+		"run_title": "Járasd a motort lassítva, és nézd meg a négy ütemet (G). A házak üvegessé válnak, hogy látsszanak a mozgó alkatrészek.",
+		"run_study_only": "A motor Felfedezés módban jár. Válts Felfedezésre, hogy lásd.",
+		"run_eyebrow": "Jár · a négyütemű ciklus",
+		"run_name": "Szívás · Sűrítés · Munka · Kipufogás",
+		"run_meta": "Gyújtási sorrend 1–3–4–2 · a főtengely ciklusonként kettőt fordul, a vezérműtengelyek egyet · G vagy Esc: leállítás",
+		"stroke_intake": "Szívás",
+		"stroke_compression": "Sűrítés",
+		"stroke_power": "Munka",
+		"stroke_exhaust": "Kipufogás",
+		"stroke_intake_text": "a dugattyú lefelé megy, a nyitott szívószelepeken pedig levegő és benzin ködje áramlik be (kék).",
+		"stroke_compression_text": "mind a négy szelep zárva; a dugattyú felfelé jön, és a keveréket a térfogata tizedére sűríti (lila).",
+		"stroke_power_text": "a szikra meggyújtja; az égő gáz lenyomja a dugattyút (narancs). Ez az egyetlen ütem, amely munkát végez.",
+		"stroke_exhaust_text": "a kipufogószelepek kinyílnak, a felfelé jövő dugattyú kitolja az égéstermékeket (szürke). Aztán kezdődik elölről.",
+		"xray_title": "Láss át mindenen, és kattints az alatta lévő alkatrészre (X)",
+		"peel_title": "Kattints egy alkatrészre, hogy elrejtsd, és lásd, mi van mögötte. A Shift+kattintás ugyanezt teszi.",
+		"reset_title": "A motor vagy a mutatott alkatrész újrakeretezése (R)",
+		"view_hint_narrow": "A nagyítás egy rendszert mutat; a kvíz folytatódik. A Szétszerelés kinyitja a motort. A röntgennel bármin keresztül megérinthetsz egy alkatrészt.",
+		"bones": "Alkatrészek",
+		"set_names": "Fő 44",
+		"set_all": "Mind a 61",
+		"set_hint_names": "A 44 alkatrész, amelyről minden autós hallott, a szelepfedéltől a főtengelyig. Egy készlet bármelyik darabja jó: bármelyik dugattyúra kattinthatsz a „Dugattyúk”-hoz.",
+		"set_hint_all": "Mind a 61 alkatrész, a csapágycsészékig, a hajtókarfedelekig, a láncvezetőig és az érzékelőkig.",
+		"find_bone": "Alkatrész keresése",
+		"search_ph": "pl. dugattyú, generátor, vezérműtengely",
+		"credit": "3D-modell: kóddal készült ehhez az eszközhöz, {cc}. Készítette: @samplesize_1.",
+		"what_all": "A váltás mind a 61-re",
+		"what_names": "A váltás a fő 44-re",
+		"thats_the_reveal": "Ez: {name}. Kattints a világító alkatrészre.",
+		"show_hidden": {
+			"one": "{n} rejtett alkatrész mutatása",
+			"other": "{n} rejtett alkatrész mutatása"
+		},
+		"zoom_key_title": "Billentyű: {k}. Ezt a rendszert tömören mutatja, a többit elhalványítja.",
+		"not_in_quiz": "{area}: ez a rendszer nem része a kvíznek.",
+		"zoom_electrical": "Elektromos",
+		"zoom_bottom": "Alsó rész",
+		"zoom_top": "Felső rész",
+		"zoom_air": "Szívóoldal",
+		"zoom_exhaust": "Kipufogó",
+		"zoom_lube": "Kenés",
+		"zoom_cooling": "Hűtés",
+		"zoom_belt": "Szíjhajtás",
+		"voice_listening": "Figyelek… mondd: „cooling”, „bottom end”, „take it apart”, „run the engine”, „whole engine”",
+		"study_meta": "{i}/{n} · ← → lépés (a motor egyre jobban kinyílik, ahogy beljebb haladsz), kattints bármelyik alkatrészre, Esc: törlés",
+		"peek_meta": "Nincs ebben a készletben: állítsd az Alkatrészeket „Mind a 61”-re, hogy kérdezzen rá · ← → vissza a listához",
+		"no_bones": "Ebben a választásban nincs alkatrész",
+		"reveal_eyebrow": "Itt van. Kattints a világító alkatrészre",
+		"rail_title": "Egyszerre egy rendszert tanulj",
+		"whole_body": "Motor",
+		"hint_study": "Lépkedj végig az alkatrészeken a nyilakkal, kívülről befelé: a motor szétszedődik, ahogy beljebb haladsz. Kattints bármelyik alkatrészre a nevéért, vagy nyomd meg a Motor indítása gombot, hogy lásd működni. Nincs pontozás.",
+		"hint_practice": "Keresd meg mindegyik alkatrészt. A hibák néhány kérdés múlva visszajönnek, amíg el nem találod őket. A motor annyira nyílik ki, amennyire az adott alkatrész kívánja; a többihez használd a Szétszerelést vagy a röntgent.",
+		"hint_test": "Minden alkatrész egyszer, időre, segítség nélkül. A legjobb eredményed ebben a böngészőben marad meg.",
+		"hints_hint_on": "A nevek mellett ott vannak a gyakori másik neveik és egy kis segítség, például „Olajteknő (karter)” vagy „Főtengely-szíjtárcsa (rezgéscsillapító)”.",
+		"hints_hint_off": "Csak a nevek, például „Olajteknő” és „Főtengely-szíjtárcsa”.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> előző / következő · <kbd>G</kbd> motor indítása",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> nagyítás egy rendszerre · <kbd>[</kbd> <kbd>]</kbd> szétszerelés / összeszerelés · <kbd>Esc</kbd> kijelölés törlése, aztán kicsinyítés · <kbd>V</kbd> beszéd · <kbd>H</kbd> tippek · <kbd>X</kbd> röntgen · <kbd>C</kbd> tiszta nézet · <kbd>R</kbd> nézet visszaállítása",
+		"toast_hints_off": "Tippek ki: csak a nevek",
+		"peel_on": "Rejtés bekapcsolva: egy alkatrészre kattintva elrejted.",
+		"note_does": "Feladata:",
+		"note_where": "Helye:",
+		"note_fails": "Ha meghibásodik:"
+	},
+	"units": {
+		"valve_cover": [
+			"Szelepfedél (hengerfejfedél)",
+			"Szelepfedél"
+		],
+		"oil_cap": [
+			"Olajbetöltő sapka (itt kell beönteni az olajat)",
+			"Olajbetöltő sapka"
+		],
+		"ignition_coils": [
+			"Gyújtótekercsek (gyújtótrafók)",
+			"Gyújtótekercsek"
+		],
+		"oil_pan": [
+			"Olajteknő (karter)",
+			"Olajteknő"
+		],
+		"drain_plug": [
+			"Olajleeresztő csavar (karter csavar)",
+			"Olajleeresztő csavar"
+		],
+		"throttle_body": [
+			"Fojtószelepház (a gázpedállal nyitott levegőszelep)",
+			"Fojtószelepház"
+		],
+		"intake_manifold": [
+			"Szívócsonk (szívósor)",
+			"Szívócsonk"
+		],
+		"fuel_rail": [
+			"Üzemanyag-elosztó cső (ez táplálja az injektorokat)",
+			"Üzemanyag-elosztó cső"
+		],
+		"injectors": [
+			"Befecskendezők (injektorok)",
+			"Befecskendezők"
+		],
+		"exhaust_manifold": [
+			"Kipufogó-gyűjtőcső (leömlő)",
+			"Kipufogó-gyűjtőcső"
+		],
+		"cat": [
+			"Katalizátor (kati)",
+			"Katalizátor"
+		],
+		"o2_sensor": [
+			"Oxigénszenzor (lambdaszonda)",
+			"Oxigénszenzor"
+		],
+		"crank_pulley": [
+			"Főtengely-szíjtárcsa (rezgéscsillapító)",
+			"Főtengely-szíjtárcsa"
+		],
+		"belt": [
+			"Hosszbordás szíj (segédszíj, ékszíj)",
+			"Hosszbordás szíj"
+		],
+		"belt_tensioner": [
+			"Szíjfeszítő (feszesen tartja a szíjat)",
+			"Szíjfeszítő"
+		],
+		"idler_pulley": [
+			"Vezetőgörgő (vezeti a szíjat)",
+			"Vezetőgörgő"
+		],
+		"alternator": [
+			"Generátor (ez termeli az áramot)",
+			"Generátor"
+		],
+		"ac_compressor": [
+			"Klímakompresszor (a légkondi szivattyúja)",
+			"Klímakompresszor"
+		],
+		"water_pump": [
+			"Vízpumpa (hűtőfolyadék-szivattyú)",
+			"Vízpumpa"
+		],
+		"thermostat_housing": [
+			"Termosztátház (hűtőfolyadék-kivezetés)",
+			"Termosztátház"
+		],
+		"coolant_sensor": [
+			"Hűtőfolyadék-hőmérséklet-érzékelő",
+			"Hűtőfolyadék-hőmérséklet-érzékelő"
+		],
+		"starter": [
+			"Önindító (indítómotor)",
+			"Önindító"
+		],
+		"flywheel": [
+			"Lendkerék",
+			"Lendkerék"
+		],
+		"oil_filter": [
+			"Olajszűrő",
+			"Olajszűrő"
+		],
+		"dipstick": [
+			"Olajszintmérő pálca (nívópálca)",
+			"Olajszintmérő pálca"
+		],
+		"oil_pressure_switch": [
+			"Olajnyomás-kapcsoló (olajnyomás-érzékelő)",
+			"Olajnyomás-kapcsoló"
+		],
+		"crank_sensor": [
+			"Főtengely-helyzetérzékelő (főtengelyjeladó)",
+			"Főtengely-helyzetérzékelő"
+		],
+		"knock_sensor": [
+			"Kopogásérzékelő (a kopogást figyeli)",
+			"Kopogásérzékelő"
+		],
+		"cam_sensor": [
+			"Vezérműtengely-helyzetérzékelő (vezérműjeladó)",
+			"Vezérműtengely-helyzetérzékelő"
+		],
+		"timing_cover": [
+			"Vezérműfedél (első fedél)",
+			"Vezérműfedél"
+		],
+		"head": [
+			"Hengerfej",
+			"Hengerfej"
+		],
+		"block": [
+			"Motorblokk (hengertömb)",
+			"Motorblokk"
+		],
+		"thermostat": [
+			"Termosztát",
+			"Termosztát"
+		],
+		"timing_chain": [
+			"Vezérműlánc",
+			"Vezérműlánc"
+		],
+		"cam_sprockets": [
+			"Vezérműtengely-lánckerekek (vezérműkerekek)",
+			"Vezérműtengely-lánckerekek"
+		],
+		"crank_sprocket": [
+			"Főtengely-lánckerék (főtengelykerék)",
+			"Főtengely-lánckerék"
+		],
+		"chain_tensioner": [
+			"Láncfeszítő",
+			"Láncfeszítő"
+		],
+		"chain_guide": [
+			"Láncvezető",
+			"Láncvezető"
+		],
+		"intake_cam": [
+			"Szívóoldali vezérműtengely (a szívószelepeket nyitja)",
+			"Szívóoldali vezérműtengely"
+		],
+		"exhaust_cam": [
+			"Kipufogóoldali vezérműtengely (a kipufogószelepeket nyitja)",
+			"Kipufogóoldali vezérműtengely"
+		],
+		"cam_caps": [
+			"Vezérműtengely-csapágyfedelek (vezérműbakok)",
+			"Vezérműtengely-csapágyfedelek"
+		],
+		"head_gasket": [
+			"Hengerfejtömítés",
+			"Hengerfejtömítés"
+		],
+		"oil_pump": [
+			"Olajszivattyú",
+			"Olajszivattyú"
+		],
+		"oil_pickup": [
+			"Olajszívó cső (szívókosár és szűrőháló)",
+			"Olajszívó cső"
+		],
+		"head_bolts": [
+			"Hengerfejcsavarok",
+			"Hengerfejcsavarok"
+		],
+		"spark_plugs": [
+			"Gyújtógyertyák",
+			"Gyújtógyertyák"
+		],
+		"tappets": [
+			"Szelepemelők (poharas szelepemelők, bütyökkövetők)",
+			"Szelepemelők"
+		],
+		"retainers": [
+			"Szeleprugó-tányérok",
+			"Szeleprugó-tányérok"
+		],
+		"valve_springs": [
+			"Szeleprugók",
+			"Szeleprugók"
+		],
+		"intake_valves": [
+			"Szívószelepek",
+			"Szívószelepek"
+		],
+		"exhaust_valves": [
+			"Kipufogószelepek",
+			"Kipufogószelepek"
+		],
+		"pistons": [
+			"Dugattyúk",
+			"Dugattyúk"
+		],
+		"comp_rings": [
+			"Kompressziós gyűrűk (a két felső dugattyúgyűrű)",
+			"Kompressziós gyűrűk"
+		],
+		"oil_rings": [
+			"Olajlehúzó gyűrűk (az alsó dugattyúgyűrű)",
+			"Olajlehúzó gyűrűk"
+		],
+		"piston_pins": [
+			"Dugattyúcsapszegek (dugattyúcsapok)",
+			"Dugattyúcsapszegek"
+		],
+		"rods": [
+			"Hajtókarok (hajtórudak)",
+			"Hajtókarok"
+		],
+		"rod_caps": [
+			"Hajtókarfedelek (hajtókar-csapágyfedelek)",
+			"Hajtókarfedelek"
+		],
+		"rod_bearings": [
+			"Hajtókarcsapágyak (hajtókar-csapágycsészék)",
+			"Hajtókarcsapágyak"
+		],
+		"crankshaft": [
+			"Főtengely (forgattyús tengely)",
+			"Főtengely"
+		],
+		"main_bearings": [
+			"Főcsapágyak (főtengely-csapágycsészék)",
+			"Főcsapágyak"
+		],
+		"main_caps": [
+			"Főcsapágyfedelek (főcsapágybakok)",
+			"Főcsapágyfedelek"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Szelepfedél (hengerfejfedél)",
+			"Szelepfedél"
+		],
+		"oil_cap": [
+			"Olajbetöltő sapka (itt kell beönteni az olajat)",
+			"Olajbetöltő sapka"
+		],
+		"ignition_coils": [
+			"Gyújtótekercsek (gyújtótrafók)",
+			"Gyújtótekercsek"
+		],
+		"oil_pan": [
+			"Olajteknő (karter)",
+			"Olajteknő"
+		],
+		"drain_plug": [
+			"Olajleeresztő csavar (karter csavar)",
+			"Olajleeresztő csavar"
+		],
+		"throttle_body": [
+			"Fojtószelepház (a gázpedállal nyitott levegőszelep)",
+			"Fojtószelepház"
+		],
+		"intake_manifold": [
+			"Szívócsonk (szívósor)",
+			"Szívócsonk"
+		],
+		"fuel_rail": [
+			"Üzemanyag-elosztó cső (ez táplálja az injektorokat)",
+			"Üzemanyag-elosztó cső"
+		],
+		"injectors": [
+			"Befecskendezők (injektorok)",
+			"Befecskendezők"
+		],
+		"exhaust_manifold": [
+			"Kipufogó-gyűjtőcső (leömlő)",
+			"Kipufogó-gyűjtőcső"
+		],
+		"cat": [
+			"Katalizátor (kati)",
+			"Katalizátor"
+		],
+		"o2_sensor": [
+			"Oxigénszenzor (lambdaszonda)",
+			"Oxigénszenzor"
+		],
+		"crank_pulley": [
+			"Főtengely-szíjtárcsa (rezgéscsillapító)",
+			"Főtengely-szíjtárcsa"
+		],
+		"belt": [
+			"Hosszbordás szíj (segédszíj, ékszíj)",
+			"Hosszbordás szíj"
+		],
+		"belt_tensioner": [
+			"Szíjfeszítő (feszesen tartja a szíjat)",
+			"Szíjfeszítő"
+		],
+		"idler_pulley": [
+			"Vezetőgörgő (vezeti a szíjat)",
+			"Vezetőgörgő"
+		],
+		"alternator": [
+			"Generátor (ez termeli az áramot)",
+			"Generátor"
+		],
+		"ac_compressor": [
+			"Klímakompresszor (a légkondi szivattyúja)",
+			"Klímakompresszor"
+		],
+		"water_pump": [
+			"Vízpumpa (hűtőfolyadék-szivattyú)",
+			"Vízpumpa"
+		],
+		"thermostat_housing": [
+			"Termosztátház (hűtőfolyadék-kivezetés)",
+			"Termosztátház"
+		],
+		"coolant_sensor": [
+			"Hűtőfolyadék-hőmérséklet-érzékelő",
+			"Hűtőfolyadék-hőmérséklet-érzékelő"
+		],
+		"starter": [
+			"Önindító (indítómotor)",
+			"Önindító"
+		],
+		"flywheel": [
+			"Lendkerék",
+			"Lendkerék"
+		],
+		"oil_filter": [
+			"Olajszűrő",
+			"Olajszűrő"
+		],
+		"dipstick": [
+			"Olajszintmérő pálca (nívópálca)",
+			"Olajszintmérő pálca"
+		],
+		"oil_pressure_switch": [
+			"Olajnyomás-kapcsoló (olajnyomás-érzékelő)",
+			"Olajnyomás-kapcsoló"
+		],
+		"crank_sensor": [
+			"Főtengely-helyzetérzékelő (főtengelyjeladó)",
+			"Főtengely-helyzetérzékelő"
+		],
+		"knock_sensor": [
+			"Kopogásérzékelő (a kopogást figyeli)",
+			"Kopogásérzékelő"
+		],
+		"cam_sensor": [
+			"Vezérműtengely-helyzetérzékelő (vezérműjeladó)",
+			"Vezérműtengely-helyzetérzékelő"
+		],
+		"timing_cover": [
+			"Vezérműfedél (első fedél)",
+			"Vezérműfedél"
+		],
+		"head": [
+			"Hengerfej",
+			"Hengerfej"
+		],
+		"block": [
+			"Motorblokk (hengertömb)",
+			"Motorblokk"
+		],
+		"thermostat": [
+			"Termosztát",
+			"Termosztát"
+		],
+		"timing_chain": [
+			"Vezérműlánc",
+			"Vezérműlánc"
+		],
+		"cam_sprockets": [
+			"Vezérműtengely-lánckerekek (vezérműkerekek)",
+			"Vezérműtengely-lánckerekek"
+		],
+		"crank_sprocket": [
+			"Főtengely-lánckerék (főtengelykerék)",
+			"Főtengely-lánckerék"
+		],
+		"chain_tensioner": [
+			"Láncfeszítő",
+			"Láncfeszítő"
+		],
+		"chain_guide": [
+			"Láncvezető",
+			"Láncvezető"
+		],
+		"camshafts": [
+			"Vezérműtengelyek (bütykös tengelyek)",
+			"Vezérműtengelyek"
+		],
+		"cam_caps": [
+			"Vezérműtengely-csapágyfedelek (vezérműbakok)",
+			"Vezérműtengely-csapágyfedelek"
+		],
+		"head_gasket": [
+			"Hengerfejtömítés",
+			"Hengerfejtömítés"
+		],
+		"oil_pump": [
+			"Olajszivattyú",
+			"Olajszivattyú"
+		],
+		"oil_pickup": [
+			"Olajszívó cső (szívókosár és szűrőháló)",
+			"Olajszívó cső"
+		],
+		"head_bolts": [
+			"Hengerfejcsavarok",
+			"Hengerfejcsavarok"
+		],
+		"spark_plugs": [
+			"Gyújtógyertyák",
+			"Gyújtógyertyák"
+		],
+		"tappets": [
+			"Szelepemelők (poharas szelepemelők, bütyökkövetők)",
+			"Szelepemelők"
+		],
+		"retainers": [
+			"Szeleprugó-tányérok",
+			"Szeleprugó-tányérok"
+		],
+		"valve_springs": [
+			"Szeleprugók",
+			"Szeleprugók"
+		],
+		"intake_valves": [
+			"Szívószelepek",
+			"Szívószelepek"
+		],
+		"exhaust_valves": [
+			"Kipufogószelepek",
+			"Kipufogószelepek"
+		],
+		"pistons": [
+			"Dugattyúk",
+			"Dugattyúk"
+		],
+		"piston_rings": [
+			"Dugattyúgyűrűk",
+			"Dugattyúgyűrűk"
+		],
+		"piston_pins": [
+			"Dugattyúcsapszegek (dugattyúcsapok)",
+			"Dugattyúcsapszegek"
+		],
+		"rods": [
+			"Hajtókarok (hajtórudak)",
+			"Hajtókarok"
+		],
+		"rod_bearings": [
+			"Hajtókarcsapágyak (hajtókar-csapágycsészék)",
+			"Hajtókarcsapágyak"
+		],
+		"crankshaft": [
+			"Főtengely (forgattyús tengely)",
+			"Főtengely"
+		],
+		"main_bearings": [
+			"Főcsapágyak (főtengely-csapágycsészék)",
+			"Főcsapágyak"
+		],
+		"main_caps": [
+			"Főcsapágyfedelek (főcsapágybakok)",
+			"Főcsapágyfedelek"
+		]
+	},
+	"regions": {
+		"bottom": "A motor alsó része",
+		"top": "A motor felső része",
+		"air": "Levegő és üzemanyag",
+		"exhaust": "Kipufogó",
+		"electrical": "Gyújtás és elektromosság",
+		"lube": "Kenés",
+		"cooling": "Hűtés",
+		"belt": "Szíjhajtás"
+	},
+	"subs": {
+		"b_block": "Blokk és főtengely",
+		"b_pistons": "Dugattyúk és hajtókarok",
+		"t_head": "Hengerfej és fedelek",
+		"t_valves": "Vezérműtengelyek és szelepek",
+		"t_timing": "Vezérlés",
+		"air_all": "Levegő és üzemanyag",
+		"exhaust_all": "Kipufogó",
+		"e_ignition": "Gyújtás",
+		"e_power": "Indítás és töltés",
+		"e_sensors": "Érzékelők",
+		"lube_all": "Kenés",
+		"cooling_all": "Hűtés",
+		"belt_all": "Szíjhajtás"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Felül lezárja a hengerfejet, hogy a vezérműtengelyekre fröccsenő olaj bent maradjon. A széle mentén körbe gumitömítés fut.",
+			"where": "A fedél a motor legtetején; rajta ülnek a gyújtótekercsek és az olajbetöltő sapka.",
+			"fails": "A tömítése az idővel megkeményedik, és az olaj lefolyik a motor oldalán: ez az egyik leggyakoribb olajszivárgás, és olcsón javítható."
+		},
+		"oil_cap": {
+			"does": "Lezárja a nyílást, ahol a friss olajat betöltik.",
+			"where": "A szelepfedél tetején, rendszerint olajkanna-jellel vagy az olaj viszkozitási jelölésével.",
+			"fails": "Ha lazán marad vagy hiányzik, olaj fröcsköl szét a motoron. Az alatta lévő majonézszerű iszap sok rövid útra utalhat, vagy arra, hogy hűtőfolyadék kerül az olajba."
+		},
+		"ignition_coils": {
+			"does": "Az akkumulátor 12 voltját a szikrához szükséges több tízezer voltra transzformálják fel. Itt minden gyújtógyertyának saját tekercse van, amely közvetlenül a gyertyán ül (ceruzatekercs).",
+			"where": "Négy egy sorban a szelepfedélen, mindegyik saját elektromos csatlakozóval.",
+			"fails": "Ha egy tekercs tönkremegy, az egyik henger nem gyújt: ez a gyújtáskimaradás. A motor ráz, veszít a teljesítményéből, és villog a motorhiba-jelzőlámpa."
+		},
+		"head": {
+			"does": "Felül lezárja a hengereket, és minden égéstér tetejét alkotja. Benne vannak a szelepek, a vezérműtengelyek és a gyújtógyertyák, valamint csatornák a beáramló levegőnek, a távozó kipufogógáznak, a hűtőfolyadéknak és az olajnak.",
+			"where": "A nagy alumíniumöntvény a motorblokk és a szelepfedél között.",
+			"fails": "A túlmelegedés elvetemítheti vagy megrepesztheti, a vetemedett hengerfej pedig kiégetheti a hengerfejtömítést."
+		},
+		"block": {
+			"does": "A motor fő teste. Négy hengere vezeti a dugattyúkat, az alján csapágyakban forog a főtengely, a hengerek körüli csatornákban pedig hűtőfolyadék áramlik.",
+			"where": "A legnagyobb öntvény, mindennek a közepén; szinte minden más alkatrész hozzá van csavarozva.",
+			"fails": "Ritkán hibásodik meg. Súlyos túlmelegedés vagy megfagyó hűtőfolyadék megrepesztheti; a kopott hengerfalak miatt a motor olajat éget."
+		},
+		"oil_pan": {
+			"does": "Ebben van a motor olajkészlete (itt négy-öt liter), és alulról lezárja a motort.",
+			"where": "A teknő a motorblokk alatt: a motor legalsó része.",
+			"fails": "Mélyen ül, ezért egy járdaszegély vagy az úton heverő tárgy behorpaszthatja; a tömítése és a leeresztő csavarja gyakori szivárgási pont."
+		},
+		"drain_plug": {
+			"does": "Minden olajcserénél kicsavarják, hogy a régi olaj kifolyjon.",
+			"where": "Egyetlen csavar alul, az olajteknő mélyebb részének oldalán.",
+			"fails": "A túlhúzás kitépi a teknő menetét; a régi tömítőalátét újrahasználata csöpögést okozhat."
+		},
+		"throttle_body": {
+			"does": "Ház egy csappantyúval (a pillangószeleppel), amely azt szabja meg, mennyi levegőt szív be a motor. A gázpedál lenyomása nyitja; több levegő, hozzá illő mennyiségű üzemanyaggal, több teljesítményt jelent.",
+			"where": "A szívócsonk torkolatánál, ahol a levegőszűrő felől érkező cső csatlakozik.",
+			"fails": "A csappantyú körül korom rakódik le: egyenetlen vagy ingadozó alapjárat. Tisztítással általában megszüntethető."
+		},
+		"intake_manifold": {
+			"does": "Egyenlően elosztja a beáramló levegőt a négy henger között: egy tartály (a gyűjtőtér), és belőle egy-egy cső (szívócső) mindegyik henger szívócsatornáihoz.",
+			"where": "A hengerfej szívóoldalán lévő négy ívelt cső együttese.",
+			"fails": "A szivárgó tömítés vagy a megrepedt szívócsonk olyan levegőt enged be, amelyet a motorvezérlő nem mért (fals levegő): egyenetlen alapjárat és szegény keverékre utaló hibakód."
+		},
+		"fuel_rail": {
+			"does": "Cső, amely nyomás alatt tartja a benzint, és mind a négy befecskendezőt táplálja.",
+			"where": "Az egyenes cső keresztben a befecskendezők tetején.",
+			"fails": "Maga ritkán hibásodik meg; ha a befecskendezők tömítései ott, ahol a csőhöz csatlakoznak, szivárognak, benzinszag érződik, ami tűzveszélyes."
+		},
+		"injectors": {
+			"does": "Elektromosan nyitott fúvókák, amelyek finom benzinködöt permeteznek a levegőbe közvetlenül a szívószelepek előtt; mindegyik néhány ezred másodpercre nyit. Ez a motor a szívócsatornákba fecskendez; sok újabb motor egyenesen a hengerbe permetez (közvetlen befecskendezés).",
+			"where": "Hengerenként egy, az üzemanyag-elosztó cső és a szívócsonk között.",
+			"fails": "Az eltömődött vagy szivárgó befecskendezők gyújtáskimaradást, egyenetlen járást és nagyobb fogyasztást okoznak."
+		},
+		"exhaust_manifold": {
+			"does": "Összegyűjti az elégett gázt a négy kipufogócsatornából, és egyetlen csőbe vezeti.",
+			"where": "A hengerfej kipufogóoldalán lévő négy cső: a motor külső részeinek egyik legforróbbja.",
+			"fails": "Az ismétlődő felmelegedés és lehűlés megrepeszti, vagy kiégeti a tömítését: ketyegő hang, amely hideg motornál a leghangosabb."
+		},
+		"cat": {
+			"does": "Megtisztítja a kipufogógázt. Belsejében platinával, palládiummal és ródiummal bevont kerámia méhsejtszerkezet a szén-monoxidot, az el nem égett üzemanyagot és a nitrogén-oxidokat szén-dioxiddá, vízzé és nitrogénné alakítja.",
+			"where": "A henger alakú tartály a kipufogórendszerben, közvetlenül a gyűjtőcső után.",
+			"fails": "Gyújtáskimaradások vagy olajégetés után eltömődik vagy nem működik tovább: teljesítményvesztés, záptojásszag, megbukott környezetvédelmi vizsgálat. A tolvajok a nemesfémei miatt el is lopják."
+		},
+		"o2_sensor": {
+			"does": "Méri a kipufogógázban maradt oxigént, hogy a motorvezérlő a levegő-üzemanyag keveréket a megfelelő arányban tarthassa.",
+			"where": "A kipufogóba csavarva, közvetlenül a katalizátor előtt; a legtöbb autóban van egy második is utána, ez itt nem látható.",
+			"fails": "A lassan reagáló vagy tönkrement szenzor megnöveli a fogyasztást, és felkapcsolja a motorhiba-jelzőlámpát."
+		},
+		"crank_pulley": {
+			"does": "A főtengely első végére csavarozva hajtja a szíjat. A benne lévő gumigyűrű csillapítja a főtengely csavarási rezgését: innen a másik neve, „rezgéscsillapító”.",
+			"where": "A nagy szíjtárcsa a motor elején, alul.",
+			"fails": "A gumi az idővel megreped, a külső gyűrű megcsúszik vagy imbolyog: szíjcsikorgás, rezgés, és a vezérlési jelek többé nem esnek egybe."
+		},
+		"belt": {
+			"does": "Egyetlen hosszú, bordázott szíj, amely a főtengely forgását átviszi a generátorra, a vízpumpára és a klímakompresszorra.",
+			"where": "A motor elején lévő szíjtárcsák körül fut.",
+			"fails": "Az idővel megrepedezik és csikorog. Ha elszakad, az akkumulátor nem töltődik tovább, és (itt) a vízpumpa is leáll, így a motor perceken belül túlmelegszik."
+		},
+		"belt_tensioner": {
+			"does": "Rugós kar görgővel, amely a szíjra nyomódik, hogy feszesen tartsa, miközben a szíj nyúlik és kopik.",
+			"where": "Sima görgő egy rugós karon, a szíj hátoldalára nyomódva.",
+			"fails": "Ha a rugó gyenge, a szíj megcsúszik és csikorog; a kopott görgőcsapágy sípol vagy zúg."
+		},
+		"idler_pulley": {
+			"does": "Szabadon forgó görgő, amely a szíj útját vezeti, és egy hosszú szakaszát nyugodtan tartja.",
+			"where": "Kis sima görgő, amely a szíj felső szakaszán a szíj hátoldalához ér.",
+			"fails": "A csapágya kiszárad, és sípol vagy zúg."
+		},
+		"alternator": {
+			"does": "A szíj által forgatott áramfejlesztő. Járó motornál ez látja el árammal az összes elektromos fogyasztót, és ez tölti újra az akkumulátort.",
+			"where": "Az alumíniumhenger elöl, a szívóoldalon, a közepén körbefutó réztekercseléssel.",
+			"fails": "Kigyullad az akkumulátortöltés-jelző lámpa, elhalványulnak a fények, aztán lemerül az akkumulátor."
+		},
+		"ac_compressor": {
+			"does": "Keringeti a hűtőközeget a klímarendszerben. A szíjtárcsájában lévő elektromágneses tengelykapcsoló csak akkor kapcsol be, amikor hűtésre van szükség.",
+			"where": "Mélyen a motor elején, a generátor alatt, két hűtőközegcső-csatlakozással.",
+			"fails": "Nincs hideg levegő; a beragadt kompresszor szét is tépheti a szíjat."
+		},
+		"water_pump": {
+			"does": "Átnyomja a hűtőfolyadékot a motorblokkon és a hengerfejen, majd ki a hűtőbe. A belsejében lévő lapátkereket a szíj forgatja.",
+			"where": "A motor elején, a kipufogóoldalon, a saját szíjtárcsája mögött, egy csőcsonkkal.",
+			"fails": "Szivárog a tengelytömítése (elöl hűtőfolyadék csöpög), vagy morog a csapágya. Ha leáll, a motor túlmelegszik."
+		},
+		"thermostat_housing": {
+			"does": "Itt távozik a hűtőfolyadék a hengerfejből a hűtőcső felé; benne ül a termosztát.",
+			"where": "Kis alumínium könyökidom csőcsonkkal, itt a hengerfej hátsó végén.",
+			"fails": "Tönkremegy a tömítése, vagy a műanyag ház megreped, és kifolyik a hűtőfolyadék."
+		},
+		"thermostat": {
+			"does": "Viaszbetéttel működtetett szelep. Hidegen zárva marad, hogy a motor gyorsan bemelegedjen; kb. 90 °C-on a viasz megolvad és kitágul, kinyitja a szelepet, és a hűtőfolyadék a hűtőbe áramlik.",
+			"where": "A termosztátház belsejében.",
+			"fails": "Zárva ragad: a motor túlmelegszik. Nyitva ragad: a motor sosem melegszik be rendesen, és a fűtés hűvös levegőt fúj."
+		},
+		"coolant_sensor": {
+			"does": "Megmondja a motorvezérlőnek és a műszerfali mutatónak, milyen meleg a hűtőfolyadék. A hideg motor több üzemanyagot kap.",
+			"where": "A termosztátházba csavarva.",
+			"fails": "A hibás értékek nehéz indítást, nagy fogyasztást vagy soha be nem kapcsoló hűtőventilátort okoznak."
+		},
+		"starter": {
+			"does": "Erős villanymotor, amely megforgatja a motort, hogy beinduljon. A mágneskapcsolója egy kis fogaskereket tol a lendkerék fogaskoszorújába, és bekapcsolja a villanymotort.",
+			"where": "Alul a szívóoldalon, a motorblokk hátsó végén, a lendkerék mellett; a tetején lévő kis henger a mágneskapcsoló.",
+			"fails": "Kattanás, de a motor nem fordul, vagy jó akkumulátorral is csak lassan forog."
+		},
+		"flywheel": {
+			"does": "Nehéz acélkerék a főtengely hátsó végén. A lendülete egyenletesen viszi tovább a motort a munkaütemek között. Az önindító a peremén lévő fogaskoszorún keresztül forgatja, a tengelykapcsoló pedig a homlokfelületéhez szorul.",
+			"where": "A nagy fogazott tárcsa a motor hátulján.",
+			"fails": "A súrlódó felülete a tengelykapcsoló kopásával elüvegesedik vagy megreped; a sérült fogaskoszorú-fogak miatt az önindító recseg."
+		},
+		"oil_filter": {
+			"does": "Kiszűri a szennyeződés- és fémszemcséket, miközben az olajszivattyú az összes olajat átnyomja rajta.",
+			"where": "A motorblokk szívóoldalára csavart henger alakú szűrő.",
+			"fails": "Minden olajcserénél kicserélik. Az eltömődött szűrőben kinyit a megkerülő szelep, és szennyezett olajat enged át."
+		},
+		"dipstick": {
+			"does": "Jelölésekkel ellátott fémpálca, amely lenyúlik az olajteknőbe; ezzel lehet ellenőrizni az olajszintet.",
+			"where": "A hurok alakú fogantyú (gyakran sárga) egy vékony cső tetején.",
+			"fails": "Ha nincs teljesen benyomva, olajköd távozik; a folyamatosan csökkenő szint azt jelenti, hogy a motor olajat éget, vagy olaj szivárog belőle."
+		},
+		"oil_pressure_switch": {
+			"does": "Felkapcsolja a piros, olajkanna alakú figyelmeztető lámpát, ha az olajnyomás túl alacsonyra esik.",
+			"where": "A motorblokkba csavarva, az olajszűrő közelében.",
+			"fails": "A hibás kapcsoló olajat ereszt, vagy téves figyelmeztetést ad. Valódi figyelmeztetésnél a motort azonnal le kell állítani."
+		},
+		"crank_sensor": {
+			"does": "Érzékeli a főtengely pontos helyzetét és fordulatszámát, így a motorvezérlő tudja, mikor adjon szikrát az egyes gyertyákon, és mikor nyissa az egyes befecskendezőket.",
+			"where": "A motorblokk szívóoldalán, a lendkerék közelében.",
+			"fails": "A motor lefullad vagy nem indul: ez azon kevés érzékelő egyike, amelyek nélkül a motor nem tud járni."
+		},
+		"knock_sensor": {
+			"does": "Mikrofonszerű érzékelő a motorblokkra csavarozva. „Hallja” a kopogást (amikor az üzemanyag egyenletes égés helyett berobban), így a motorvezérlő késleltetni tudja a gyújtást.",
+			"where": "A motorblokk szívóoldalán, a két középső henger között.",
+			"fails": "A motorvezérlő a biztonság kedvéért késlelteti a gyújtást: kisebb teljesítmény, nagyobb fogyasztás."
+		},
+		"cam_sensor": {
+			"does": "Érzékeli a vezérműtengely helyzetét, amiből a motorvezérlő tudja, melyik henger éppen melyik ütemben van.",
+			"where": "A szelepfedélen, a kipufogóoldali vezérműtengely hátsó vége fölött.",
+			"fails": "Lassú indítás, egyenetlen járás, hibakód."
+		},
+		"timing_cover": {
+			"does": "Körbezárja a vezérműláncot, és bent tartja az olaját. Benne ül a főtengely első végét körülvevő tömítés.",
+			"where": "A magas alumíniumfedél a motor elején, a szíj mögött.",
+			"fails": "A tömítése vagy a főtengely tömítése szivárog, és az olaj lefolyik a motor elején."
+		},
+		"timing_chain": {
+			"does": "Összeköti a főtengelyt a két vezérműtengellyel, hogy pontosan együtt mozogjanak: a főtengely minden két fordulatára a vezérműtengelyek egyet fordulnak. Sok motorban helyette fogazott gumiszíj van.",
+			"where": "A vezérműfedél mögött, három lánckerék körül fut.",
+			"fails": "Kopással megnyúlik, és hidegindításkor csörög. Ha fogat ugrik vagy elszakad, a szelepek rossz időben nyitnak, és nekiütközhetnek a dugattyúknak."
+		},
+		"cam_sprockets": {
+			"does": "A vezérműtengelyek első végén lévő fogaskerekek, amelyeket a lánc forgat. Mindegyiknek kétszer annyi foga van, mint a főtengely lánckerekének, így a vezérműtengelyek fele fordulatszámmal forognak.",
+			"where": "A két nagy lánckerék a lánc tetején.",
+			"fails": "A kopott, kampósodott fogakon a lánc átugrik."
+		},
+		"crank_sprocket": {
+			"does": "A főtengely első végén lévő kis fogaskerék, amely a vezérműláncot hajtja.",
+			"where": "A lánc alján; feleakkora, mint a vezérműtengely-lánckerekek.",
+			"fails": "A lánccal együtt kopik; készletben cserélik."
+		},
+		"chain_tensioner": {
+			"does": "Felveszi a lánc lazaságát: egy rugó és az olajnyomás által tolt nyomócsap egy elforduló kart szorít a lánc laza ágához.",
+			"where": "Az ívelt kar a lánc kipufogóoldali ága mentén, és a kis test, amely nyomja.",
+			"fails": "Gyenge láncfeszítő mellett a lánc csapkod: indításkor csörgés, amíg fel nem épül az olajnyomás."
+		},
+		"chain_guide": {
+			"does": "Rögzített sín csúszós műanyag felülettel, amely a lánc feszes ágát nyugodtan tartja.",
+			"where": "A lánc szívóoldali ága mentén, a láncfeszítővel szemben.",
+			"fails": "A műanyag felület átkopik vagy darabokra törik, és a darabok az olajteknőben kötnek ki."
+		},
+		"camshafts": {
+			"does": "Tojás alakú bütykökkel ellátott tengelyek. Ahogy a vezérműtengely forog, mindegyik bütyök kinyom egy szelepet, majd hagyja újra bezáródni. A hengerfej tetején lévő két vezérműtengely miatt ez „két felülfekvő vezérműtengelyes” (DOHC) motor.",
+			"where": "Hosszában fekszenek a hengerfej tetején, a szelepfedél alatt; az egyik a szívószelepeket, a másik a kipufogószelepeket működteti.",
+			"fails": "Elégtelen olajozásnál a bütykök lekopnak: a szelepek kevésbé nyitnak, a motor ketyeg és veszít a teljesítményéből."
+		},
+		"intake_cam": {
+			"does": "Nyolc bütyke nyitja a szívószelepeket, és levegőt meg üzemanyagot enged minden hengerbe, amikor annak dugattyúja lefelé halad.",
+			"where": "A vezérműtengely a hengerfej szívócsonk felőli oldalán.",
+			"fails": "Elégtelen olajozásnál a bütykök lekopnak: a szelepek kevésbé nyitnak, a motor ketyeg és veszít a teljesítményéből."
+		},
+		"exhaust_cam": {
+			"does": "Nyolc bütyke nyitja a kipufogószelepeket, és kiengedi az elégett gázt, amikor az egyes dugattyúk felfelé haladnak.",
+			"where": "A vezérműtengely a hengerfej kipufogó-gyűjtőcső felőli oldalán.",
+			"fails": "Elégtelen olajozásnál a bütykök lekopnak: a szelepek kevésbé nyitnak, a motor ketyeg és veszít a teljesítményéből."
+		},
+		"cam_caps": {
+			"does": "Leszorítják a vezérműtengelyeket a hengerfejben lévő csapágyaikba.",
+			"where": "A vezérműtengelyek fölé csavarozott kis ívek sora.",
+			"fails": "Mindegyiknek a saját helyére kell visszakerülnie, sorrendben meghúzva; az összecserélt vagy túlhúzott fedél miatt a vezérműtengely beszorulhat vagy eltörhet."
+		},
+		"head_gasket": {
+			"does": "Tömíti a motorblokk és a hengerfej közötti illesztést: az égő gázt a hengerekben, a hűtőfolyadékot és az olajat a saját csatornáikban tartja.",
+			"where": "A vékony lemez a motorblokk és a hengerfej között, minden henger körül acélgyűrűvel.",
+			"fails": "A „kiégett” tömítésen át a gáz, a hűtőfolyadék és az olaj összekeveredik: fehér kipufogófüst, hűtőfolyadék-fogyás, tejes olaj, túlmelegedés."
+		},
+		"oil_pump": {
+			"does": "A főtengely első vége hajtja; felszívja az olajat a teknőből, és nyomás alatt az olajszűrőn át minden csapágyhoz eljuttatja.",
+			"where": "A főtengely első vége körül, a vezérműlánc mögött.",
+			"fails": "Alacsony olajnyomás. Olaj nélkül a csapágyak másodpercek alatt tönkremehetnek."
+		},
+		"oil_pickup": {
+			"does": "Az olajszivattyú szívószála: a teknő aljáig lenyúló cső szűrőhálóval, amely visszatartja a nagyobb szennyeződéseket.",
+			"where": "Az olajteknő belsejében.",
+			"fails": "Az iszap eltömítheti a szűrőhálót, és a szivattyú nem kap elég olajat."
+		},
+		"head_bolts": {
+			"does": "Tíz hosszú csavar, amely a hengerfejet a tömítésre és a motorblokkra szorítja, mindegyik több tonnás erővel.",
+			"where": "Lefelé a hengerfejen át, a vezérműtengelyek között.",
+			"fails": "Meghúzáskor megnyúlnak, ezért sok közülük csak egyszer használható; az egyenetlen meghúzás elvetemítheti a hengerfejet."
+		},
+		"spark_plugs": {
+			"does": "Ezek adják a szikrát, amely meggyújtja a levegő-üzemanyag keveréket: a tekercs nagyfeszültsége átugorja a gyertya végén lévő kis szikraközt, az égéstér belsejében.",
+			"where": "Hengerenként egy, az égéstér tetejének közepébe csavarva, egy mély akna alján.",
+			"fails": "A kopott vagy elszennyeződött gyertyák gyújtáskimaradást és nehéz indítást okoznak. A színükből látszik, hogyan ég a motor."
+		},
+		"tappets": {
+			"does": "Poharak a bütyök és a szelep vége között: a bütyök a szelepemelőt nyomja, a szelepemelő a szelepet.",
+			"where": "A hengerfej furataiban csúsznak, mindegyik szelep fölött egy.",
+			"fails": "A kopás miatt hézag nyílik a bütyök és a szelepemelő között: a motor ketyeg."
+		},
+		"retainers": {
+			"does": "A szelepszár tetejére rögzített kis tányér, amely a rugó felső végét tartja, hogy a rugó vissza tudja húzni a szelepet.",
+			"where": "Minden szeleprugó tetején.",
+			"fails": "Ha egy elenged, a szelep beesik a hengerbe, és tönkreteszi a motort."
+		},
+		"valve_springs": {
+			"does": "Azonnal visszacsapják a szelepet, amint a bütyök elhaladt.",
+			"where": "Minden szelepszár köré tekeredve, a szelepemelő alatt.",
+			"fails": "A gyenge vagy törött rugó miatt magas fordulaton a szelep „lebeg” (későn zár): gyújtáskimaradás, és a szelep nekiütközhet a dugattyúnak."
+		},
+		"intake_valves": {
+			"does": "Kinyílnak, hogy levegő és üzemanyag jusson a hengerbe, majd lezárják a hengert a sűrítéshez és az égéshez. Ezek a nagyobbik pár, mert a gázt beszívni nehezebb, mint kitolni.",
+			"where": "Hengerenként kettő, minden égéstér szívóoldalán.",
+			"fails": "A szelepen vagy a szelepülésen lerakódott korom miatt nem zár tömören: kompresszióvesztés."
+		},
+		"exhaust_valves": {
+			"does": "Kinyílnak, hogy kiengedjék az elégett gázt. Ezek a kisebbik pár, és vörösizzásig hevülnek, ezért hőálló acélból készülnek.",
+			"where": "Hengerenként kettő, minden égéstér kipufogóoldalán.",
+			"fails": "A „kiégett” szelep már nem zár: nem működő henger, alacsony kompresszióval."
+		},
+		"pistons": {
+			"does": "Fel-le csúsznak a hengerekben. Az égő gáz mindegyiket több tonnás erővel nyomja lefelé: ez a nyomás adja a motor teljesítményét.",
+			"where": "Az alumíniumalkatrészek a hengerek belsejében; a tetejükön lévő mélyedések helyet adnak a szelepeknek.",
+			"fails": "Túlmelegedés vagy kopogás megrepesztheti vagy megolvaszthatja őket. A kopott dugattyúk hidegen zörögnek („dugattyúbillegés”)."
+		},
+		"piston_rings": {
+			"does": "Rugalmas, felhasított gyűrűk a dugattyú körüli hornyokban. A felső kettő a dugattyú fölötti gázt zárja el; az alsó lekaparja az olajat a hengerfalról.",
+			"where": "Három gyűrű minden dugattyú teteje közelében.",
+			"fails": "A kopott gyűrűk mellett a gáz átfúj (kompresszióvesztés), és olaj ég el (kék füst)."
+		},
+		"comp_rings": {
+			"does": "A felső két gyűrű: a dugattyú fölött tartják az égő gázt, és a dugattyú hőjét a hengerfalra vezetik.",
+			"where": "A két keskeny gyűrű, amely minden dugattyún a legközelebb van a tetejéhez.",
+			"fails": "A kopott gyűrűk mellett a gáz átfúj a forgattyúházba: kompresszió- és teljesítményvesztés."
+		},
+		"oil_rings": {
+			"does": "Az alsó gyűrű: lekaparja a felesleges olajat a hengerfalról, és a mögötte lévő, dugattyún átmenő furatokon keresztül visszavezeti a teknőbe.",
+			"where": "A szélesebb, legalsó gyűrű minden dugattyún.",
+			"fails": "Ha kopott vagy beragadt, olaj jut fel az égéstérbe, ahol elég: kék füst és csökkenő olajszint."
+		},
+		"piston_pins": {
+			"does": "Üreges acélcsap, amely csuklósan összeköti a dugattyút a hajtókar felső végével.",
+			"where": "Keresztben minden dugattyún, az oldalain lévő furatokon át, közvetlenül a gyűrűk alatt.",
+			"fails": "A kopás halk, kettős kopogást okoz."
+		},
+		"rods": {
+			"does": "Összekötik az egyes dugattyúkat a főtengellyel, és a dugattyú fel-le mozgását a főtengely forgásává alakítják.",
+			"where": "Minden dugattyú alatt: a hajtókarszemben van a dugattyúcsapszeg, a csavarozott fedéllel kettéosztott hajtókarfej pedig egy forgattyúcsap köré illeszkedik.",
+			"fails": "„Kidobja a hajtókart”: egy hajtókar eltörik vagy a csapágya tönkremegy, és a hajtókar átütheti a motorblokkot."
+		},
+		"rod_caps": {
+			"does": "A hajtókarfej alsó fele, a forgattyúcsap köré csavarozva.",
+			"where": "Minden forgattyúcsap alatt, két csavarral rögzítve.",
+			"fails": "Minden fedelet a saját hajtókarjával együtt munkálnak meg, és arra kell visszaszerelni, ugyanabban az irányban, különben a csapágy tönkremehet."
+		},
+		"rod_bearings": {
+			"does": "Vékony, lágy fém csapágycsészék a hajtókar és a forgattyúcsap között. Járó motornál a csap egy nyomás alatti olajfilmen úszik, és nem ér hozzájuk.",
+			"where": "Két félben, minden hajtókarfej belsejében.",
+			"fails": "Elégtelen olajozásnál kopnak és kopognak („hajtókarkopogás”), aztán elforognak a hajtókarban, és tönkreteszik a forgattyúcsapot."
+		},
+		"crankshaft": {
+			"does": "A dugattyúk fel-le mozgását forgássá alakítja. Mindegyik hajtókar egy excentrikus forgattyúcsapra (forgattyúkönyökre) nyom; a szemközti ellensúlyok kiegyensúlyozzák.",
+			"where": "A motorblokk alján, hosszában, öt főcsapágyban. Első végén a vezérmű-lánckerék és a szíjtárcsa, hátsó végén a lendkerék van.",
+			"fails": "Elégtelen olajozásnál a csapjai kopnak és megkarcolódnak; ritkán meg is reped."
+		},
+		"main_bearings": {
+			"does": "Lágy csapágyfémből készült csészék, amelyekben a főtengely forog, nyomás alatti olajon úszva.",
+			"where": "Öt pár: a felső felek a motorblokkban, az alsók a főcsapágyfedelekben.",
+			"fails": "A kopott csapágyak alacsony olajnyomást és terhelés alatt mély kopogást okoznak."
+		},
+		"main_caps": {
+			"does": "Öt vasív, amely alulról a motorblokkba csavarozva a csapágyaiban tartja a főtengelyt.",
+			"where": "A főtengely alatt, az olajteknő takarásában.",
+			"fails": "Mindegyiket a helyén, a motorblokkal együtt munkálják meg, és ugyanarra a helyre, ugyanabban az irányban kell visszakerülnie, különben a főtengely megszorul."
+		}
+	}
+}

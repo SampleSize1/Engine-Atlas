@@ -1,3 +1,4 @@
+// @ts-check
 // Engine Atlas: what only this atlas does. The rest is the shared atlas engine (../atlas-engine/atlas.js), which the
 // page starts with `extend: machine`. The engine hands this file what it may use (api) and calls the functions returned
 // at the bottom at fixed points: when it makes a piece, draws a frame, is about to show a part, gets a key or a voice

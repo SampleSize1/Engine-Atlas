@@ -1,0 +1,921 @@
+{
+	"ui": {
+		"canvas_aria": "Silnik samochodowy w 3D. Przeciągnij, żeby obrócić, przewiń albo uszczypnij, żeby przybliżyć, kliknij część, żeby ją wybrać.",
+		"rail_aria": "Układy silnika",
+		"loading_name": "Silnik",
+		"sub": "Poznaj każdą część silnika",
+		"review_hint": "Kliknij dowolną część, żeby zobaczyć jej nazwę.",
+		"voice_title": "Polecenia głosowe (V), tylko po angielsku. Powiedz układ albo widok, np. „cooling”, „take it apart”, „run the engine” albo „whole engine”.",
+		"explode": "Rozbierz",
+		"explode_aria": "Jak bardzo silnik jest rozebrany",
+		"ex_0": "Złożony",
+		"ex_1": "Bez pokryw",
+		"ex_2": "Bez głowicy",
+		"ex_3": "Cały rozebrany",
+		"ex_0_title": "Cały silnik, tak jak siedzi w samochodzie",
+		"ex_1_title": "Pokrywy, kolektory i przykręcane części zdjęte",
+		"ex_2_title": "Do tego głowica i łańcuch rozrządu zdjęte z bloku",
+		"ex_3_title": "Każda część osobno: tłoki wyjęte, wał korbowy na dole, zawory wyjęte z głowicy",
+		"look_front": "Przód",
+		"look_rear": "Tył",
+		"look_intake": "Dolot",
+		"look_exhaust": "Wydech",
+		"look_bottom": "Spód",
+		"look_front_title": "Przód silnika: pasek, a za jego pokrywą łańcuch rozrządu",
+		"look_rear_title": "Tył: strona koła zamachowego",
+		"look_intake_title": "Strona dolotowa: przepustnica, kolektor dolotowy i wtryskiwacze",
+		"look_exhaust_title": "Strona wydechowa: kolektor wydechowy i katalizator",
+		"run_speed": "Prędkość pracy",
+		"run_slow": "Wolno",
+		"run_medium": "Średnio",
+		"run_fast": "Szybko",
+		"run_btn": "Uruchom silnik",
+		"run_stop": "Stop",
+		"run_title": "Uruchom silnik w zwolnionym tempie i obejrzyj cztery suwy (G). Obudowy stają się szklane, żeby było widać ruchome części.",
+		"run_study_only": "Silnik pracuje w trybie Poznaj. Przełącz na Poznaj, żeby go obejrzeć.",
+		"run_eyebrow": "Praca · cykl czterosuwowy",
+		"run_name": "Ssanie · Sprężanie · Praca · Wydech",
+		"run_meta": "Kolejność zapłonu 1–3–4–2 · wał korbowy obraca się dwa razy na cykl, wałki rozrządu raz · G albo Esc, żeby zatrzymać",
+		"stroke_intake": "Ssanie",
+		"stroke_compression": "Sprężanie",
+		"stroke_power": "Praca",
+		"stroke_exhaust": "Wydech",
+		"stroke_intake_text": "tłok idzie w dół, a otwarte zawory dolotowe wpuszczają mgiełkę powietrza i benzyny (niebieska).",
+		"stroke_compression_text": "wszystkie cztery zawory są zamknięte; tłok idzie w górę i ściska mieszankę do jednej dziesiątej jej objętości (fioletowa).",
+		"stroke_power_text": "iskra ją zapala; płonący gaz pcha tłok w dół (pomarańczowy). Tylko ten suw daje moc.",
+		"stroke_exhaust_text": "zawory wydechowe się otwierają, a wznoszący się tłok wypycha spaliny (szare). Potem wszystko zaczyna się od nowa.",
+		"xray_title": "Patrz przez wszystko i kliknij część pod spodem (X)",
+		"peel_title": "Kliknij część, żeby ją ukryć i zobaczyć, co jest za nią. Shift-klik robi to samo.",
+		"reset_title": "Ustaw na nowo widok silnika albo pokazywanej części (R)",
+		"view_hint_narrow": "Przybliżenie pokazuje jeden układ; quiz trwa dalej. Rozbierz otwiera silnik. Rentgen pozwala dotknąć części przez wszystko przed nią.",
+		"bones": "Części",
+		"set_names": "Główne 44",
+		"set_all": "Wszystkie 61",
+		"set_hint_names": "44 części, o których słyszał każdy kierowca, od pokrywy zaworów po wał korbowy. Liczy się każda z zestawu: kliknij dowolny tłok dla „Tłoki”.",
+		"set_hint_all": "Wszystkie 61 części, aż po panewki, pokrywy korbowodów, prowadnicę łańcucha i czujniki.",
+		"find_bone": "Znajdź część",
+		"search_ph": "np. tłok, alternator, wałek",
+		"credit": "Model 3D: zbudowany w kodzie dla tego narzędzia, {cc}. Autor: @samplesize_1.",
+		"what_all": "Przełączam na wszystkie 61",
+		"what_names": "Przełączam na główne 44",
+		"thats_the_reveal": "To jest: {name}. Kliknij świecącą część.",
+		"show_hidden": {
+			"one": "Pokaż {n} ukrytą część",
+			"few": "Pokaż {n} ukryte części",
+			"many": "Pokaż {n} ukrytych części",
+			"other": "Pokaż {n} ukrytej części"
+		},
+		"zoom_key_title": "Klawisz {k}. Pokazuje ten układ w całości i przyciemnia resztę.",
+		"not_in_quiz": "{area}: ten układ nie należy do tego quizu.",
+		"zoom_electrical": "Elektryka",
+		"zoom_bottom": "Dół silnika",
+		"zoom_top": "Góra silnika",
+		"zoom_air": "Dolot",
+		"zoom_exhaust": "Wydech",
+		"zoom_lube": "Smarowanie",
+		"zoom_cooling": "Chłodzenie",
+		"zoom_belt": "Paski",
+		"voice_listening": "Słucham… powiedz „cooling”, „bottom end”, „take it apart”, „run the engine”, „whole engine”",
+		"study_meta": "{i} z {n} · ← →, żeby przejść dalej (silnik otwiera się, im głębiej idziesz), kliknij dowolną część, Esc, żeby wyczyścić",
+		"peek_meta": "Nie w tym zestawie: ustaw Części na wszystkie 61, żeby o nią pytać · ← → wróć do listy",
+		"no_bones": "Brak części w tym wyborze",
+		"reveal_eyebrow": "Tu jest. Kliknij świecącą część",
+		"rail_title": "Ucz się jednego układu naraz",
+		"whole_body": "Cały silnik",
+		"hint_study": "Przechodź przez części strzałkami, od zewnątrz do środka: silnik rozbiera się, im głębiej idziesz. Kliknij dowolną część, żeby ją nazwać, albo naciśnij Uruchom silnik, żeby zobaczyć, jak pracuje. Bez punktów.",
+		"hint_practice": "Znajdź każdą część. Pomyłki wracają kilka pytań później, aż odpowiesz dobrze. Silnik otwiera się tak bardzo, jak potrzeba dla danej części; resztę osiągniesz przez Rozbierz albo Rentgen.",
+		"hint_test": "Każda część raz, na czas, bez pomocy. Twój najlepszy wynik zapisuje się w tej przeglądarce.",
+		"hints_hint_on": "Nazwy mają swoje inne popularne nazwy i podpowiedź, np. „Miska olejowa (karter)” albo „Koło pasowe wału korbowego (tłumik drgań)”.",
+		"hints_hint_off": "Same nazwy, np. „Miska olejowa” i „Koło pasowe wału korbowego”.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> poprzednia / następna · <kbd>G</kbd> uruchom silnik",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> przybliż układ · <kbd>[</kbd> <kbd>]</kbd> rozbierz / złóż · <kbd>Esc</kbd> wyczyść wybór, potem oddal · <kbd>V</kbd> głos · <kbd>H</kbd> podpowiedzi · <kbd>X</kbd> rentgen · <kbd>C</kbd> czysty widok · <kbd>R</kbd> zresetuj widok",
+		"toast_hints_off": "Podpowiedzi wyłączone: same nazwy",
+		"peel_on": "Tryb ukrywania włączony: kliknięcie części ją ukrywa.",
+		"note_does": "Zadanie:",
+		"note_where": "Gdzie:",
+		"note_fails": "Gdy się psuje:"
+	},
+	"units": {
+		"valve_cover": [
+			"Pokrywa zaworów (pokrywa głowicy)",
+			"Pokrywa zaworów"
+		],
+		"oil_cap": [
+			"Korek wlewu oleju (tu dolewa się olej)",
+			"Korek wlewu oleju"
+		],
+		"ignition_coils": [
+			"Cewki zapłonowe (cewki ołówkowe)",
+			"Cewki zapłonowe"
+		],
+		"oil_pan": [
+			"Miska olejowa (karter)",
+			"Miska olejowa"
+		],
+		"drain_plug": [
+			"Korek spustowy oleju (korek miski)",
+			"Korek spustowy oleju"
+		],
+		"throttle_body": [
+			"Przepustnica (zawór powietrza, którym steruje pedał gazu)",
+			"Przepustnica"
+		],
+		"intake_manifold": [
+			"Kolektor dolotowy (kolektor ssący)",
+			"Kolektor dolotowy"
+		],
+		"fuel_rail": [
+			"Listwa wtryskowa (zasila wtryskiwacze)",
+			"Listwa wtryskowa"
+		],
+		"injectors": [
+			"Wtryskiwacze",
+			"Wtryskiwacze"
+		],
+		"exhaust_manifold": [
+			"Kolektor wydechowy (kolektor wylotowy)",
+			"Kolektor wydechowy"
+		],
+		"cat": [
+			"Katalizator (kat)",
+			"Katalizator"
+		],
+		"o2_sensor": [
+			"Sonda lambda (czujnik tlenu)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Koło pasowe wału korbowego (tłumik drgań)",
+			"Koło pasowe wału korbowego"
+		],
+		"belt": [
+			"Pasek wielorowkowy (pasek osprzętu, pasek napędowy)",
+			"Pasek wielorowkowy"
+		],
+		"belt_tensioner": [
+			"Napinacz paska (trzyma pasek napięty)",
+			"Napinacz paska"
+		],
+		"idler_pulley": [
+			"Rolka prowadząca (prowadzi pasek)",
+			"Rolka prowadząca"
+		],
+		"alternator": [
+			"Alternator (wytwarza prąd)",
+			"Alternator"
+		],
+		"ac_compressor": [
+			"Sprężarka klimatyzacji (pompa klimatyzacji)",
+			"Sprężarka klimatyzacji"
+		],
+		"water_pump": [
+			"Pompa wody (pompa płynu chłodzącego)",
+			"Pompa wody"
+		],
+		"thermostat_housing": [
+			"Obudowa termostatu (wylot płynu chłodzącego)",
+			"Obudowa termostatu"
+		],
+		"coolant_sensor": [
+			"Czujnik temperatury płynu chłodzącego",
+			"Czujnik temperatury płynu chłodzącego"
+		],
+		"starter": [
+			"Rozrusznik (starter)",
+			"Rozrusznik"
+		],
+		"flywheel": [
+			"Koło zamachowe",
+			"Koło zamachowe"
+		],
+		"oil_filter": [
+			"Filtr oleju",
+			"Filtr oleju"
+		],
+		"dipstick": [
+			"Bagnet oleju (miarka poziomu oleju)",
+			"Bagnet oleju"
+		],
+		"oil_pressure_switch": [
+			"Czujnik ciśnienia oleju (włącznik ciśnienia oleju)",
+			"Czujnik ciśnienia oleju"
+		],
+		"crank_sensor": [
+			"Czujnik położenia wału korbowego (czujnik wału)",
+			"Czujnik położenia wału korbowego"
+		],
+		"knock_sensor": [
+			"Czujnik spalania stukowego (wyłapuje stuki)",
+			"Czujnik spalania stukowego"
+		],
+		"cam_sensor": [
+			"Czujnik położenia wałka rozrządu (czujnik wałka)",
+			"Czujnik położenia wałka rozrządu"
+		],
+		"timing_cover": [
+			"Pokrywa rozrządu (pokrywa przednia)",
+			"Pokrywa rozrządu"
+		],
+		"head": [
+			"Głowica cylindrów (głowica)",
+			"Głowica cylindrów"
+		],
+		"block": [
+			"Blok cylindrów (blok silnika)",
+			"Blok cylindrów"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Łańcuch rozrządu",
+			"Łańcuch rozrządu"
+		],
+		"cam_sprockets": [
+			"Koła zębate wałków rozrządu (zębatki wałków)",
+			"Koła zębate wałków rozrządu"
+		],
+		"crank_sprocket": [
+			"Koło zębate wału korbowego (zębatka wału)",
+			"Koło zębate wału korbowego"
+		],
+		"chain_tensioner": [
+			"Napinacz łańcucha rozrządu",
+			"Napinacz łańcucha rozrządu"
+		],
+		"chain_guide": [
+			"Prowadnica łańcucha rozrządu (ślizg)",
+			"Prowadnica łańcucha rozrządu"
+		],
+		"intake_cam": [
+			"Wałek rozrządu dolotowy (otwiera zawory dolotowe)",
+			"Wałek rozrządu dolotowy"
+		],
+		"exhaust_cam": [
+			"Wałek rozrządu wydechowy (otwiera zawory wydechowe)",
+			"Wałek rozrządu wydechowy"
+		],
+		"cam_caps": [
+			"Pokrywy łożysk wałków rozrządu",
+			"Pokrywy łożysk wałków rozrządu"
+		],
+		"head_gasket": [
+			"Uszczelka pod głowicą",
+			"Uszczelka pod głowicą"
+		],
+		"oil_pump": [
+			"Pompa oleju",
+			"Pompa oleju"
+		],
+		"oil_pickup": [
+			"Smok olejowy (rurka ssąca z sitkiem)",
+			"Smok olejowy"
+		],
+		"head_bolts": [
+			"Śruby głowicy",
+			"Śruby głowicy"
+		],
+		"spark_plugs": [
+			"Świece zapłonowe",
+			"Świece zapłonowe"
+		],
+		"tappets": [
+			"Popychacze szklankowe (szklanki)",
+			"Popychacze szklankowe"
+		],
+		"retainers": [
+			"Talerzyki sprężyn zaworowych",
+			"Talerzyki sprężyn zaworowych"
+		],
+		"valve_springs": [
+			"Sprężyny zaworowe",
+			"Sprężyny zaworowe"
+		],
+		"intake_valves": [
+			"Zawory dolotowe (zawory ssące)",
+			"Zawory dolotowe"
+		],
+		"exhaust_valves": [
+			"Zawory wydechowe",
+			"Zawory wydechowe"
+		],
+		"pistons": [
+			"Tłoki",
+			"Tłoki"
+		],
+		"comp_rings": [
+			"Pierścienie uszczelniające (dwa górne pierścienie tłoka)",
+			"Pierścienie uszczelniające"
+		],
+		"oil_rings": [
+			"Pierścienie zgarniające (dolny pierścień tłoka)",
+			"Pierścienie zgarniające"
+		],
+		"piston_pins": [
+			"Sworznie tłokowe (sworznie)",
+			"Sworznie tłokowe"
+		],
+		"rods": [
+			"Korbowody",
+			"Korbowody"
+		],
+		"rod_caps": [
+			"Pokrywy korbowodów (pokrywy stóp korbowodów)",
+			"Pokrywy korbowodów"
+		],
+		"rod_bearings": [
+			"Panewki korbowodowe (panewki stóp korbowodów)",
+			"Panewki korbowodowe"
+		],
+		"crankshaft": [
+			"Wał korbowy (wał)",
+			"Wał korbowy"
+		],
+		"main_bearings": [
+			"Panewki główne (panewki wału korbowego)",
+			"Panewki główne"
+		],
+		"main_caps": [
+			"Pokrywy łożysk głównych",
+			"Pokrywy łożysk głównych"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Pokrywa zaworów (pokrywa głowicy)",
+			"Pokrywa zaworów"
+		],
+		"oil_cap": [
+			"Korek wlewu oleju (tu dolewa się olej)",
+			"Korek wlewu oleju"
+		],
+		"ignition_coils": [
+			"Cewki zapłonowe (cewki ołówkowe)",
+			"Cewki zapłonowe"
+		],
+		"oil_pan": [
+			"Miska olejowa (karter)",
+			"Miska olejowa"
+		],
+		"drain_plug": [
+			"Korek spustowy oleju (korek miski)",
+			"Korek spustowy oleju"
+		],
+		"throttle_body": [
+			"Przepustnica (zawór powietrza, którym steruje pedał gazu)",
+			"Przepustnica"
+		],
+		"intake_manifold": [
+			"Kolektor dolotowy (kolektor ssący)",
+			"Kolektor dolotowy"
+		],
+		"fuel_rail": [
+			"Listwa wtryskowa (zasila wtryskiwacze)",
+			"Listwa wtryskowa"
+		],
+		"injectors": [
+			"Wtryskiwacze",
+			"Wtryskiwacze"
+		],
+		"exhaust_manifold": [
+			"Kolektor wydechowy (kolektor wylotowy)",
+			"Kolektor wydechowy"
+		],
+		"cat": [
+			"Katalizator (kat)",
+			"Katalizator"
+		],
+		"o2_sensor": [
+			"Sonda lambda (czujnik tlenu)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Koło pasowe wału korbowego (tłumik drgań)",
+			"Koło pasowe wału korbowego"
+		],
+		"belt": [
+			"Pasek wielorowkowy (pasek osprzętu, pasek napędowy)",
+			"Pasek wielorowkowy"
+		],
+		"belt_tensioner": [
+			"Napinacz paska (trzyma pasek napięty)",
+			"Napinacz paska"
+		],
+		"idler_pulley": [
+			"Rolka prowadząca (prowadzi pasek)",
+			"Rolka prowadząca"
+		],
+		"alternator": [
+			"Alternator (wytwarza prąd)",
+			"Alternator"
+		],
+		"ac_compressor": [
+			"Sprężarka klimatyzacji (pompa klimatyzacji)",
+			"Sprężarka klimatyzacji"
+		],
+		"water_pump": [
+			"Pompa wody (pompa płynu chłodzącego)",
+			"Pompa wody"
+		],
+		"thermostat_housing": [
+			"Obudowa termostatu (wylot płynu chłodzącego)",
+			"Obudowa termostatu"
+		],
+		"coolant_sensor": [
+			"Czujnik temperatury płynu chłodzącego",
+			"Czujnik temperatury płynu chłodzącego"
+		],
+		"starter": [
+			"Rozrusznik (starter)",
+			"Rozrusznik"
+		],
+		"flywheel": [
+			"Koło zamachowe",
+			"Koło zamachowe"
+		],
+		"oil_filter": [
+			"Filtr oleju",
+			"Filtr oleju"
+		],
+		"dipstick": [
+			"Bagnet oleju (miarka poziomu oleju)",
+			"Bagnet oleju"
+		],
+		"oil_pressure_switch": [
+			"Czujnik ciśnienia oleju (włącznik ciśnienia oleju)",
+			"Czujnik ciśnienia oleju"
+		],
+		"crank_sensor": [
+			"Czujnik położenia wału korbowego (czujnik wału)",
+			"Czujnik położenia wału korbowego"
+		],
+		"knock_sensor": [
+			"Czujnik spalania stukowego (wyłapuje stuki)",
+			"Czujnik spalania stukowego"
+		],
+		"cam_sensor": [
+			"Czujnik położenia wałka rozrządu (czujnik wałka)",
+			"Czujnik położenia wałka rozrządu"
+		],
+		"timing_cover": [
+			"Pokrywa rozrządu (pokrywa przednia)",
+			"Pokrywa rozrządu"
+		],
+		"head": [
+			"Głowica cylindrów (głowica)",
+			"Głowica cylindrów"
+		],
+		"block": [
+			"Blok cylindrów (blok silnika)",
+			"Blok cylindrów"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Łańcuch rozrządu",
+			"Łańcuch rozrządu"
+		],
+		"cam_sprockets": [
+			"Koła zębate wałków rozrządu (zębatki wałków)",
+			"Koła zębate wałków rozrządu"
+		],
+		"crank_sprocket": [
+			"Koło zębate wału korbowego (zębatka wału)",
+			"Koło zębate wału korbowego"
+		],
+		"chain_tensioner": [
+			"Napinacz łańcucha rozrządu",
+			"Napinacz łańcucha rozrządu"
+		],
+		"chain_guide": [
+			"Prowadnica łańcucha rozrządu (ślizg)",
+			"Prowadnica łańcucha rozrządu"
+		],
+		"camshafts": [
+			"Wałki rozrządu (wałki)",
+			"Wałki rozrządu"
+		],
+		"cam_caps": [
+			"Pokrywy łożysk wałków rozrządu",
+			"Pokrywy łożysk wałków rozrządu"
+		],
+		"head_gasket": [
+			"Uszczelka pod głowicą",
+			"Uszczelka pod głowicą"
+		],
+		"oil_pump": [
+			"Pompa oleju",
+			"Pompa oleju"
+		],
+		"oil_pickup": [
+			"Smok olejowy (rurka ssąca z sitkiem)",
+			"Smok olejowy"
+		],
+		"head_bolts": [
+			"Śruby głowicy",
+			"Śruby głowicy"
+		],
+		"spark_plugs": [
+			"Świece zapłonowe",
+			"Świece zapłonowe"
+		],
+		"tappets": [
+			"Popychacze szklankowe (szklanki)",
+			"Popychacze szklankowe"
+		],
+		"retainers": [
+			"Talerzyki sprężyn zaworowych",
+			"Talerzyki sprężyn zaworowych"
+		],
+		"valve_springs": [
+			"Sprężyny zaworowe",
+			"Sprężyny zaworowe"
+		],
+		"intake_valves": [
+			"Zawory dolotowe (zawory ssące)",
+			"Zawory dolotowe"
+		],
+		"exhaust_valves": [
+			"Zawory wydechowe",
+			"Zawory wydechowe"
+		],
+		"pistons": [
+			"Tłoki",
+			"Tłoki"
+		],
+		"piston_rings": [
+			"Pierścienie tłokowe",
+			"Pierścienie tłokowe"
+		],
+		"piston_pins": [
+			"Sworznie tłokowe (sworznie)",
+			"Sworznie tłokowe"
+		],
+		"rods": [
+			"Korbowody",
+			"Korbowody"
+		],
+		"rod_bearings": [
+			"Panewki korbowodowe (panewki stóp korbowodów)",
+			"Panewki korbowodowe"
+		],
+		"crankshaft": [
+			"Wał korbowy (wał)",
+			"Wał korbowy"
+		],
+		"main_bearings": [
+			"Panewki główne (panewki wału korbowego)",
+			"Panewki główne"
+		],
+		"main_caps": [
+			"Pokrywy łożysk głównych",
+			"Pokrywy łożysk głównych"
+		]
+	},
+	"regions": {
+		"bottom": "Dół silnika",
+		"top": "Góra silnika",
+		"air": "Powietrze i paliwo",
+		"exhaust": "Układ wydechowy",
+		"electrical": "Zapłon i elektryka",
+		"lube": "Smarowanie",
+		"cooling": "Chłodzenie",
+		"belt": "Napęd paskowy"
+	},
+	"subs": {
+		"b_block": "Blok i wał korbowy",
+		"b_pistons": "Tłoki i korbowody",
+		"t_head": "Głowica i pokrywy",
+		"t_valves": "Wałki i zawory",
+		"t_timing": "Rozrząd",
+		"air_all": "Powietrze i paliwo",
+		"exhaust_all": "Układ wydechowy",
+		"e_ignition": "Zapłon",
+		"e_power": "Rozruch i ładowanie",
+		"e_sensors": "Czujniki",
+		"lube_all": "Smarowanie",
+		"cooling_all": "Chłodzenie",
+		"belt_all": "Napęd paskowy"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Szczelnie zamyka głowicę od góry, żeby olej rozpryskiwany na wałki rozrządu pozostał w środku. Wzdłuż jej krawędzi biegnie gumowa uszczelka.",
+			"where": "Pokrywa na samej górze silnika; to na niej siedzą cewki zapłonowe i korek wlewu oleju.",
+			"fails": "Jej uszczelka z wiekiem twardnieje i olej cieknie po boku silnika: to jeden z najczęstszych wycieków oleju, a przy tym tani w naprawie."
+		},
+		"oil_cap": {
+			"does": "Zamyka otwór, przez który wlewa się świeży olej.",
+			"where": "Na górze pokrywy zaworów, zwykle oznaczony symbolem oliwiarki albo klasą lepkości oleju.",
+			"fails": "Gdy jest niedokręcony albo go brakuje, olej pryska na silnik. Osad podobny do majonezu pod korkiem może świadczyć o wielu krótkich trasach albo o tym, że do oleju dostaje się płyn chłodzący."
+		},
+		"ignition_coils": {
+			"does": "Podnoszą napięcie akumulatora z 12 woltów do dziesiątek tysięcy woltów, których potrzebuje iskra. Tu każda świeca zapłonowa ma własną cewkę osadzoną bezpośrednio na niej (cewka nasadkowa).",
+			"where": "Cztery w rzędzie na pokrywie zaworów, każda ze złączem elektrycznym.",
+			"fails": "Przy uszkodzonej cewce w jednym cylindrze nie ma zapłonu: to wypadanie zapłonu. Silnik się trzęsie, traci moc, a kontrolka silnika miga."
+		},
+		"head": {
+			"does": "Zamyka cylindry od góry i tworzy sklepienie każdej komory spalania. Mieści zawory, wałki rozrządu i świece zapłonowe oraz kanały, którymi wpływa powietrze, uchodzą spaliny i krążą płyn chłodzący i olej.",
+			"where": "Duży aluminiowy odlew między blokiem a pokrywą zaworów.",
+			"fails": "Od przegrzania może się wypaczyć albo pęknąć, a wypaczona głowica może przepalić uszczelkę pod głowicą."
+		},
+		"block": {
+			"does": "Główny korpus silnika. Jego cztery cylindry prowadzą tłoki, w łożyskach wzdłuż jego dołu obraca się wał korbowy, a kanałami wokół cylindrów płynie płyn chłodzący.",
+			"where": "Największy odlew, w samym środku wszystkiego; przykręca się do niego niemal każda inna część.",
+			"fails": "Psuje się rzadko. Może pęknąć od silnego przegrzania albo od zamarzniętego płynu chłodzącego; przez zużyte ścianki cylindrów silnik spala olej."
+		},
+		"oil_pan": {
+			"does": "Mieści zapas oleju silnika (tu od czterech do pięciu litrów) i zamyka silnik od dołu.",
+			"where": "Misa pod blokiem: najniżej położona część silnika.",
+			"fails": "Jest nisko, więc krawężnik albo coś leżącego na drodze może ją wgnieść; jej uszczelka i korek spustowy to częste miejsca wycieków."
+		},
+		"drain_plug": {
+			"does": "Odkręca się go przy każdej wymianie oleju, żeby spuścić stary olej.",
+			"where": "Pojedyncza śruba nisko z boku głębszej części miski olejowej.",
+			"fails": "Zbyt mocne dokręcenie zrywa gwint w misce; ponowne użycie starej podkładki uszczelniającej może skończyć się kapaniem."
+		},
+		"throttle_body": {
+			"does": "Obudowa z klapką (tzw. motylkiem), która ustala, ile powietrza zasysa silnik. Wciśnięcie pedału gazu ją otwiera; więcej powietrza z dopasowaną do niego dawką paliwa oznacza większą moc.",
+			"where": "U wejścia do kolektora dolotowego, tam gdzie dochodzi przewód od filtra powietrza.",
+			"fails": "Wokół klapki gromadzi się nagar: silnik pracuje nierówno albo obroty falują na biegu jałowym. Zwykle pomaga czyszczenie."
+		},
+		"intake_manifold": {
+			"does": "Rozdziela zasysane powietrze po równo między cztery cylindry: jeden zbiornik (komora wyrównawcza) i od niego osobna rura (przewód dolotowy) do kanałów dolotowych każdego cylindra.",
+			"where": "Zespół czterech wygiętych rur po stronie dolotowej głowicy.",
+			"fails": "Nieszczelna uszczelka albo pęknięty kolektor wpuszcza powietrze, którego sterownik silnika nie zmierzył („lewe powietrze”): nierówny bieg jałowy i kod błędu zbyt ubogiej mieszanki."
+		},
+		"fuel_rail": {
+			"does": "Rura, w której benzyna jest pod ciśnieniem; zasila wszystkie cztery wtryskiwacze.",
+			"where": "Prosta rura biegnąca w poprzek nad górnymi końcami wtryskiwaczy.",
+			"fails": "Sama rzadko się psuje; nieszczelne uszczelki wtryskiwaczy w miejscu, gdzie łączą się z listwą, dają zapach benzyny, a to grozi pożarem."
+		},
+		"injectors": {
+			"does": "Otwierane elektrycznie dysze, które rozpylają drobną mgiełkę benzyny w powietrzu tuż przed zaworami dolotowymi; każda otwiera się na kilka tysięcznych sekundy. Ten silnik wtryskuje paliwo do kanałów dolotowych; wiele nowszych rozpyla je bezpośrednio do cylindra (wtrysk bezpośredni).",
+			"where": "Po jednym na cylinder, między listwą wtryskową a kolektorem dolotowym.",
+			"fails": "Zapchane albo nieszczelne wtryskiwacze powodują wypadanie zapłonów, nierówną pracę i duże zużycie paliwa."
+		},
+		"exhaust_manifold": {
+			"does": "Zbiera spaliny z czterech kanałów wydechowych i prowadzi je do jednej rury.",
+			"where": "Cztery rury po stronie wydechowej głowicy: jedna z najgorętszych części na zewnątrz silnika.",
+			"fails": "Od ciągłego nagrzewania i stygnięcia pęka albo przepala się jego uszczelka: słychać cykanie, najgłośniejsze na zimnym silniku."
+		},
+		"cat": {
+			"does": "Oczyszcza spaliny. W środku ceramiczny wkład o strukturze plastra miodu, pokryty platyną, palladem i rodem, zamienia tlenek węgla, niespalone paliwo i tlenki azotu w dwutlenek węgla, wodę i azot.",
+			"where": "Puszka w układzie wydechowym tuż za kolektorem.",
+			"fails": "Zapycha się albo przestaje działać po wypadaniu zapłonów lub spalaniu oleju: spadek mocy, zapach zgniłych jaj, niezaliczone badanie spalin. Złodzieje kradną go też dla metali szlachetnych."
+		},
+		"o2_sensor": {
+			"does": "Mierzy ilość tlenu pozostałego w spalinach, żeby sterownik silnika mógł utrzymać właściwy skład mieszanki paliwowo-powietrznej.",
+			"where": "Wkręcona w układ wydechowy tuż przed katalizatorem; większość samochodów ma drugą za nim, tu niepokazaną.",
+			"fails": "Wolno reagująca albo martwa sonda zwiększa zużycie paliwa i zapala kontrolkę silnika."
+		},
+		"crank_pulley": {
+			"does": "Przykręcone do przedniego końca wału korbowego, napędza pasek. Gumowy pierścień w jego wnętrzu tłumi drgania skrętne wału korbowego: stąd jego druga nazwa, „tłumik drgań”.",
+			"where": "Duże koło pasowe na dole przedniej strony silnika.",
+			"fails": "Guma z wiekiem pęka, a zewnętrzny pierścień przesuwa się albo bije: piszczenie paska, drgania, znaki ustawcze, które przestają się pokrywać."
+		},
+		"belt": {
+			"does": "Jeden długi pasek wielorowkowy, który przenosi obrót wału korbowego na alternator, pompę wody i sprężarkę klimatyzacji.",
+			"where": "Opasuje koła pasowe z przodu silnika.",
+			"fails": "Z wiekiem pęka i piszczy. Jeśli się zerwie, akumulator przestaje się ładować, a (tutaj) staje pompa wody, więc silnik przegrzewa się w ciągu kilku minut."
+		},
+		"belt_tensioner": {
+			"does": "Ramię ze sprężyną i rolką, które dociska pasek, żeby pozostał napięty, gdy się rozciąga i zużywa.",
+			"where": "Gładka rolka na ramieniu ze sprężyną, dociśnięta do grzbietu paska.",
+			"fails": "Słaba sprężyna pozwala paskowi się ślizgać i piszczeć; zużyte łożysko rolki wyje albo dudni."
+		},
+		"idler_pulley": {
+			"does": "Swobodnie obracająca się rolka, która prowadzi pasek i stabilizuje jego długi odcinek.",
+			"where": "Mała gładka rolka dotykająca grzbietu paska na jego górnym odcinku.",
+			"fails": "W jej łożysku wysycha smar i łożysko wyje albo dudni."
+		},
+		"alternator": {
+			"does": "Prądnica napędzana paskiem. Gdy silnik pracuje, zasila całą elektrykę i ładuje akumulator.",
+			"where": "Aluminiowy bęben z przodu, po stronie dolotowej, z pasem miedzianych uzwojeń wokół środka.",
+			"fails": "Kontrolka ładowania akumulatora, przygasające światła, a w końcu rozładowany akumulator."
+		},
+		"ac_compressor": {
+			"does": "Tłoczy czynnik chłodniczy w układzie klimatyzacji. Sprzęgło elektromagnetyczne w jej kole pasowym załącza się tylko wtedy, gdy potrzebne jest chłodzenie.",
+			"where": "Nisko z przodu silnika, pod alternatorem, z dwoma przyłączami przewodów czynnika chłodniczego.",
+			"fails": "Brak zimnego powietrza; zatarta sprężarka może poszarpać pasek."
+		},
+		"water_pump": {
+			"does": "Tłoczy płyn chłodzący przez blok i głowicę, a dalej do chłodnicy. Pasek obraca wirnik w jej wnętrzu.",
+			"where": "Z przodu silnika, po stronie wydechowej, za swoim kołem pasowym, z króćcem węża.",
+			"fails": "Przecieka jej uszczelniacz wałka (płyn kapie z przodu) albo huczy łożysko. Jeśli stanie, silnik się przegrzewa."
+		},
+		"thermostat_housing": {
+			"does": "Wylot płynu chłodzącego z głowicy do węża chłodnicy; w środku siedzi termostat.",
+			"where": "Małe aluminiowe kolanko z króćcem węża, tu z tyłu głowicy.",
+			"fails": "Puszcza jej uszczelka albo pęka plastikowa obudowa i płyn chłodzący wycieka."
+		},
+		"thermostat": {
+			"does": "Zawór sterowany wkładem woskowym. Na zimno pozostaje zamknięty, żeby silnik szybko się nagrzał; przy około 90 °C wosk topi się i rozszerza, otwierając zawór, więc płyn chłodzący płynie do chłodnicy.",
+			"where": "Wewnątrz obudowy termostatu.",
+			"fails": "Zawieszony w pozycji zamkniętej: silnik się przegrzewa. Zawieszony w pozycji otwartej: silnik nigdy porządnie się nie nagrzewa, a z ogrzewania leci chłodne powietrze."
+		},
+		"coolant_sensor": {
+			"does": "Informuje sterownik silnika i wskaźnik na desce rozdzielczej, jak gorący jest płyn chłodzący. Zimny silnik dostaje więcej paliwa.",
+			"where": "Wkręcony w obudowę termostatu.",
+			"fails": "Błędne odczyty powodują trudny rozruch, duże zużycie paliwa albo wentylator chłodnicy, który nigdy się nie włącza."
+		},
+		"starter": {
+			"does": "Mocny silnik elektryczny, który obraca silnik, żeby go uruchomić. Jego automat (włącznik elektromagnetyczny) wsuwa małe kółko zębate w wieniec zębaty koła zamachowego i włącza silnik elektryczny.",
+			"where": "Nisko po stronie dolotowej, z tyłu bloku, obok koła zamachowego; mały walec na górze to automat.",
+			"fails": "Słychać kliknięcie, ale silnik się nie obraca, albo obraca się wolno nawet przy dobrym akumulatorze."
+		},
+		"flywheel": {
+			"does": "Ciężkie stalowe koło na tylnym końcu wału korbowego. Dzięki swojej bezwładności płynnie przeprowadza silnik od jednego suwu pracy do następnego. Rozrusznik obraca je za wieniec zębaty na obwodzie, a sprzęgło dociska się do jego powierzchni czołowej.",
+			"where": "Duża tarcza z zębami z tyłu silnika.",
+			"fails": "Wraz ze zużyciem sprzęgła jego powierzchnia cierna szkli się albo pęka; uszkodzone zęby wieńca sprawiają, że rozrusznik zgrzyta."
+		},
+		"oil_filter": {
+			"does": "Wyłapuje drobiny ścierne i cząstki metalu, gdy pompa oleju przetłacza przez niego cały olej.",
+			"where": "Puszka wkręcona w blok po stronie dolotowej.",
+			"fails": "Wymienia się go przy każdej wymianie oleju. Zapchany filtr otwiera swój zawór obejściowy i przepuszcza brudny olej."
+		},
+		"dipstick": {
+			"does": "Metalowy pasek z oznaczeniami, sięgający w dół do miski olejowej; służy do sprawdzania poziomu oleju.",
+			"where": "Uchwyt w kształcie pętli (często żółty) na górze cienkiej rurki.",
+			"fails": "Jeśli nie jest wsunięty do końca, ucieka mgła olejowa; poziom, który ciągle spada, oznacza, że silnik spala olej albo ma wyciek."
+		},
+		"oil_pressure_switch": {
+			"does": "Zapala czerwoną kontrolkę z oliwiarką, gdy ciśnienie oleju spadnie za nisko.",
+			"where": "Wkręcony w blok obok filtra oleju.",
+			"fails": "Uszkodzony czujnik przecieka albo daje fałszywe ostrzeżenie. Prawdziwe ostrzeżenie oznacza, że silnik trzeba natychmiast zgasić."
+		},
+		"crank_sensor": {
+			"does": "Odczytuje dokładne położenie i prędkość obrotową wału korbowego, żeby sterownik silnika wiedział, kiedy podać każdą iskrę i otworzyć każdy wtryskiwacz.",
+			"where": "Po stronie dolotowej bloku, w pobliżu koła zamachowego.",
+			"fails": "Silnik gaśnie albo nie chce zapalić: to jeden z niewielu czujników, bez których silnik nie może pracować."
+		},
+		"knock_sensor": {
+			"does": "Czujnik przypominający mikrofon, przykręcony do bloku. „Słyszy” spalanie stukowe (paliwo wybucha, zamiast spalać się równomiernie), żeby sterownik silnika mógł opóźnić zapłon.",
+			"where": "Po stronie dolotowej bloku, między dwoma środkowymi cylindrami.",
+			"fails": "Sterownik dla bezpieczeństwa opóźnia zapłon: mniejsza moc, większe zużycie paliwa."
+		},
+		"cam_sensor": {
+			"does": "Odczytuje położenie wałka rozrządu, z którego sterownik silnika wie, w którym suwie jest każdy cylinder.",
+			"where": "Na pokrywie zaworów, nad tylnym końcem wałka rozrządu wydechowego.",
+			"fails": "Długi rozruch, nierówna praca, kod błędu."
+		},
+		"timing_cover": {
+			"does": "Osłania łańcuch rozrządu i utrzymuje w środku jego olej. Siedzi w niej uszczelniacz przedniego końca wału korbowego.",
+			"where": "Wysoka aluminiowa pokrywa z przodu silnika, za paskiem.",
+			"fails": "Przecieka jej uszczelka albo uszczelniacz wału korbowego i olej spływa po przedniej ścianie silnika."
+		},
+		"timing_chain": {
+			"does": "Łączy wał korbowy z dwoma wałkami rozrządu tak, że pracują dokładnie zgodnie: wałki rozrządu obracają się raz na każde dwa obroty wału korbowego. W wielu silnikach zamiast łańcucha jest gumowy pasek zębaty.",
+			"where": "Za pokrywą rozrządu, opasuje trzy koła zębate.",
+			"fails": "Z czasem się wyciąga i grzechocze przy zimnym rozruchu. Jeśli przeskoczy o kilka zębów albo się zerwie, zawory otwierają się w złym momencie i mogą uderzyć w tłoki."
+		},
+		"cam_sprockets": {
+			"does": "Koła zębate na przednich końcach wałków rozrządu, obracane przez łańcuch. Każde ma dwa razy więcej zębów niż koło zębate wału korbowego, więc wałki rozrządu obracają się z połową prędkości.",
+			"where": "Dwa duże koła zębate na górze łańcucha.",
+			"fails": "Zużyte zęby, starte w kształt haczyków, pozwalają łańcuchowi przeskakiwać."
+		},
+		"crank_sprocket": {
+			"does": "Małe koło zębate na przednim końcu wału korbowego, które napędza łańcuch rozrządu.",
+			"where": "Na dole łańcucha, o połowę mniejsze od kół zębatych wałków rozrządu.",
+			"fails": "Zużywa się razem z łańcuchem; wymienia się je w komplecie."
+		},
+		"chain_tensioner": {
+			"does": "Kasuje luz łańcucha: tłoczek, pchany przez sprężynę i ciśnienie oleju, dociska wahliwe ramię do luźnej strony łańcucha.",
+			"where": "Wygięte ramię wzdłuż odcinka łańcucha po stronie wydechowej i mały korpus, który na nie naciska.",
+			"fails": "Słaby napinacz pozwala łańcuchowi trzepotać: grzechotanie przy rozruchu, zanim narośnie ciśnienie oleju."
+		},
+		"chain_guide": {
+			"does": "Nieruchoma szyna ze śliską plastikową powierzchnią, która stabilizuje napięty odcinek łańcucha.",
+			"where": "Wzdłuż odcinka łańcucha po stronie dolotowej, naprzeciw napinacza.",
+			"fails": "Plastikowa powierzchnia ściera się na wylot albo się kruszy, a kawałki lądują w misce olejowej."
+		},
+		"camshafts": {
+			"does": "Wałki z krzywkami w kształcie jajka. Gdy wałek się obraca, każda krzywka otwiera zawór, a potem pozwala mu się z powrotem zamknąć. Dwa wałki rozrządu na górze głowicy sprawiają, że jest to silnik „z dwoma wałkami rozrządu w głowicy” (DOHC).",
+			"where": "Leżą wzdłuż góry głowicy pod pokrywą zaworów; jeden steruje zaworami dolotowymi, drugi wydechowymi.",
+			"fails": "Przy zbyt małej ilości oleju krzywki się ścierają: zawory otwierają się mniej, a silnik cyka i traci moc."
+		},
+		"intake_cam": {
+			"does": "Jego osiem krzywek otwiera zawory dolotowe i wpuszcza powietrze z paliwem do każdego cylindra, gdy jego tłok idzie w dół.",
+			"where": "Wałek rozrządu po tej stronie głowicy, gdzie jest kolektor dolotowy.",
+			"fails": "Przy zbyt małej ilości oleju krzywki się ścierają: zawory otwierają się mniej, a silnik cyka i traci moc."
+		},
+		"exhaust_cam": {
+			"does": "Jego osiem krzywek otwiera zawory wydechowe i wypuszcza spaliny, gdy każdy tłok idzie w górę.",
+			"where": "Wałek rozrządu po tej stronie głowicy, gdzie jest kolektor wydechowy.",
+			"fails": "Przy zbyt małej ilości oleju krzywki się ścierają: zawory otwierają się mniej, a silnik cyka i traci moc."
+		},
+		"cam_caps": {
+			"does": "Dociskają każdy wałek rozrządu do jego łożysk w głowicy.",
+			"where": "Rząd małych łuków przykręconych nad każdym wałkiem rozrządu.",
+			"fails": "Każda musi wrócić na swoje miejsce i być dokręcona w ustalonej kolejności; zamieniona albo zbyt mocno dokręcona pokrywa może spowodować zatarcie albo złamanie wałka rozrządu."
+		},
+		"head_gasket": {
+			"does": "Uszczelnia połączenie bloku z głowicą: trzyma spalany gaz w cylindrach, a płyn chłodzący i olej w ich własnych kanałach.",
+			"where": "Cienka płyta między blokiem a głowicą, ze stalowym pierścieniem wokół każdego cylindra.",
+			"fails": "„Przepalona” uszczelka pozwala gazom, płynowi chłodzącemu i olejowi się mieszać: biały dym z wydechu, ubytek płynu chłodzącego, mleczny olej, przegrzewanie."
+		},
+		"oil_pump": {
+			"does": "Napędzana przednim końcem wału korbowego, zasysa olej z miski i tłoczy go pod ciśnieniem przez filtr do każdego łożyska.",
+			"where": "Wokół przedniego końca wału korbowego, za łańcuchem rozrządu.",
+			"fails": "Niskie ciśnienie oleju. Bez oleju łożyska mogą się zniszczyć w ciągu kilku sekund."
+		},
+		"oil_pickup": {
+			"does": "Słomka, przez którą pije pompa oleju: rurka sięgająca do dna miski, z siatkowym sitkiem zatrzymującym większe zanieczyszczenia.",
+			"where": "W misce olejowej.",
+			"fails": "Szlam może zatkać sitko i odciąć pompie dopływ oleju."
+		},
+		"head_bolts": {
+			"does": "Dziesięć długich śrub, które dociskają głowicę do uszczelki i bloku, każda z siłą kilku ton.",
+			"where": "Przechodzą w dół przez głowicę, między wałkami rozrządu.",
+			"fails": "Przy dokręcaniu się wydłużają, więc wiele z nich jest jednorazowych; nierówne dokręcenie może wypaczyć głowicę."
+		},
+		"spark_plugs": {
+			"does": "Wytwarzają iskrę, która zapala mieszankę paliwowo-powietrzną: wysokie napięcie z cewki przeskakuje przez małą przerwę na końcu świecy, wewnątrz komory spalania.",
+			"where": "Po jednej na cylinder, wkręcone w środek sklepienia komory spalania, na dnie głębokiej studzienki.",
+			"fails": "Zużyte albo zanieczyszczone świece powodują wypadanie zapłonów i trudny rozruch. Ich kolor pokazuje, jak przebiega spalanie w silniku."
+		},
+		"tappets": {
+			"does": "Szklanki siedzące między krzywką a końcówką trzonka zaworu: krzywka naciska na popychacz, a popychacz na zawór.",
+			"where": "Przesuwają się w otworach w głowicy, po jednym nad każdym zaworem.",
+			"fails": "Zużycie tworzy luz między krzywką a popychaczem: silnik cyka."
+		},
+		"retainers": {
+			"does": "Mały talerzyk zablokowany na górnym końcu trzonka zaworu, który trzyma górny koniec sprężyny, dzięki czemu sprężyna może dociągnąć zawór do zamknięcia.",
+			"where": "Na górze każdej sprężyny zaworowej.",
+			"fails": "Jeśli któryś puści, zawór wpada do cylindra i niszczy silnik."
+		},
+		"valve_springs": {
+			"does": "Gwałtownie zamykają zawór z powrotem, gdy tylko minie go krzywka.",
+			"where": "Nawinięte wokół trzonka każdego zaworu, pod jego popychaczem.",
+			"fails": "Słaba albo pęknięta sprężyna sprawia, że przy wysokich obrotach zawór „zawisa” (zamyka się za późno): wypadanie zapłonu, a zawór może uderzyć w tłok."
+		},
+		"intake_valves": {
+			"does": "Otwierają się, żeby wpuścić powietrze z paliwem do cylindra, a potem uszczelniają go na czas sprężania i spalania. To ta większa para, bo zasysanie gazu jest trudniejsze niż jego wypychanie.",
+			"where": "Dwa na cylinder, po stronie dolotowej każdej komory spalania.",
+			"fails": "Nagar na zaworze albo jego gnieździe nie pozwala mu szczelnie się zamknąć: spadek kompresji."
+		},
+		"exhaust_valves": {
+			"does": "Otwierają się, żeby wypuścić spaliny. To mniejsza para; rozgrzewają się do czerwoności, więc są ze stali żaroodpornej.",
+			"where": "Dwa na cylinder, po stronie wydechowej każdej komory spalania.",
+			"fails": "„Przepalony” zawór przestaje uszczelniać: martwy cylinder z niską kompresją."
+		},
+		"pistons": {
+			"does": "Przesuwają się w górę i w dół w cylindrach. Płonący gaz pcha każdy z nich w dół z siłą kilku ton: to pchnięcie jest mocą silnika.",
+			"where": "Aluminiowe części w cylindrach; wgłębienia w ich denkach robią miejsce zaworom.",
+			"fails": "Przegrzanie albo spalanie stukowe może doprowadzić do ich pęknięcia lub stopienia. Zużyte tłoki stukają na zimnym silniku (tzw. klepanie tłoków)."
+		},
+		"piston_rings": {
+			"does": "Sprężyste, rozcięte pierścienie w rowkach wokół tłoka. Dwa górne uszczelniają gaz nad tłokiem; dolny zgarnia olej ze ścianki cylindra.",
+			"where": "Trzy pierścienie w górnej części każdego tłoka.",
+			"fails": "Zużyte pierścienie przepuszczają gaz (spadek kompresji) i pozwalają olejowi się spalać (niebieski dym)."
+		},
+		"comp_rings": {
+			"does": "Dwa górne pierścienie: uszczelniają spalany gaz nad tłokiem i odprowadzają ciepło tłoka do ścianki cylindra.",
+			"where": "Dwa wąskie pierścienie najbliżej denka każdego tłoka.",
+			"fails": "Zużyte pierścienie przepuszczają gaz do skrzyni korbowej: spadek kompresji i mocy."
+		},
+		"oil_rings": {
+			"does": "Dolny pierścień: zgarnia nadmiar oleju ze ścianki cylindra i odprowadza go do miski przez otwory w tłoku za nim.",
+			"where": "Szerszy, najniższy pierścień na każdym tłoku.",
+			"fails": "Zużyty albo zapieczony przepuszcza olej do komory spalania, gdzie ten się spala: niebieski dym i spadający poziom oleju."
+		},
+		"piston_pins": {
+			"does": "Wydrążony stalowy sworzeń, który przegubowo łączy tłok z górną częścią korbowodu.",
+			"where": "W poprzek każdego tłoka, przez otwory w jego bokach tuż pod pierścieniami.",
+			"fails": "Zużycie daje lekki podwójny stuk."
+		},
+		"rods": {
+			"does": "Łączą każdy tłok z wałem korbowym i zamieniają ruch tłoka w górę i w dół na obrót wału korbowego.",
+			"where": "Pod każdym tłokiem: w główce siedzi sworzeń tłokowy, a stopa, dzielona, z przykręcaną pokrywą, obejmuje czop korbowy.",
+			"fails": "„Urwany korbowód”: korbowód pęka albo zawodzi jego panewka, a korbowód może przebić blok."
+		},
+		"rod_caps": {
+			"does": "Dolna połowa stopy korbowodu, przykręcana wokół czopa korbowego.",
+			"where": "Pod każdym czopem korbowym, trzymana przez dwie śruby.",
+			"fails": "Każda pokrywa jest obrabiana razem ze swoim korbowodem i musi wrócić właśnie na niego, tą samą stroną, inaczej panewka może ulec awarii."
+		},
+		"rod_bearings": {
+			"does": "Cienkie półokrągłe wkładki z miękkiego metalu między korbowodem a czopem korbowym. Gdy silnik pracuje, czop unosi się na filmie oleju pod ciśnieniem i ich nie dotyka.",
+			"where": "Po dwie połówki w stopie każdego korbowodu.",
+			"fails": "Przy zbyt małej ilości oleju zużywają się i stukają („stuk korbowodu”), potem obracają się w korbowodzie i niszczą czop korbowy."
+		},
+		"crankshaft": {
+			"does": "Zamienia ruch tłoków w górę i w dół na obrót. Każdy korbowód naciska na mimośrodowy czop korbowy (wykorbienie); przeciwwagi po przeciwnej stronie go równoważą.",
+			"where": "Wzdłuż dołu bloku, w pięciu łożyskach głównych. Na przednim końcu ma koło zębate rozrządu i koło pasowe, na tylnym koło zamachowe.",
+			"fails": "Przy zbyt małej ilości oleju jego czopy się zużywają i rysują; rzadko pęka."
+		},
+		"main_bearings": {
+			"does": "Wkładki z miękkiego stopu łożyskowego, w których obraca się wał korbowy, unosząc się na oleju pod ciśnieniem.",
+			"where": "Pięć par: górne połówki w bloku, dolne w pokrywach łożysk głównych.",
+			"fails": "Zużyte panewki powodują niskie ciśnienie oleju i głuchy stuk pod obciążeniem."
+		},
+		"main_caps": {
+			"does": "Pięć żeliwnych łuków przykręcanych od dołu do bloku, które trzymają wał korbowy w jego łożyskach.",
+			"where": "Pod wałem korbowym, zakryte miską olejową.",
+			"fails": "Każda jest obrabiana na miejscu razem z blokiem i musi wrócić w to samo miejsce, tą samą stroną, inaczej wał korbowy się zakleszcza."
+		}
+	}
+}

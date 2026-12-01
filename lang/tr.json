@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "3D araba motoru. Döndürmek için sürükleyin, yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın, seçmek için bir parçaya tıklayın.",
+		"rail_aria": "Motor sistemleri",
+		"loading_name": "Motor",
+		"sub": "Bir motorun her parçasını öğrenin",
+		"review_hint": "Adını görmek için herhangi bir parçaya tıklayın.",
+		"voice_title": "Sesli komutlar (V), yalnızca İngilizce. Bir sistem ya da görünüm söyleyin, örneğin “cooling”, “take it apart”, “run the engine” veya “whole engine”.",
+		"explode": "Sök",
+		"explode_aria": "Motorun ne kadar söküldüğü",
+		"ex_0": "Takılı",
+		"ex_1": "Kapaklar sökük",
+		"ex_2": "Kafa sökük",
+		"ex_3": "Tamamen sökük",
+		"ex_0_title": "Arabadaki hâliyle motorun tamamı",
+		"ex_1_title": "Kapaklar, manifoldlar ve cıvatalı parçalar kaldırılmış",
+		"ex_2_title": "Silindir kapağı ve triger zinciri de bloktan ayrılmış",
+		"ex_3_title": "Her parça ayrı ayrı: pistonlar çıkarılmış, krank mili aşağıda, supaplar kafadan çıkarılmış",
+		"look_front": "Ön",
+		"look_rear": "Arka",
+		"look_intake": "Emme",
+		"look_exhaust": "Egzoz",
+		"look_bottom": "Alt",
+		"look_front_title": "Motorun önü: kayış ve kapağının arkasında triger zinciri",
+		"look_rear_title": "Arka: volanın olduğu uç",
+		"look_intake_title": "Emme tarafı: gaz kelebeği, emme manifoldu ve enjektörler",
+		"look_exhaust_title": "Egzoz tarafı: egzoz manifoldu ve katalitik konvertör",
+		"run_speed": "Çalışma hızı",
+		"run_slow": "Yavaş",
+		"run_medium": "Orta",
+		"run_fast": "Hızlı",
+		"run_btn": "Motoru çalıştır",
+		"run_stop": "Durdur",
+		"run_title": "Motoru ağır çekimde çalıştırın ve dört zamanı izleyin (G). Gövdeler cama dönüşür, böylece hareket eden parçalar görünür.",
+		"run_study_only": "Motor Keşfet modunda çalışır. İzlemek için Keşfet'e geçin.",
+		"run_eyebrow": "Çalışıyor · dört zamanlı çevrim",
+		"run_name": "Emme · Sıkıştırma · Ateşleme · Egzoz",
+		"run_meta": "Ateşleme sırası 1–3–4–2 · krank mili çevrim başına iki, eksantrik milleri bir tur döner · durdurmak için G veya Esc",
+		"stroke_intake": "Emme",
+		"stroke_compression": "Sıkıştırma",
+		"stroke_power": "Ateşleme",
+		"stroke_exhaust": "Egzoz",
+		"stroke_intake_text": "piston aşağı iner ve açık emme supapları içeri hava ile benzin buğusu alır (mavi).",
+		"stroke_compression_text": "dört supabın hepsi kapanır; piston yukarı çıkar ve karışımı hacminin onda birine sıkıştırır (mor).",
+		"stroke_power_text": "kıvılcım onu tutuşturur; yanan gaz pistonu aşağı iter (turuncu). Güç üreten tek zaman budur.",
+		"stroke_exhaust_text": "egzoz supapları açılır ve yükselen piston yanmış gazı dışarı iter (gri). Sonra her şey yeniden başlar.",
+		"xray_title": "Her şeyin içini görün ve alttaki parçaya tıklayın (X)",
+		"peel_title": "Bir parçayı gizlemek ve arkasını görmek için ona tıklayın. Shift ile tıklamak da aynısını yapar.",
+		"reset_title": "Motoru ya da gösterilen parçayı yeniden çerçevele (R)",
+		"view_hint_narrow": "Yakınlaştırma tek bir sistemi gösterir; test sürer. Sök, motoru açar. Röntgen, öndeki her şeyin içinden bir parçaya dokunmanızı sağlar.",
+		"bones": "Parçalar",
+		"set_names": "Ana 44",
+		"set_all": "Tüm 61",
+		"set_hint_names": "Külbütör kapağından krank miline, her sürücünün duyduğu 44 parça. Bir takımın herhangi biri sayılır: “Pistonlar” için herhangi bir pistona tıklayın.",
+		"set_hint_all": "Yatak kusinetlerine, biyel kapaklarına, zincir kızağına ve sensörlere kadar 61 parçanın tümü.",
+		"find_bone": "Parça bul",
+		"search_ph": "örn. piston, alternatör, eksantrik",
+		"credit": "3D model: bu araç için kodla oluşturuldu, {cc}. Yapan: @samplesize_1.",
+		"what_all": "Tüm 61 parçaya geçmek",
+		"what_names": "Ana 44 parçaya geçmek",
+		"thats_the_reveal": "Bu: {name}. Parlayan parçaya tıklayın.",
+		"show_hidden": {
+			"one": "{n} gizli parçayı göster",
+			"other": "{n} gizli parçayı göster"
+		},
+		"zoom_key_title": "{k} tuşu. Bu sistemi belirgin gösterir, gerisini soldurur.",
+		"not_in_quiz": "{area}: bu sistem bu testin parçası değil.",
+		"zoom_electrical": "Elektrik",
+		"zoom_bottom": "Alt kısım",
+		"zoom_top": "Üst kısım",
+		"zoom_air": "Hava ve yakıt",
+		"zoom_exhaust": "Egzoz",
+		"zoom_lube": "Yağlama",
+		"zoom_cooling": "Soğutma",
+		"zoom_belt": "Kayış tahriki",
+		"voice_listening": "Dinliyorum… “cooling”, “bottom end”, “take it apart”, “run the engine”, “whole engine” deyin",
+		"study_meta": "{i} / {n} · gezinmek için ← → (derine indikçe motor açılır), herhangi bir parçaya tıklayın, temizlemek için Esc",
+		"peek_meta": "Bu takımda yok: sorulması için Parçalar'ı tüm 61'e getirin · listeye dönmek için ← →",
+		"no_bones": "Bu seçimde parça yok",
+		"reveal_eyebrow": "İşte burada. Parlayan parçaya tıklayın",
+		"rail_title": "Her seferinde bir sistem çalışın",
+		"whole_body": "Motor",
+		"hint_study": "Oklarla parçaları dıştan içe gezin: derine indikçe motor sökülür. Adını görmek için herhangi bir parçaya tıklayın ya da çalışmasını izlemek için Motoru çalıştır'a basın. Puan yok.",
+		"hint_practice": "Her parçayı bulun. Yanlışlar, doğru bilene kadar birkaç soru sonra geri gelir. Motor her parça için gerektiği kadar açılır; gerisine Sök denetimiyle ya da Röntgen'le ulaşın.",
+		"hint_test": "Her parça bir kez, süreli, yardımsız. En iyi skorunuz bu tarayıcıda saklanır.",
+		"hints_hint_on": "Adların yanında yaygın diğer adları ve bir ipucu olur, örneğin “Yağ karteri (karter)” veya “Krank kasnağı (titreşim damperi)”.",
+		"hints_hint_off": "Yalnızca adlar, örneğin “Yağ karteri” ve “Krank kasnağı”.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> önceki / sonraki · <kbd>G</kbd> motoru çalıştır",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> bir sisteme yakınlaş · <kbd>[</kbd> <kbd>]</kbd> sök / tak · <kbd>Esc</kbd> seçimi temizle, sonra uzaklaş · <kbd>V</kbd> ses · <kbd>H</kbd> ipuçları · <kbd>X</kbd> röntgen · <kbd>C</kbd> sade görünüm · <kbd>R</kbd> görünümü sıfırla",
+		"toast_hints_off": "İpuçları kapalı: yalnızca adlar",
+		"peel_on": "Gizleme modu açık: bir parçaya tıklamak onu gizler.",
+		"note_does": "Görevi:",
+		"note_where": "Yeri:",
+		"note_fails": "Bozulursa:"
+	},
+	"units": {
+		"valve_cover": [
+			"Külbütör kapağı (eksantrik kapağı, üst kapak)",
+			"Külbütör kapağı"
+		],
+		"oil_cap": [
+			"Yağ doldurma kapağı (yağın döküldüğü yer)",
+			"Yağ doldurma kapağı"
+		],
+		"ignition_coils": [
+			"Ateşleme bobinleri (bobin paketleri)",
+			"Ateşleme bobinleri"
+		],
+		"oil_pan": [
+			"Yağ karteri (karter)",
+			"Yağ karteri"
+		],
+		"drain_plug": [
+			"Karter tapası (yağ boşaltma tapası)",
+			"Karter tapası"
+		],
+		"throttle_body": [
+			"Gaz kelebeği (gaz pedalının açtığı hava valfi)",
+			"Gaz kelebeği"
+		],
+		"intake_manifold": [
+			"Emme manifoldu (giriş manifoldu)",
+			"Emme manifoldu"
+		],
+		"fuel_rail": [
+			"Yakıt rampası (enjektörleri besler)",
+			"Yakıt rampası"
+		],
+		"injectors": [
+			"Enjektörler (yakıt enjektörleri)",
+			"Enjektörler"
+		],
+		"exhaust_manifold": [
+			"Egzoz manifoldu (egzoz kolektörü)",
+			"Egzoz manifoldu"
+		],
+		"cat": [
+			"Katalitik konvertör (katalizör)",
+			"Katalitik konvertör"
+		],
+		"o2_sensor": [
+			"Oksijen sensörü (O2 sensörü, lambda sensörü)",
+			"Oksijen sensörü"
+		],
+		"crank_pulley": [
+			"Krank kasnağı (titreşim damperi)",
+			"Krank kasnağı"
+		],
+		"belt": [
+			"Kanallı kayış (V kayışı, alternatör kayışı)",
+			"Kanallı kayış"
+		],
+		"belt_tensioner": [
+			"Kayış gergisi (kayışı gergin tutar)",
+			"Kayış gergisi"
+		],
+		"idler_pulley": [
+			"Avare kasnak (kayışı yönlendirir)",
+			"Avare kasnak"
+		],
+		"alternator": [
+			"Alternatör (elektrik üretir)",
+			"Alternatör"
+		],
+		"ac_compressor": [
+			"Klima kompresörü (klima pompası)",
+			"Klima kompresörü"
+		],
+		"water_pump": [
+			"Devirdaim pompası (su pompası)",
+			"Devirdaim pompası"
+		],
+		"thermostat_housing": [
+			"Termostat yuvası (soğutma sıvısı çıkışı)",
+			"Termostat yuvası"
+		],
+		"coolant_sensor": [
+			"Soğutma sıvısı sıcaklık sensörü",
+			"Soğutma sıvısı sıcaklık sensörü"
+		],
+		"starter": [
+			"Marş motoru (marş)",
+			"Marş motoru"
+		],
+		"flywheel": [
+			"Volan",
+			"Volan"
+		],
+		"oil_filter": [
+			"Yağ filtresi",
+			"Yağ filtresi"
+		],
+		"dipstick": [
+			"Yağ çubuğu (yağ seviye çubuğu)",
+			"Yağ çubuğu"
+		],
+		"oil_pressure_switch": [
+			"Yağ basınç müşiri (yağ basınç sensörü)",
+			"Yağ basınç müşiri"
+		],
+		"crank_sensor": [
+			"Krank konum sensörü (krank sensörü)",
+			"Krank konum sensörü"
+		],
+		"knock_sensor": [
+			"Vuruntu sensörü (vuruntuyu dinler)",
+			"Vuruntu sensörü"
+		],
+		"cam_sensor": [
+			"Eksantrik konum sensörü (eksantrik sensörü)",
+			"Eksantrik konum sensörü"
+		],
+		"timing_cover": [
+			"Triger kapağı (ön kapak)",
+			"Triger kapağı"
+		],
+		"head": [
+			"Silindir kapağı (silindir kafası)",
+			"Silindir kapağı"
+		],
+		"block": [
+			"Silindir bloğu (motor bloğu)",
+			"Silindir bloğu"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Triger zinciri",
+			"Triger zinciri"
+		],
+		"cam_sprockets": [
+			"Eksantrik dişlileri (eksantrik zincir dişlileri)",
+			"Eksantrik dişlileri"
+		],
+		"crank_sprocket": [
+			"Krank dişlisi (krank zincir dişlisi)",
+			"Krank dişlisi"
+		],
+		"chain_tensioner": [
+			"Triger zinciri gergisi",
+			"Triger zinciri gergisi"
+		],
+		"chain_guide": [
+			"Triger zinciri kızağı",
+			"Triger zinciri kızağı"
+		],
+		"intake_cam": [
+			"Emme eksantrik mili (emme supaplarını açar)",
+			"Emme eksantrik mili"
+		],
+		"exhaust_cam": [
+			"Egzoz eksantrik mili (egzoz supaplarını açar)",
+			"Egzoz eksantrik mili"
+		],
+		"cam_caps": [
+			"Eksantrik yatak kapakları (eksantrik kepleri)",
+			"Eksantrik yatak kapakları"
+		],
+		"head_gasket": [
+			"Silindir kapak contası",
+			"Silindir kapak contası"
+		],
+		"oil_pump": [
+			"Yağ pompası",
+			"Yağ pompası"
+		],
+		"oil_pickup": [
+			"Yağ emme borusu (emiş ağzı ve süzgeç)",
+			"Yağ emme borusu"
+		],
+		"head_bolts": [
+			"Silindir kapak cıvataları",
+			"Silindir kapak cıvataları"
+		],
+		"spark_plugs": [
+			"Bujiler",
+			"Bujiler"
+		],
+		"tappets": [
+			"İtecekler (kova tipi itecekler, eksantrik takipçileri)",
+			"İtecekler"
+		],
+		"retainers": [
+			"Supap yay tablaları",
+			"Supap yay tablaları"
+		],
+		"valve_springs": [
+			"Supap yayları",
+			"Supap yayları"
+		],
+		"intake_valves": [
+			"Emme supapları (giriş supapları)",
+			"Emme supapları"
+		],
+		"exhaust_valves": [
+			"Egzoz supapları",
+			"Egzoz supapları"
+		],
+		"pistons": [
+			"Pistonlar",
+			"Pistonlar"
+		],
+		"comp_rings": [
+			"Kompresyon segmanları (üstteki iki segman)",
+			"Kompresyon segmanları"
+		],
+		"oil_rings": [
+			"Yağ segmanları (en alttaki segman)",
+			"Yağ segmanları"
+		],
+		"piston_pins": [
+			"Piston pimleri (piston pernoları)",
+			"Piston pimleri"
+		],
+		"rods": [
+			"Biyeller (biyel kolları)",
+			"Biyeller"
+		],
+		"rod_caps": [
+			"Biyel kapakları (biyel kepleri)",
+			"Biyel kapakları"
+		],
+		"rod_bearings": [
+			"Biyel yatakları (kol kusinetleri)",
+			"Biyel yatakları"
+		],
+		"crankshaft": [
+			"Krank mili (krank)",
+			"Krank mili"
+		],
+		"main_bearings": [
+			"Ana yataklar (krank kusinetleri)",
+			"Ana yataklar"
+		],
+		"main_caps": [
+			"Ana yatak kapakları (ana kepler)",
+			"Ana yatak kapakları"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Külbütör kapağı (eksantrik kapağı, üst kapak)",
+			"Külbütör kapağı"
+		],
+		"oil_cap": [
+			"Yağ doldurma kapağı (yağın döküldüğü yer)",
+			"Yağ doldurma kapağı"
+		],
+		"ignition_coils": [
+			"Ateşleme bobinleri (bobin paketleri)",
+			"Ateşleme bobinleri"
+		],
+		"oil_pan": [
+			"Yağ karteri (karter)",
+			"Yağ karteri"
+		],
+		"drain_plug": [
+			"Karter tapası (yağ boşaltma tapası)",
+			"Karter tapası"
+		],
+		"throttle_body": [
+			"Gaz kelebeği (gaz pedalının açtığı hava valfi)",
+			"Gaz kelebeği"
+		],
+		"intake_manifold": [
+			"Emme manifoldu (giriş manifoldu)",
+			"Emme manifoldu"
+		],
+		"fuel_rail": [
+			"Yakıt rampası (enjektörleri besler)",
+			"Yakıt rampası"
+		],
+		"injectors": [
+			"Enjektörler (yakıt enjektörleri)",
+			"Enjektörler"
+		],
+		"exhaust_manifold": [
+			"Egzoz manifoldu (egzoz kolektörü)",
+			"Egzoz manifoldu"
+		],
+		"cat": [
+			"Katalitik konvertör (katalizör)",
+			"Katalitik konvertör"
+		],
+		"o2_sensor": [
+			"Oksijen sensörü (O2 sensörü, lambda sensörü)",
+			"Oksijen sensörü"
+		],
+		"crank_pulley": [
+			"Krank kasnağı (titreşim damperi)",
+			"Krank kasnağı"
+		],
+		"belt": [
+			"Kanallı kayış (V kayışı, alternatör kayışı)",
+			"Kanallı kayış"
+		],
+		"belt_tensioner": [
+			"Kayış gergisi (kayışı gergin tutar)",
+			"Kayış gergisi"
+		],
+		"idler_pulley": [
+			"Avare kasnak (kayışı yönlendirir)",
+			"Avare kasnak"
+		],
+		"alternator": [
+			"Alternatör (elektrik üretir)",
+			"Alternatör"
+		],
+		"ac_compressor": [
+			"Klima kompresörü (klima pompası)",
+			"Klima kompresörü"
+		],
+		"water_pump": [
+			"Devirdaim pompası (su pompası)",
+			"Devirdaim pompası"
+		],
+		"thermostat_housing": [
+			"Termostat yuvası (soğutma sıvısı çıkışı)",
+			"Termostat yuvası"
+		],
+		"coolant_sensor": [
+			"Soğutma sıvısı sıcaklık sensörü",
+			"Soğutma sıvısı sıcaklık sensörü"
+		],
+		"starter": [
+			"Marş motoru (marş)",
+			"Marş motoru"
+		],
+		"flywheel": [
+			"Volan",
+			"Volan"
+		],
+		"oil_filter": [
+			"Yağ filtresi",
+			"Yağ filtresi"
+		],
+		"dipstick": [
+			"Yağ çubuğu (yağ seviye çubuğu)",
+			"Yağ çubuğu"
+		],
+		"oil_pressure_switch": [
+			"Yağ basınç müşiri (yağ basınç sensörü)",
+			"Yağ basınç müşiri"
+		],
+		"crank_sensor": [
+			"Krank konum sensörü (krank sensörü)",
+			"Krank konum sensörü"
+		],
+		"knock_sensor": [
+			"Vuruntu sensörü (vuruntuyu dinler)",
+			"Vuruntu sensörü"
+		],
+		"cam_sensor": [
+			"Eksantrik konum sensörü (eksantrik sensörü)",
+			"Eksantrik konum sensörü"
+		],
+		"timing_cover": [
+			"Triger kapağı (ön kapak)",
+			"Triger kapağı"
+		],
+		"head": [
+			"Silindir kapağı (silindir kafası)",
+			"Silindir kapağı"
+		],
+		"block": [
+			"Silindir bloğu (motor bloğu)",
+			"Silindir bloğu"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Triger zinciri",
+			"Triger zinciri"
+		],
+		"cam_sprockets": [
+			"Eksantrik dişlileri (eksantrik zincir dişlileri)",
+			"Eksantrik dişlileri"
+		],
+		"crank_sprocket": [
+			"Krank dişlisi (krank zincir dişlisi)",
+			"Krank dişlisi"
+		],
+		"chain_tensioner": [
+			"Triger zinciri gergisi",
+			"Triger zinciri gergisi"
+		],
+		"chain_guide": [
+			"Triger zinciri kızağı",
+			"Triger zinciri kızağı"
+		],
+		"camshafts": [
+			"Eksantrik milleri (eksantrikler)",
+			"Eksantrik milleri"
+		],
+		"cam_caps": [
+			"Eksantrik yatak kapakları (eksantrik kepleri)",
+			"Eksantrik yatak kapakları"
+		],
+		"head_gasket": [
+			"Silindir kapak contası",
+			"Silindir kapak contası"
+		],
+		"oil_pump": [
+			"Yağ pompası",
+			"Yağ pompası"
+		],
+		"oil_pickup": [
+			"Yağ emme borusu (emiş ağzı ve süzgeç)",
+			"Yağ emme borusu"
+		],
+		"head_bolts": [
+			"Silindir kapak cıvataları",
+			"Silindir kapak cıvataları"
+		],
+		"spark_plugs": [
+			"Bujiler",
+			"Bujiler"
+		],
+		"tappets": [
+			"İtecekler (kova tipi itecekler, eksantrik takipçileri)",
+			"İtecekler"
+		],
+		"retainers": [
+			"Supap yay tablaları",
+			"Supap yay tablaları"
+		],
+		"valve_springs": [
+			"Supap yayları",
+			"Supap yayları"
+		],
+		"intake_valves": [
+			"Emme supapları (giriş supapları)",
+			"Emme supapları"
+		],
+		"exhaust_valves": [
+			"Egzoz supapları",
+			"Egzoz supapları"
+		],
+		"pistons": [
+			"Pistonlar",
+			"Pistonlar"
+		],
+		"piston_rings": [
+			"Piston segmanları",
+			"Piston segmanları"
+		],
+		"piston_pins": [
+			"Piston pimleri (piston pernoları)",
+			"Piston pimleri"
+		],
+		"rods": [
+			"Biyeller (biyel kolları)",
+			"Biyeller"
+		],
+		"rod_bearings": [
+			"Biyel yatakları (kol kusinetleri)",
+			"Biyel yatakları"
+		],
+		"crankshaft": [
+			"Krank mili (krank)",
+			"Krank mili"
+		],
+		"main_bearings": [
+			"Ana yataklar (krank kusinetleri)",
+			"Ana yataklar"
+		],
+		"main_caps": [
+			"Ana yatak kapakları (ana kepler)",
+			"Ana yatak kapakları"
+		]
+	},
+	"regions": {
+		"bottom": "Motorun alt kısmı",
+		"top": "Motorun üst kısmı",
+		"air": "Hava ve yakıt",
+		"exhaust": "Egzoz",
+		"electrical": "Ateşleme ve elektrik",
+		"lube": "Yağlama",
+		"cooling": "Soğutma",
+		"belt": "Kayış tahriki"
+	},
+	"subs": {
+		"b_block": "Blok ve krank",
+		"b_pistons": "Pistonlar ve biyeller",
+		"t_head": "Kafa ve kapaklar",
+		"t_valves": "Eksantrikler ve supaplar",
+		"t_timing": "Triger tahriki",
+		"air_all": "Hava ve yakıt",
+		"exhaust_all": "Egzoz",
+		"e_ignition": "Ateşleme",
+		"e_power": "Marş ve şarj",
+		"e_sensors": "Sensörler",
+		"lube_all": "Yağlama",
+		"cooling_all": "Soğutma",
+		"belt_all": "Kayış tahriki"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Silindir kapağının üstünü kapatır; böylece eksantrik millerinin üzerine sıçrayan yağ içeride kalır. Kenarı boyunca kauçuk bir conta uzanır.",
+			"where": "Motorun en üstündeki kapak; ateşleme bobinleri ve yağ doldurma kapağı onun üzerinde durur.",
+			"fails": "Contası zamanla sertleşir ve yağ motorun yanından aşağı sızar: en yaygın yağ kaçaklarından biridir ve giderilmesi ucuzdur."
+		},
+		"oil_cap": {
+			"does": "Taze yağın döküldüğü deliği kapatır.",
+			"where": "Külbütör kapağının üstünde; genellikle bir yağdanlık simgesi ya da yağın sınıfıyla işaretlidir.",
+			"fails": "Gevşek bırakılır ya da hiç takılmazsa yağ motorun üzerine fışkırır. Altında mayonez kıvamında bir tortu, çok sayıda kısa yolculuğa ya da yağa soğutma sıvısı karıştığına işaret edebilir."
+		},
+		"ignition_coils": {
+			"does": "Akünün 12 voltunu bir kıvılcımın gerektirdiği on binlerce volta yükseltir. Burada her bujinin, tam üzerinde duran kendi bobini vardır (buji üstü bobin).",
+			"where": "Külbütör kapağının üzerinde dörtlü bir sıra; her birinin bir elektrik soketi vardır.",
+			"fails": "Arızalı bir bobin bir silindirin ateşlenmemesine yol açar: tekleme. Motor sarsılır, güç kaybeder ve motor arıza lambası yanıp söner."
+		},
+		"head": {
+			"does": "Silindirlerin üstünü kapatır ve her yanma odasının tavanını oluşturur. Supapları, eksantrik millerini ve bujileri taşır; içinde giren hava, çıkan egzoz, soğutma sıvısı ve yağ için kanallar bulunur.",
+			"where": "Blok ile külbütör kapağı arasındaki büyük alüminyum döküm parça.",
+			"fails": "Aşırı ısınma onu eğebilir ya da çatlatabilir; eğilmiş bir silindir kapağı da silindir kapak contasının yanmasına yol açabilir."
+		},
+		"block": {
+			"does": "Motorun ana gövdesi. Dört silindiri pistonlara kılavuzluk eder, krank mili alt kısmı boyunca yataklarda döner ve soğutma sıvısı silindirlerin çevresindeki kanallardan akar.",
+			"where": "Her şeyin ortasındaki en büyük döküm parça; diğer parçaların neredeyse hepsi ona cıvatalanır.",
+			"fails": "Nadiren arızalanır. Şiddetli aşırı ısınma ya da donan soğutma sıvısı onu çatlatabilir; aşınmış silindir cidarları motorun yağ yakmasına yol açar."
+		},
+		"oil_pan": {
+			"does": "Motorun yağını depolar (burada dört ila beş litre) ve motorun altını kapatır.",
+			"where": "Bloğun altındaki tava: motorun en alttaki parçası.",
+			"fails": "Alçakta durduğu için bir kaldırım taşı ya da yoldaki bir cisim onu göçertebilir; contası ve karter tapası sık görülen kaçak noktalarıdır."
+		},
+		"drain_plug": {
+			"does": "Eski yağın boşalması için her yağ değişiminde sökülür.",
+			"where": "Yağ karterinin derin ucunun yan tarafında, aşağıda duran tek bir cıvata.",
+			"fails": "Aşırı sıkmak karterin dişlerini sıyırır; eski sızdırmazlık pulunu yeniden kullanmak damlatmaya yol açabilir."
+		},
+		"throttle_body": {
+			"does": "İçinde, motorun ne kadar hava alacağını belirleyen bir klape (kelebek) bulunan bir gövde. Gaz pedalına basmak onu açar; daha fazla hava, buna uygun miktarda yakıtla birlikte, daha fazla güç demektir.",
+			"where": "Emme manifoldunun ağzında, hava filtresinden gelen borunun bağlandığı yerde.",
+			"fails": "Klapenin çevresinde karbon birikir: düzensiz ya da dalgalı rölanti. Temizlemek genellikle sorunu giderir."
+		},
+		"intake_manifold": {
+			"does": "Gelen havayı dört silindir arasında eşit olarak paylaştırır: bir hazne (plenum) ve ondan her silindirin emme kanallarına giden birer boru (kol).",
+			"where": "Silindir kapağının emme tarafındaki dört kıvrımlı borudan oluşan takım.",
+			"fails": "Kaçıran bir conta ya da çatlak bir manifold, motor bilgisayarının ölçmediği havanın içeri girmesine yol açar (vakum kaçağı): düzensiz rölanti ve fakir karışım arıza kodu."
+		},
+		"fuel_rail": {
+			"does": "Benzini basınç altında tutan ve dört enjektörün hepsini besleyen bir boru.",
+			"where": "Enjektörlerin üst uçları boyunca uzanan düz boru.",
+			"fails": "Kendisi nadiren arızalanır; enjektörlerin rampayla birleştiği yerdeki sızdıran contalar benzin kokusuna yol açar ve bu bir yangın riskidir."
+		},
+		"injectors": {
+			"does": "Elektrikle açılan ve benzini, emme supaplarının hemen önünde havaya ince bir sis hâlinde püskürten memeler; her biri saniyenin birkaç binde biri kadar açık kalır. Bu motor yakıtı emme kanallarına püskürtür; birçok yeni motor ise doğrudan silindirin içine püskürtür (direkt enjeksiyon).",
+			"where": "Her silindirde bir tane; yakıt rampası ile emme manifoldu arasında.",
+			"fails": "Tıkanmış ya da sızdıran enjektörler teklemeye, düzensiz çalışmaya ve yüksek yakıt tüketimine yol açar."
+		},
+		"exhaust_manifold": {
+			"does": "Dört egzoz kanalından çıkan yanmış gazı toplar ve tek bir boruya yönlendirir.",
+			"where": "Silindir kapağının egzoz tarafındaki dört boru: motorun dış yüzündeki en sıcak parçalardan biri.",
+			"fails": "Isınıp soğuma döngüleri onu çatlatır ya da contasını patlatır: motor soğukken en yüksek duyulan bir tıkırtı."
+		},
+		"cat": {
+			"does": "Egzozu temizler. İçindeki, platin, paladyum ve rodyumla kaplı seramik petek; karbon monoksiti, yanmamış yakıtı ve azot oksitleri karbon dioksit, su ve azota dönüştürür.",
+			"where": "Egzozda, manifoldun hemen ardındaki hazne.",
+			"fails": "Teklemelerden ya da yağ yakmadan sonra tıkanır veya işlevini yitirir: güç kaybı, çürük yumurta kokusu, geçilemeyen bir emisyon testi. Hırsızlar onu içindeki değerli metaller için de çalar."
+		},
+		"o2_sensor": {
+			"does": "Egzozda kalan oksijeni ölçer; böylece motor bilgisayarı hava-yakıt karışımını doğru tutabilir.",
+			"where": "Egzoza, katalitik konvertörün hemen önüne vidalanmıştır; çoğu otomobilde onun arkasında, burada gösterilmeyen ikinci bir sensör daha bulunur.",
+			"fails": "Yavaş tepki veren ya da tamamen bozulan bir sensör yakıt tüketimini artırır ve motor arıza lambasını yakar."
+		},
+		"crank_pulley": {
+			"does": "Krank milinin ön ucuna cıvatalanır ve kayışı döndürür. İçindeki kauçuk bir halka krank milinin burulma titreşimini sönümler; diğer adı da buradan gelir: “titreşim damperi”.",
+			"where": "Motorun ön yüzünün altındaki büyük kasnak.",
+			"fails": "Kauçuk zamanla çatlar, dış halka kayar ya da yalpalar: kayış ötmesi, titreşim, artık birbirini tutmayan triger işaretleri."
+		},
+		"belt": {
+			"does": "Krank milinin dönüşünü alternatöre, devirdaim pompasına ve klima kompresörüne ileten tek parça, uzun, kanallı bir kayış.",
+			"where": "Motorun önündeki kasnakların çevresinden dolanır.",
+			"fails": "Zamanla çatlar ve öter. Koparsa akü şarj olmaz ve (bu motorda) devirdaim pompası durur; motor birkaç dakika içinde aşırı ısınır."
+		},
+		"belt_tensioner": {
+			"does": "Kayış uzayıp aşındıkça onu gergin tutmak için kayışa bastıran, kasnaklı ve yaylı bir kol.",
+			"where": "Yaylı bir kol üzerinde, kayışın sırtına bastıran düz bir kasnak.",
+			"fails": "Zayıflamış yay kayışın kaymasına ve ötmesine yol açar; aşınmış kasnak rulmanı vınlar ya da hırıldar."
+		},
+		"idler_pulley": {
+			"does": "Kayışı yönlendiren ve uzun bir bölümünü sabitleyen, serbest dönen bir kasnak.",
+			"where": "Kayışın üst bölümünde, sırtına değen küçük düz bir kasnak.",
+			"fails": "Rulmanı kurur ve vınlar ya da hırıldar."
+		},
+		"alternator": {
+			"does": "Kayışla döndürülen bir jeneratör. Motor çalışırken tüm elektrikli donanıma güç verir ve aküyü yeniden şarj eder.",
+			"where": "Önde, emme tarafında, ortasını bakır sargılardan bir kuşak saran alüminyum silindir.",
+			"fails": "Akü uyarı lambası, sönükleşen ışıklar, ardından biten akü."
+		},
+		"ac_compressor": {
+			"does": "Soğutucu akışkanı klima sistemi içinde dolaştırır. Kasnağındaki elektromanyetik kavrama yalnızca soğutma gerektiğinde devreye girer.",
+			"where": "Motorun ön yüzünde aşağıda, alternatörün altında; iki soğutucu akışkan borusu bağlantısı vardır.",
+			"fails": "Soğuk hava gelmez; kilitlenmiş bir kompresör kayışı parçalayabilir."
+		},
+		"water_pump": {
+			"does": "Soğutma sıvısını blok ve silindir kapağından geçirip radyatöre basar. İçindeki çarkı (pervaneyi) kayış döndürür.",
+			"where": "Motorun ön yüzünde, egzoz tarafında, kayış kasnağının arkasında; bir hortum ağzı vardır.",
+			"fails": "Mil keçesi sızdırır (önden soğutma sıvısı damlar) ya da rulmanı hırıldar. Durursa motor aşırı ısınır."
+		},
+		"thermostat_housing": {
+			"does": "Soğutma sıvısının silindir kapağından radyatör hortumuna çıkış yolu; termostat bunun içinde durur.",
+			"where": "Hortum ağzı olan küçük bir alüminyum dirsek; bu motorda silindir kapağının arka ucunda.",
+			"fails": "Contası bozulur ya da plastik bir yuva çatlar ve soğutma sıvısı dışarı sızar."
+		},
+		"thermostat": {
+			"does": "Bir mum kapsülüyle çalışan bir valf. Soğukken kapalı kalır, böylece motor çabuk ısınır; yaklaşık 90 °C'de mum erir ve genleşir, valfi iterek açar ve soğutma sıvısı radyatöre akar.",
+			"where": "Termostat yuvasının içinde.",
+			"fails": "Kapalı takılı kalırsa motor aşırı ısınır. Açık takılı kalırsa motor hiçbir zaman gereği gibi ısınmaz ve kalorifer serin hava üfler."
+		},
+		"coolant_sensor": {
+			"does": "Motor bilgisayarına ve gösterge panelindeki sıcaklık göstergesine soğutma sıvısının ne kadar sıcak olduğunu bildirir. Soğuk motora fazladan yakıt verilir.",
+			"where": "Termostat yuvasına vidalanmıştır.",
+			"fails": "Yanlış ölçümler motorun zor çalışmasına, yüksek yakıt tüketimine ya da hiç devreye girmeyen bir soğutma fanına yol açar."
+		},
+		"starter": {
+			"does": "Motoru çalıştırmak için onu döndüren güçlü bir elektrik motoru. Solenoidi küçük bir dişliyi volanın çember dişlisine iter ve elektrik motorunu devreye sokar.",
+			"where": "Bloğun arka ucunda, emme tarafında aşağıda, volanın yanında; üstündeki küçük silindir solenoiddir.",
+			"fails": "Bir tık sesi gelir ama motor dönmez ya da akü sağlam olduğu hâlde yavaş döner."
+		},
+		"flywheel": {
+			"does": "Krank milinin arka ucundaki ağır çelik bir çark. Taşıdığı momentum, motoru ateşleme zamanları arasında düzgünce döndürmeye devam eder. Marş motoru onu kenarındaki çember dişliden döndürür; debriyaj da onun yüzüne bastırır.",
+			"where": "Motorun arka ucundaki büyük dişli disk.",
+			"fails": "Sürtünme yüzeyi debriyaj aşındıkça camlaşır ya da çatlar; çember dişlinin hasarlı dişleri marş motorunun metal sürtme sesi çıkarmasına yol açar."
+		},
+		"oil_filter": {
+			"does": "Yağ pompası yağın tamamını içinden geçirirken kum ve metal parçacıklarını tutar.",
+			"where": "Bloğun emme tarafına vidalanmış silindirik hazne.",
+			"fails": "Her yağ değişiminde değiştirilir. Tıkanan bir filtre baypas valfini açar ve kirli yağın geçmesine izin verir."
+		},
+		"dipstick": {
+			"does": "Yağ seviyesini kontrol etmek için yağ karterinin içine kadar uzanan, işaretli bir metal şerit.",
+			"where": "İnce bir borunun tepesindeki halka biçimli tutamak (çoğu zaman sarı).",
+			"fails": "Sonuna kadar itilmezse yağ buharı dışarı kaçar; sürekli düşen bir seviye, motorun yağ yaktığı ya da yağ kaçırdığı anlamına gelir."
+		},
+		"oil_pressure_switch": {
+			"does": "Yağ basıncı fazla düşerse kırmızı, yağdanlık biçimli uyarı lambasını yakar.",
+			"where": "Bloğa, yağ filtresinin yakınına vidalanmıştır.",
+			"fails": "Arızalı bir müşir yağ sızdırır ya da yanlış uyarı verir. Gerçek bir uyarı, motorun hemen durdurulması gerektiği anlamına gelir."
+		},
+		"crank_sensor": {
+			"does": "Krank milinin tam konumunu ve hızını okur; böylece motor bilgisayarı her bujiyi ne zaman ateşleyeceğini ve her enjektörü ne zaman açacağını bilir.",
+			"where": "Bloğun emme tarafında, volanın yakınında.",
+			"fails": "Motor stop eder ya da hiç çalışmaz: bir motorun onsuz çalışamadığı az sayıdaki sensörden biridir."
+		},
+		"knock_sensor": {
+			"does": "Bloğa cıvatalanmış, mikrofona benzer bir sensör. Vuruntuyu (yakıtın düzgünce yanmak yerine patlamasını) duyar; böylece motor bilgisayarı ateşlemeyi geciktirebilir.",
+			"where": "Bloğun emme tarafında, ortadaki iki silindirin arasında.",
+			"fails": "Bilgisayar, güvenli tarafta kalmak için ateşlemeyi geciktirir: daha az güç, daha yüksek yakıt tüketimi."
+		},
+		"cam_sensor": {
+			"does": "Eksantrik milinin konumunu okur; bu da motor bilgisayarına her silindirin hangi zamanda olduğunu söyler.",
+			"where": "Külbütör kapağının üzerinde, egzoz eksantrik milinin arka ucunun üstünde.",
+			"fails": "Motorun geç çalışması, düzensiz çalışma, bir arıza kodu."
+		},
+		"timing_cover": {
+			"does": "Triger zincirini çevreler ve yağını içeride tutar. Krank milinin ön ucunu saran keçe bu kapağa yerleşiktir.",
+			"where": "Motorun ön yüzünde, kayışın arkasındaki uzun alüminyum kapak.",
+			"fails": "Contası ya da krank keçesi motorun ön yüzünden aşağı yağ sızdırır."
+		},
+		"timing_chain": {
+			"does": "Krank milini iki eksantrik miline bağlar ve onların tam bir uyum içinde dönmesini sağlar: krank mili her iki tur döndüğünde eksantrik milleri bir tur döner. Birçok motor bunun yerine dişli bir kauçuk kayış kullanır.",
+			"where": "Triger kapağının arkasında, üç dişlinin çevresinden dolanır.",
+			"fails": "Aşındıkça uzar ve soğuk çalıştırmada takırdar. Diş atlar ya da koparsa supaplar yanlış zamanda açılır ve pistonlara çarpabilir."
+		},
+		"cam_sprockets": {
+			"does": "Eksantrik millerinin ön uçlarındaki, zincirin döndürdüğü dişli çarklar. Her birinde krank dişlisinin iki katı diş vardır; bu yüzden eksantrik milleri yarı hızda döner.",
+			"where": "Zincirin üst ucundaki iki büyük dişli.",
+			"fails": "Aşınmış, kancalaşmış dişler zincirin diş atlamasına yol açar."
+		},
+		"crank_sprocket": {
+			"does": "Krank milinin ön ucundaki, triger zincirini döndüren küçük dişli çark.",
+			"where": "Zincirin alt ucunda; eksantrik dişlilerinin yarısı büyüklüğünde.",
+			"fails": "Zincirle birlikte aşınır; takım hâlinde değiştirilir."
+		},
+		"chain_tensioner": {
+			"does": "Zincirdeki boşluğu alır: bir yay ve yağ basıncıyla itilen bir itici, mafsallı bir kolu zincirin gevşek tarafına bastırır.",
+			"where": "Zincirin egzoz tarafındaki bölümü boyunca uzanan kavisli kol ve ona bastıran küçük gövde.",
+			"fails": "Zayıf bir gergi zincirin çırpmasına izin verir: yağ basıncı oluşana kadar çalıştırma anında bir takırtı."
+		},
+		"chain_guide": {
+			"does": "Zincirin gergin tarafını sabitleyen, kaygan plastik yüzeyli sabit bir ray.",
+			"where": "Zincirin emme tarafındaki bölümü boyunca, gerginin karşısında.",
+			"fails": "Plastik yüzey aşınıp delinir ya da parçalanır ve parçalar yağ karterine düşer."
+		},
+		"camshafts": {
+			"does": "Üzerinde yumurta biçimli kamlar bulunan miller. Eksantrik mili döndükçe her kam bir supabı iterek açar ve yeniden kapanmasına izin verir. Silindir kapağının üstündeki iki eksantrik mili, bu motoru “çift üstten eksantrikli” (DOHC) bir motor yapar.",
+			"where": "Silindir kapağının üst kısmı boyunca, külbütör kapağının altında uzanırlar; biri emme supaplarını, diğeri egzoz supaplarını çalıştırır.",
+			"fails": "Yağ yetersiz kalırsa kamlar aşınır: supaplar daha az açılır, motor tıkırdar ve güç kaybeder."
+		},
+		"intake_cam": {
+			"does": "Sekiz kamı emme supaplarını açar; böylece her silindirin pistonu aşağı inerken içeri hava ve yakıt girer.",
+			"where": "Silindir kapağının emme manifoldu tarafındaki eksantrik mili.",
+			"fails": "Yağ yetersiz kalırsa kamlar aşınır: supaplar daha az açılır, motor tıkırdar ve güç kaybeder."
+		},
+		"exhaust_cam": {
+			"does": "Sekiz kamı egzoz supaplarını açar; böylece her piston yukarı çıkarken yanmış gaz dışarı çıkar.",
+			"where": "Silindir kapağının egzoz manifoldu tarafındaki eksantrik mili.",
+			"fails": "Yağ yetersiz kalırsa kamlar aşınır: supaplar daha az açılır, motor tıkırdar ve güç kaybeder."
+		},
+		"cam_caps": {
+			"does": "Her eksantrik milini silindir kapağındaki yataklarına sıkıca bastırır.",
+			"where": "Her eksantrik milinin üzerine cıvatalanmış küçük kemerlerden oluşan sıra.",
+			"fails": "Her biri kendi yerine geri takılmalı ve sırasıyla sıkılmalıdır; karışmış ya da aşırı sıkılmış bir kapak eksantrik milinin sarmasına ya da kırılmasına yol açabilir."
+		},
+		"head_gasket": {
+			"does": "Blok ile silindir kapağı arasındaki birleşimi sızdırmaz kılar: yanan gazı silindirlerde, soğutma sıvısını ve yağı da kendi kanallarında tutar.",
+			"where": "Blok ile silindir kapağı arasındaki, her silindirin çevresinde çelik bir halka bulunan ince levha.",
+			"fails": "“Yanmış” bir conta gazın, soğutma sıvısının ve yağın birbirine karışmasına yol açar: beyaz egzoz dumanı, soğutma sıvısı kaybı, süt gibi bulanık yağ, aşırı ısınma."
+		},
+		"oil_pump": {
+			"does": "Krank milinin ön ucundan tahrik edilir; yağı karterden emer ve basınç altında filtreden geçirerek her yatağa basar.",
+			"where": "Krank milinin ön ucunun çevresinde, triger zincirinin arkasında.",
+			"fails": "Düşük yağ basıncı. Yağsız kalan yataklar saniyeler içinde bozulabilir."
+		},
+		"oil_pickup": {
+			"does": "Yağ pompasının pipeti: karterin dibine kadar inen, büyük kirleri dışarıda tutmak için tel süzgeçli bir boru.",
+			"where": "Yağ karterinin içinde.",
+			"fails": "Tortu süzgeci tıkayıp pompayı yağsız bırakabilir."
+		},
+		"head_bolts": {
+			"does": "Silindir kapağını conta ve blok üzerine, her biri birkaç tonluk kuvvetle sıkıştıran on uzun cıvata.",
+			"where": "Eksantrik millerinin arasından, silindir kapağının içinden aşağı doğru geçer.",
+			"fails": "Sıkılırken uzadıkları için birçoğu tek kullanımlıktır; eşit sıkılmazlarsa silindir kapağı eğilebilir."
+		},
+		"spark_plugs": {
+			"does": "Hava-yakıt karışımını tutuşturan kıvılcımı oluşturur: bobinin yüksek gerilimi, yanma odasının içinde bujinin ucundaki küçük aralıktan atlar.",
+			"where": "Her silindirde bir tane; derin bir yuvanın dibinde, yanma odası tavanının ortasına vidalanmıştır.",
+			"fails": "Aşınmış ya da kirlenmiş bujiler teklemeye ve motorun zor çalışmasına yol açar. Renkleri, motordaki yanmanın nasıl olduğunu gösterir."
+		},
+		"tappets": {
+			"does": "Kam ile supap ucu arasında duran kap biçimli parçalar: kam iteceği, itecek de supabı iter.",
+			"where": "Silindir kapağındaki yuvalarda kayarlar; her supabın üzerinde bir tane.",
+			"fails": "Aşınma, kam ile itecek arasında bir boşluk açar: motor tıkırdar."
+		},
+		"retainers": {
+			"does": "Supap sapının tepesine kilitlenen ve yayın üst ucunu tutan küçük bir tabla; böylece yay supabı çekip kapatabilir.",
+			"where": "Her supap yayının tepesinde.",
+			"fails": "Biri yerinden çıkarsa supap silindirin içine düşer ve motoru mahveder."
+		},
+		"valve_springs": {
+			"does": "Kam geçer geçmez her supabı yeniden hızla kapatır.",
+			"where": "Her supap sapının çevresine, iteceğin altına sarılıdır.",
+			"fails": "Zayıf ya da kırık bir yay, yüksek devirde supabın yüzmesine (geç kapanmasına) yol açar: tekleme olur ve supap pistona çarpabilir."
+		},
+		"intake_valves": {
+			"does": "Hava ve yakıtı silindire almak için açılır, sonra sıkıştırma ve yanma için silindiri kapatır. Daha büyük olan çift bunlardır, çünkü gazı içeri çekmek dışarı itmekten daha zordur.",
+			"where": "Her silindirde iki tane, her yanma odasının emme tarafında.",
+			"fails": "Supabın ya da supap yuvasının üzerindeki karbon tam kapanmasını engeller: kompresyon kaybı."
+		},
+		"exhaust_valves": {
+			"does": "Yanmış gazı dışarı salmak için açılır. Daha küçük olan çift bunlardır; kızıl kor hâline gelecek kadar ısındıkları için ısıya dayanıklı çelikten yapılırlar.",
+			"where": "Her silindirde iki tane, her yanma odasının egzoz tarafında.",
+			"fails": "“Yanmış” bir supap artık sızdırmazlık sağlamaz: kompresyonu düşük, çalışmayan bir silindir."
+		},
+		"pistons": {
+			"does": "Silindirlerin içinde aşağı yukarı kayarlar. Yanan gaz her birini birkaç tonluk kuvvetle aşağı iter: bu itme motorun gücüdür.",
+			"where": "Silindirlerin içindeki alüminyum parçalar; tepelerindeki cepler supaplara yer açar.",
+			"fails": "Aşırı ısınma ya da vuruntu onları çatlatabilir veya eritebilir. Aşınmış pistonlar soğukken takırdar (“piston vurması”)."
+		},
+		"piston_rings": {
+			"does": "Pistonun çevresindeki yuvalara oturan, esnek, ağzı açık halkalar. Üstteki ikisi pistonun üstündeki gazı sızdırmaz biçimde tutar; alttaki, silindir cidarındaki yağı sıyırır.",
+			"where": "Her pistonun tepesine yakın üç segman.",
+			"fails": "Aşınmış segmanlar gazın yanlarından kaçmasına (kompresyon kaybı) ve yağın yanmasına (mavi duman) yol açar."
+		},
+		"comp_rings": {
+			"does": "Üstteki iki segman: yanan gazı pistonun üstünde tutar ve pistonun ısısını silindir cidarına aktarır.",
+			"where": "Her pistonun tepesine en yakın iki ince segman.",
+			"fails": "Aşınmış segmanlar gazın yanlarından geçip krank karterine kaçmasına izin verir: kompresyon ve güç kaybı."
+		},
+		"oil_rings": {
+			"does": "En alttaki segman: silindir cidarındaki fazla yağı sıyırır ve arkasındaki piston deliklerinden yağ karterine geri gönderir.",
+			"where": "Her pistondaki daha geniş, en alttaki segman.",
+			"fails": "Aşınır ya da yuvasında sıkışırsa yağın yanma odasına çıkıp yanmasına izin verir: mavi duman ve düşen yağ seviyesi."
+		},
+		"piston_pins": {
+			"does": "Pistonu biyelin üst ucuna mafsallı olarak bağlayan, içi boş çelik bir pim.",
+			"where": "Her pistonun içinden enine geçer; segmanların hemen altında, yanlarındaki deliklerden.",
+			"fails": "Aşınma hafif, çift vuruşlu bir vurma sesine yol açar."
+		},
+		"rods": {
+			"does": "Her pistonu krank miline bağlar ve pistonun aşağı yukarı hareketini krank milinin dönüşüne çevirir.",
+			"where": "Her pistonun altında: küçük ucu piston pimini taşır; cıvatalı bir kapakla ikiye ayrılan büyük ucu ise bir kol muylusunu sarar.",
+			"fails": "“Biyel atmak”: bir biyel kırılır ya da yatağı dağılır ve biyel bloğu delip geçebilir."
+		},
+		"rod_caps": {
+			"does": "Biyel büyük ucunun, kol muylusunun çevresine cıvatalanan alt yarısı.",
+			"where": "Her kol muylusunun altında, iki cıvatayla tutturulmuş.",
+			"fails": "Her kapak kendi biyeliyle birlikte işlenir ve aynı yönde yine ona takılmalıdır; yoksa yatak bozulabilir."
+		},
+		"rod_bearings": {
+			"does": "Biyel ile kol muylusu arasındaki, yumuşak metalden ince kabuklar. Motor çalışırken muylu basınçlı bir yağ filmi üzerinde yüzer ve onlara değmez.",
+			"where": "Her biyelin büyük ucunun içinde, iki yarım hâlinde.",
+			"fails": "Yağ yetersiz kalırsa aşınır ve vurma sesi çıkarırlar (“biyel sesi”), ardından biyelin içinde dönerek kol muylusunu tahrip ederler."
+		},
+		"crankshaft": {
+			"does": "Pistonların aşağı yukarı hareketini dönüşe çevirir. Her biyel, merkezden kaçık bir kol muylusuna (krank dirseğine) bastırır; karşı taraftaki karşı ağırlıklar onu dengeler.",
+			"where": "Bloğun alt kısmı boyunca, beş ana yatakta. Ön ucunda triger dişlisi ve kayış kasnağı, arka ucunda volan bulunur.",
+			"fails": "Yağ yetersiz kalırsa muyluları aşınır ve çizilir; nadiren çatlar."
+		},
+		"main_bearings": {
+			"does": "Krank milinin basınçlı yağ üzerinde yüzerek içinde döndüğü, yumuşak yatak metalinden kabuklar.",
+			"where": "Beş çift: üst yarıları blokta, alt yarıları ana yatak kapaklarında.",
+			"fails": "Aşınmış yataklar düşük yağ basıncına ve yük altında derinden gelen bir vurma sesine yol açar."
+		},
+		"main_caps": {
+			"does": "Bloğa alttan cıvatalanan ve krank milini yataklarında tutan beş demir kemer.",
+			"where": "Krank milinin altında; yağ karteri onları örter.",
+			"fails": "Her biri blokla birlikte yerinde işlenir ve aynı konuma, aynı yönde geri takılmalıdır; yoksa krank mili sıkışır."
+		}
+	}
+}

@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "Motore d’auto in 3D. Trascina per ruotare, scorri o pizzica per lo zoom, clicca un pezzo per selezionarlo.",
+		"rail_aria": "Sistemi del motore",
+		"loading_name": "Motore",
+		"sub": "Impara ogni pezzo di un motore",
+		"review_hint": "Clicca un pezzo per vederne il nome.",
+		"voice_title": "Comandi vocali (V), solo in inglese. Di’ un sistema o una vista, come «cooling», «take it apart», «run the engine» o «whole engine».",
+		"explode": "Smonta",
+		"explode_aria": "Quanto è smontato il motore",
+		"ex_0": "Montato",
+		"ex_1": "Senza coperchi",
+		"ex_2": "Senza testata",
+		"ex_3": "Tutto smontato",
+		"ex_0_title": "Il motore intero, come sta nell’auto",
+		"ex_1_title": "Coperchi, collettori e pezzi imbullonati tolti",
+		"ex_2_title": "Anche la testata e la catena di distribuzione via dal basamento",
+		"ex_3_title": "Ogni pezzo per conto suo: pistoni fuori, albero motore giù, valvole fuori dalla testata",
+		"look_front": "Davanti",
+		"look_rear": "Dietro",
+		"look_intake": "Aspirazione",
+		"look_exhaust": "Scarico",
+		"look_bottom": "Sotto",
+		"look_front_title": "Il davanti del motore: la cinghia e, dietro il suo coperchio, la catena di distribuzione",
+		"look_rear_title": "Il retro: il lato del volano",
+		"look_intake_title": "Il lato aspirazione: corpo farfallato, collettore di aspirazione e iniettori",
+		"look_exhaust_title": "Il lato scarico: collettore di scarico e catalizzatore",
+		"run_speed": "Velocità",
+		"run_slow": "Lenta",
+		"run_medium": "Media",
+		"run_fast": "Veloce",
+		"run_btn": "Avvia il motore",
+		"run_stop": "Ferma",
+		"run_title": "Fai girare il motore al rallentatore e guarda i quattro tempi (G). I carter diventano di vetro per mostrare i pezzi in movimento.",
+		"run_study_only": "Il motore gira in Esplora. Passa a Esplora per guardarlo.",
+		"run_eyebrow": "In moto · il ciclo a quattro tempi",
+		"run_name": "Aspirazione · Compressione · Scoppio · Scarico",
+		"run_meta": "Ordine di accensione 1–3–4–2 · l’albero motore fa due giri per ciclo, gli alberi a camme uno · G o Esc per fermare",
+		"stroke_intake": "Aspirazione",
+		"stroke_compression": "Compressione",
+		"stroke_power": "Scoppio",
+		"stroke_exhaust": "Scarico",
+		"stroke_intake_text": "il pistone scende e le valvole di aspirazione aperte fanno entrare una nebbia di aria e benzina (blu).",
+		"stroke_compression_text": "tutte e quattro le valvole sono chiuse; il pistone sale e comprime la miscela a un decimo del suo volume (viola).",
+		"stroke_power_text": "la scintilla la accende; il gas che brucia spinge giù il pistone (arancione). È l’unico tempo che produce forza.",
+		"stroke_exhaust_text": "le valvole di scarico si aprono e il pistone che sale spinge fuori il gas bruciato (grigio). Poi si ricomincia.",
+		"xray_title": "Vedere attraverso tutto e cliccare il pezzo sotto (X)",
+		"peel_title": "Clicca un pezzo per nasconderlo e vedere cosa c’è dietro. Maiusc + clic fa lo stesso.",
+		"reset_title": "Reinquadra il motore, o il pezzo mostrato (R)",
+		"view_hint_narrow": "Lo zoom mostra un sistema; il quiz continua. Smonta apre il motore. Con i raggi X tocchi un pezzo attraverso quello che ha davanti.",
+		"bones": "Pezzi",
+		"set_names": "Principali 44",
+		"set_all": "Tutti i 61",
+		"set_hint_names": "I 44 pezzi di cui ogni automobilista ha sentito parlare, dal coperchio punterie all’albero motore. Vale qualsiasi pezzo di un gruppo: clicca un pistone qualsiasi per «Pistoni».",
+		"set_hint_all": "Tutti i 61 pezzi, fino ai cuscinetti, ai cappelli di biella, al pattino della catena e ai sensori.",
+		"find_bone": "Trova un pezzo",
+		"search_ph": "es. pistone, alternatore, camma",
+		"credit": "Modello 3D: costruito in codice per questo strumento, {cc}. Fatto da @samplesize_1.",
+		"what_all": "Passo a tutti i 61",
+		"what_names": "Passo ai 44 principali",
+		"thats_the_reveal": "Ecco: {name}. Clicca il pezzo che si illumina.",
+		"show_hidden": {
+			"one": "Mostra {n} pezzo nascosto",
+			"other": "Mostra {n} pezzi nascosti"
+		},
+		"zoom_key_title": "Tasto {k}. Mostra questo sistema pieno e sfuma il resto.",
+		"not_in_quiz": "{area}: questo sistema non fa parte di questo quiz.",
+		"zoom_electrical": "Elettrico",
+		"zoom_bottom": "Parte bassa",
+		"zoom_top": "Parte alta",
+		"zoom_air": "Aspirazione",
+		"zoom_exhaust": "Scarico",
+		"zoom_lube": "Olio",
+		"zoom_cooling": "Radiatore",
+		"zoom_belt": "Cinghia",
+		"voice_listening": "Ti ascolto… di’ «cooling», «bottom end», «take it apart», «run the engine», «whole engine»",
+		"study_meta": "{i} di {n} · ← → per spostarti (il motore si apre man mano che vai più a fondo), clicca un pezzo, Esc per togliere",
+		"peek_meta": "Non è in questo gruppo: imposta Pezzi su tutti i 61 per essere interrogato · ← → torna alla lista",
+		"no_bones": "Nessun pezzo in questa selezione",
+		"reveal_eyebrow": "Eccolo. Clicca il pezzo che si illumina",
+		"rail_title": "Studia un sistema alla volta",
+		"whole_body": "Motore intero",
+		"hint_study": "Scorri i pezzi con le frecce, da fuori a dentro: il motore si smonta man mano che vai più a fondo. Clicca un pezzo per vederne il nome, o premi Avvia il motore per guardarlo lavorare. Nessun punteggio.",
+		"hint_practice": "Trova ogni pezzo. Gli errori tornano qualche domanda dopo finché non li indovini. Il motore si apre quanto serve a ogni pezzo; usa Smonta o i raggi X per raggiungere il resto.",
+		"hint_test": "Ogni pezzo una volta, a tempo, senza aiuti. Il tuo record viene salvato in questo browser.",
+		"hints_hint_on": "I nomi portano gli altri nomi comuni e un indizio, come «Coppa dell’olio (carter)» o «Puleggia dell’albero motore (smorzatore di vibrazioni)».",
+		"hints_hint_off": "Solo nomi, come «Coppa dell’olio» e «Puleggia dell’albero motore».",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> precedente / successivo · <kbd>G</kbd> avvia il motore",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> zoom su un sistema · <kbd>[</kbd> <kbd>]</kbd> smonta / rimonta · <kbd>Esc</kbd> togli la selezione, poi riduci lo zoom · <kbd>V</kbd> voce · <kbd>H</kbd> suggerimenti · <kbd>X</kbd> raggi X · <kbd>C</kbd> vista pulita · <kbd>R</kbd> reimposta la vista",
+		"toast_hints_off": "Suggerimenti disattivati: solo nomi",
+		"peel_on": "Modalità nascondi attiva: cliccando un pezzo lo nascondi.",
+		"note_does": "Cosa fa:",
+		"note_where": "Dove si trova:",
+		"note_fails": "Quando si guasta:"
+	},
+	"units": {
+		"valve_cover": [
+			"Coperchio punterie (copritestata, coperchio valvole)",
+			"Coperchio punterie"
+		],
+		"oil_cap": [
+			"Tappo di riempimento olio (dove si versa l’olio)",
+			"Tappo dell’olio"
+		],
+		"ignition_coils": [
+			"Bobine di accensione (bobine a matita)",
+			"Bobine di accensione"
+		],
+		"oil_pan": [
+			"Coppa dell’olio (carter)",
+			"Coppa dell’olio"
+		],
+		"drain_plug": [
+			"Tappo di scarico olio (tappo della coppa)",
+			"Tappo di scarico olio"
+		],
+		"throttle_body": [
+			"Corpo farfallato (la valvola dell’aria comandata dall’acceleratore)",
+			"Corpo farfallato"
+		],
+		"intake_manifold": [
+			"Collettore di aspirazione",
+			"Collettore di aspirazione"
+		],
+		"fuel_rail": [
+			"Rail del carburante (alimenta gli iniettori)",
+			"Rail del carburante"
+		],
+		"injectors": [
+			"Iniettori di carburante",
+			"Iniettori"
+		],
+		"exhaust_manifold": [
+			"Collettore di scarico",
+			"Collettore di scarico"
+		],
+		"cat": [
+			"Catalizzatore (marmitta catalitica)",
+			"Catalizzatore"
+		],
+		"o2_sensor": [
+			"Sonda lambda (sensore di ossigeno)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Puleggia dell’albero motore (smorzatore di vibrazioni)",
+			"Puleggia dell’albero motore"
+		],
+		"belt": [
+			"Cinghia servizi (cinghia poly-V, cinghia accessori)",
+			"Cinghia servizi"
+		],
+		"belt_tensioner": [
+			"Tendicinghia (tiene tesa la cinghia)",
+			"Tendicinghia"
+		],
+		"idler_pulley": [
+			"Puleggia di rinvio (guida la cinghia)",
+			"Puleggia di rinvio"
+		],
+		"alternator": [
+			"Alternatore (produce l’elettricità)",
+			"Alternatore"
+		],
+		"ac_compressor": [
+			"Compressore del clima (pompa dell’aria condizionata)",
+			"Compressore del clima"
+		],
+		"water_pump": [
+			"Pompa dell’acqua (pompa del liquido di raffreddamento)",
+			"Pompa dell’acqua"
+		],
+		"thermostat_housing": [
+			"Corpo termostato (uscita del liquido di raffreddamento)",
+			"Corpo termostato"
+		],
+		"coolant_sensor": [
+			"Sensore di temperatura del liquido di raffreddamento",
+			"Sensore temperatura liquido"
+		],
+		"starter": [
+			"Motorino di avviamento (starter)",
+			"Motorino di avviamento"
+		],
+		"flywheel": [
+			"Volano",
+			"Volano"
+		],
+		"oil_filter": [
+			"Filtro dell’olio",
+			"Filtro dell’olio"
+		],
+		"dipstick": [
+			"Astina dell’olio (astina di livello)",
+			"Astina dell’olio"
+		],
+		"oil_pressure_switch": [
+			"Pressostato dell’olio (sensore di pressione dell’olio)",
+			"Pressostato dell’olio"
+		],
+		"crank_sensor": [
+			"Sensore di posizione dell’albero motore (sensore di giri)",
+			"Sensore albero motore"
+		],
+		"knock_sensor": [
+			"Sensore di detonazione (sente il battito in testa)",
+			"Sensore di detonazione"
+		],
+		"cam_sensor": [
+			"Sensore di posizione dell’albero a camme (sensore di fase)",
+			"Sensore di fase"
+		],
+		"timing_cover": [
+			"Coperchio della distribuzione (coperchio anteriore)",
+			"Coperchio della distribuzione"
+		],
+		"head": [
+			"Testata (la testa del motore)",
+			"Testata"
+		],
+		"block": [
+			"Basamento (blocco motore, monoblocco)",
+			"Basamento"
+		],
+		"thermostat": [
+			"Termostato",
+			"Termostato"
+		],
+		"timing_chain": [
+			"Catena di distribuzione",
+			"Catena di distribuzione"
+		],
+		"cam_sprockets": [
+			"Ingranaggi degli alberi a camme (pignoni delle camme)",
+			"Ingranaggi degli alberi a camme"
+		],
+		"crank_sprocket": [
+			"Ingranaggio dell’albero motore (pignone dell’albero motore)",
+			"Ingranaggio dell’albero motore"
+		],
+		"chain_tensioner": [
+			"Tendicatena della distribuzione",
+			"Tendicatena"
+		],
+		"chain_guide": [
+			"Pattino della catena di distribuzione (guida catena)",
+			"Pattino della catena"
+		],
+		"intake_cam": [
+			"Albero a camme di aspirazione (apre le valvole di aspirazione)",
+			"Albero a camme di aspirazione"
+		],
+		"exhaust_cam": [
+			"Albero a camme di scarico (apre le valvole di scarico)",
+			"Albero a camme di scarico"
+		],
+		"cam_caps": [
+			"Cappelli degli alberi a camme (supporti delle camme)",
+			"Cappelli degli alberi a camme"
+		],
+		"head_gasket": [
+			"Guarnizione della testata",
+			"Guarnizione della testata"
+		],
+		"oil_pump": [
+			"Pompa dell’olio",
+			"Pompa dell’olio"
+		],
+		"oil_pickup": [
+			"Pescante dell’olio (tubo di aspirazione e filtro a rete)",
+			"Pescante dell’olio"
+		],
+		"head_bolts": [
+			"Bulloni della testata (prigionieri della testata)",
+			"Bulloni della testata"
+		],
+		"spark_plugs": [
+			"Candele",
+			"Candele"
+		],
+		"tappets": [
+			"Punterie (punterie a bicchierino)",
+			"Punterie"
+		],
+		"retainers": [
+			"Piattelli delle molle valvola",
+			"Piattelli delle molle"
+		],
+		"valve_springs": [
+			"Molle delle valvole",
+			"Molle delle valvole"
+		],
+		"intake_valves": [
+			"Valvole di aspirazione",
+			"Valvole di aspirazione"
+		],
+		"exhaust_valves": [
+			"Valvole di scarico",
+			"Valvole di scarico"
+		],
+		"pistons": [
+			"Pistoni",
+			"Pistoni"
+		],
+		"comp_rings": [
+			"Fasce di compressione (le due fasce in alto)",
+			"Fasce di compressione"
+		],
+		"oil_rings": [
+			"Fascia raschiaolio (la fascia in basso)",
+			"Fasce raschiaolio"
+		],
+		"piston_pins": [
+			"Spinotti (perni del pistone)",
+			"Spinotti"
+		],
+		"rods": [
+			"Bielle",
+			"Bielle"
+		],
+		"rod_caps": [
+			"Cappelli di biella (cappelli della testa di biella)",
+			"Cappelli di biella"
+		],
+		"rod_bearings": [
+			"Bronzine di biella (cuscinetti di testa di biella)",
+			"Bronzine di biella"
+		],
+		"crankshaft": [
+			"Albero motore (albero a gomiti)",
+			"Albero motore"
+		],
+		"main_bearings": [
+			"Bronzine di banco (cuscinetti dell’albero motore)",
+			"Bronzine di banco"
+		],
+		"main_caps": [
+			"Cappelli di banco (supporti di banco)",
+			"Cappelli di banco"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Coperchio punterie (copritestata, coperchio valvole)",
+			"Coperchio punterie"
+		],
+		"oil_cap": [
+			"Tappo di riempimento olio (dove si versa l’olio)",
+			"Tappo dell’olio"
+		],
+		"ignition_coils": [
+			"Bobine di accensione (bobine a matita)",
+			"Bobine di accensione"
+		],
+		"oil_pan": [
+			"Coppa dell’olio (carter)",
+			"Coppa dell’olio"
+		],
+		"drain_plug": [
+			"Tappo di scarico olio (tappo della coppa)",
+			"Tappo di scarico olio"
+		],
+		"throttle_body": [
+			"Corpo farfallato (la valvola dell’aria comandata dall’acceleratore)",
+			"Corpo farfallato"
+		],
+		"intake_manifold": [
+			"Collettore di aspirazione",
+			"Collettore di aspirazione"
+		],
+		"fuel_rail": [
+			"Rail del carburante (alimenta gli iniettori)",
+			"Rail del carburante"
+		],
+		"injectors": [
+			"Iniettori di carburante",
+			"Iniettori"
+		],
+		"exhaust_manifold": [
+			"Collettore di scarico",
+			"Collettore di scarico"
+		],
+		"cat": [
+			"Catalizzatore (marmitta catalitica)",
+			"Catalizzatore"
+		],
+		"o2_sensor": [
+			"Sonda lambda (sensore di ossigeno)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Puleggia dell’albero motore (smorzatore di vibrazioni)",
+			"Puleggia dell’albero motore"
+		],
+		"belt": [
+			"Cinghia servizi (cinghia poly-V, cinghia accessori)",
+			"Cinghia servizi"
+		],
+		"belt_tensioner": [
+			"Tendicinghia (tiene tesa la cinghia)",
+			"Tendicinghia"
+		],
+		"idler_pulley": [
+			"Puleggia di rinvio (guida la cinghia)",
+			"Puleggia di rinvio"
+		],
+		"alternator": [
+			"Alternatore (produce l’elettricità)",
+			"Alternatore"
+		],
+		"ac_compressor": [
+			"Compressore del clima (pompa dell’aria condizionata)",
+			"Compressore del clima"
+		],
+		"water_pump": [
+			"Pompa dell’acqua (pompa del liquido di raffreddamento)",
+			"Pompa dell’acqua"
+		],
+		"thermostat_housing": [
+			"Corpo termostato (uscita del liquido di raffreddamento)",
+			"Corpo termostato"
+		],
+		"coolant_sensor": [
+			"Sensore di temperatura del liquido di raffreddamento",
+			"Sensore temperatura liquido"
+		],
+		"starter": [
+			"Motorino di avviamento (starter)",
+			"Motorino di avviamento"
+		],
+		"flywheel": [
+			"Volano",
+			"Volano"
+		],
+		"oil_filter": [
+			"Filtro dell’olio",
+			"Filtro dell’olio"
+		],
+		"dipstick": [
+			"Astina dell’olio (astina di livello)",
+			"Astina dell’olio"
+		],
+		"oil_pressure_switch": [
+			"Pressostato dell’olio (sensore di pressione dell’olio)",
+			"Pressostato dell’olio"
+		],
+		"crank_sensor": [
+			"Sensore di posizione dell’albero motore (sensore di giri)",
+			"Sensore albero motore"
+		],
+		"knock_sensor": [
+			"Sensore di detonazione (sente il battito in testa)",
+			"Sensore di detonazione"
+		],
+		"cam_sensor": [
+			"Sensore di posizione dell’albero a camme (sensore di fase)",
+			"Sensore di fase"
+		],
+		"timing_cover": [
+			"Coperchio della distribuzione (coperchio anteriore)",
+			"Coperchio della distribuzione"
+		],
+		"head": [
+			"Testata (la testa del motore)",
+			"Testata"
+		],
+		"block": [
+			"Basamento (blocco motore, monoblocco)",
+			"Basamento"
+		],
+		"thermostat": [
+			"Termostato",
+			"Termostato"
+		],
+		"timing_chain": [
+			"Catena di distribuzione",
+			"Catena di distribuzione"
+		],
+		"cam_sprockets": [
+			"Ingranaggi degli alberi a camme (pignoni delle camme)",
+			"Ingranaggi degli alberi a camme"
+		],
+		"crank_sprocket": [
+			"Ingranaggio dell’albero motore (pignone dell’albero motore)",
+			"Ingranaggio dell’albero motore"
+		],
+		"chain_tensioner": [
+			"Tendicatena della distribuzione",
+			"Tendicatena"
+		],
+		"chain_guide": [
+			"Pattino della catena di distribuzione (guida catena)",
+			"Pattino della catena"
+		],
+		"camshafts": [
+			"Alberi a camme (camme)",
+			"Alberi a camme"
+		],
+		"cam_caps": [
+			"Cappelli degli alberi a camme (supporti delle camme)",
+			"Cappelli degli alberi a camme"
+		],
+		"head_gasket": [
+			"Guarnizione della testata",
+			"Guarnizione della testata"
+		],
+		"oil_pump": [
+			"Pompa dell’olio",
+			"Pompa dell’olio"
+		],
+		"oil_pickup": [
+			"Pescante dell’olio (tubo di aspirazione e filtro a rete)",
+			"Pescante dell’olio"
+		],
+		"head_bolts": [
+			"Bulloni della testata (prigionieri della testata)",
+			"Bulloni della testata"
+		],
+		"spark_plugs": [
+			"Candele",
+			"Candele"
+		],
+		"tappets": [
+			"Punterie (punterie a bicchierino)",
+			"Punterie"
+		],
+		"retainers": [
+			"Piattelli delle molle valvola",
+			"Piattelli delle molle"
+		],
+		"valve_springs": [
+			"Molle delle valvole",
+			"Molle delle valvole"
+		],
+		"intake_valves": [
+			"Valvole di aspirazione",
+			"Valvole di aspirazione"
+		],
+		"exhaust_valves": [
+			"Valvole di scarico",
+			"Valvole di scarico"
+		],
+		"pistons": [
+			"Pistoni",
+			"Pistoni"
+		],
+		"piston_rings": [
+			"Fasce elastiche (segmenti)",
+			"Fasce elastiche"
+		],
+		"piston_pins": [
+			"Spinotti (perni del pistone)",
+			"Spinotti"
+		],
+		"rods": [
+			"Bielle",
+			"Bielle"
+		],
+		"rod_bearings": [
+			"Bronzine di biella (cuscinetti di testa di biella)",
+			"Bronzine di biella"
+		],
+		"crankshaft": [
+			"Albero motore (albero a gomiti)",
+			"Albero motore"
+		],
+		"main_bearings": [
+			"Bronzine di banco (cuscinetti dell’albero motore)",
+			"Bronzine di banco"
+		],
+		"main_caps": [
+			"Cappelli di banco (supporti di banco)",
+			"Cappelli di banco"
+		]
+	},
+	"regions": {
+		"bottom": "Parte bassa",
+		"top": "Parte alta",
+		"air": "Aria e carburante",
+		"exhaust": "Scarico",
+		"electrical": "Accensione e impianto elettrico",
+		"lube": "Lubrificazione",
+		"cooling": "Raffreddamento",
+		"belt": "Cinghia servizi"
+	},
+	"subs": {
+		"b_block": "Basamento e albero motore",
+		"b_pistons": "Pistoni e bielle",
+		"t_head": "Testata e coperchi",
+		"t_valves": "Camme e valvole",
+		"t_timing": "Distribuzione",
+		"air_all": "Aria e carburante",
+		"exhaust_all": "Scarico",
+		"e_ignition": "Accensione",
+		"e_power": "Avviamento e ricarica",
+		"e_sensors": "Sensori",
+		"lube_all": "Lubrificazione",
+		"cooling_all": "Raffreddamento",
+		"belt_all": "Cinghia servizi"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Chiude a tenuta la parte superiore della testata, così l’olio spruzzato sugli alberi a camme resta dentro. Una guarnizione di gomma corre lungo tutto il suo bordo.",
+			"where": "Il coperchio in cima al motore; sopra ci sono le bobine di accensione e il tappo di riempimento dell’olio.",
+			"fails": "La sua guarnizione si indurisce con l’età e lascia colare olio lungo il fianco del motore: una delle perdite d’olio più comuni, ed economica da riparare."
+		},
+		"oil_cap": {
+			"does": "Chiude il foro da cui si versa l’olio nuovo.",
+			"where": "Sopra il coperchio punterie, di solito contrassegnato dal simbolo di un oliatore o dalla gradazione dell’olio.",
+			"fails": "Se è allentato o manca, l’olio schizza sul motore. Una morchia simile a maionese sotto il tappo può indicare molti tragitti brevi, oppure liquido di raffreddamento che finisce nell’olio."
+		},
+		"ignition_coils": {
+			"does": "Elevano i 12 volt della batteria alle decine di migliaia di volt che servono per una scintilla. Qui ogni candela ha la sua bobina montata sopra (bobina a matita).",
+			"where": "Una fila di quattro sul coperchio punterie, ciascuna con il suo connettore elettrico.",
+			"fails": "Una bobina guasta lascia un cilindro senza accensione: una mancata accensione. Il motore vibra, perde potenza e la spia motore lampeggia."
+		},
+		"head": {
+			"does": "Chiude la parte alta dei cilindri e forma il cielo di ogni camera di combustione. Ospita le valvole, gli alberi a camme e le candele, con condotti per l’aria in entrata, i gas di scarico in uscita, il liquido di raffreddamento e l’olio.",
+			"where": "La grande fusione in alluminio tra il basamento e il coperchio punterie.",
+			"fails": "Un surriscaldamento può deformarla o creparla, e una testata deformata può far bruciare la guarnizione della testata."
+		},
+		"block": {
+			"does": "Il corpo principale del motore. I suoi quattro cilindri guidano i pistoni, l’albero motore gira su supporti lungo la sua parte inferiore e il liquido di raffreddamento scorre in condotti attorno ai cilindri.",
+			"where": "La fusione più grande, al centro di tutto; quasi ogni altro pezzo è imbullonato a essa.",
+			"fails": "Si guasta raramente. Un forte surriscaldamento, o il liquido di raffreddamento che gela, può creparlo; le pareti dei cilindri usurate fanno bruciare olio al motore."
+		},
+		"oil_pan": {
+			"does": "Contiene la scorta d’olio del motore (qui da quattro a cinque litri) e chiude il motore in basso.",
+			"where": "La vasca sotto il basamento: la parte più bassa del motore.",
+			"fails": "Sta in basso, quindi un marciapiede o un detrito sulla strada possono ammaccarla; la sua guarnizione e il tappo di scarico sono punti di perdita frequenti."
+		},
+		"drain_plug": {
+			"does": "Si svita a ogni cambio dell’olio per far uscire l’olio vecchio.",
+			"where": "Un unico bullone in basso sul fianco della parte più profonda della coppa dell’olio.",
+			"fails": "Stringerlo troppo spana la filettatura della coppa; riutilizzare la vecchia rondella di tenuta può lasciare un gocciolamento."
+		},
+		"throttle_body": {
+			"does": "Un corpo con una valvola a disco (la farfalla) che regola quanta aria aspira il motore. Premere l’acceleratore la apre; più aria, con il carburante corrispondente, significa più potenza.",
+			"where": "All’imbocco del collettore di aspirazione, dove si innesta il condotto che arriva dal filtro dell’aria.",
+			"fails": "Attorno alla farfalla si accumulano incrostazioni carboniose: minimo irregolare o instabile. Di solito una pulizia risolve."
+		},
+		"intake_manifold": {
+			"does": "Divide l’aria in arrivo in parti uguali tra i quattro cilindri: un serbatoio (il polmone) da cui parte un tubo (un condotto) verso le luci di aspirazione di ciascun cilindro.",
+			"where": "L’insieme di quattro tubi curvi sul lato aspirazione della testata.",
+			"fails": "Una guarnizione che perde o un collettore crepato fa entrare aria che la centralina non ha misurato (una presa d’aria): minimo irregolare e un codice di errore di miscela magra."
+		},
+		"fuel_rail": {
+			"does": "Un tubo che tiene la benzina in pressione e alimenta tutti e quattro gli iniettori.",
+			"where": "Il tubo diritto che passa sopra gli iniettori.",
+			"fails": "Di rado si guasta da solo; le guarnizioni degli iniettori che perdono nel punto in cui si innestano sul rail danno odore di benzina, che è un rischio d’incendio."
+		},
+		"injectors": {
+			"does": "Ugelli ad apertura elettrica che spruzzano una nebbia sottile di benzina nell’aria appena prima delle valvole di aspirazione; ciascuno si apre per pochi millesimi di secondo. Questo motore inietta nelle luci di aspirazione; molti motori più recenti spruzzano direttamente nel cilindro (iniezione diretta).",
+			"where": "Uno per cilindro, tra il rail del carburante e il collettore di aspirazione.",
+			"fails": "Iniettori intasati o che perdono causano mancate accensioni, funzionamento irregolare e consumi elevati."
+		},
+		"exhaust_manifold": {
+			"does": "Raccoglie i gas combusti dalle quattro luci di scarico e li convoglia in un unico tubo.",
+			"where": "I quattro tubi sul lato scarico della testata: una delle parti più calde all’esterno del motore.",
+			"fails": "I cicli di riscaldamento lo crepano o ne fanno saltare la guarnizione: un ticchettio, più forte a motore freddo."
+		},
+		"cat": {
+			"does": "Depura i gas di scarico. All’interno, un nido d’ape in ceramica rivestito di platino, palladio e rodio trasforma monossido di carbonio, carburante incombusto e ossidi di azoto in anidride carbonica, acqua e azoto.",
+			"where": "Il contenitore sullo scarico subito dopo il collettore.",
+			"fails": "Si intasa o smette di funzionare dopo mancate accensioni o consumo d’olio: perdita di potenza, odore di uova marce, un controllo delle emissioni non superato. I ladri lo rubano anche per i suoi metalli preziosi."
+		},
+		"o2_sensor": {
+			"does": "Misura l’ossigeno rimasto nei gas di scarico, così la centralina del motore può mantenere giusta la miscela aria-carburante.",
+			"where": "Avvitata sullo scarico subito prima del catalizzatore; la maggior parte delle auto ne ha una seconda dopo di esso, qui non mostrata.",
+			"fails": "Una sonda lenta o guasta aumenta i consumi e accende la spia motore."
+		},
+		"crank_pulley": {
+			"does": "Imbullonata all’estremità anteriore dell’albero motore, aziona la cinghia. Un anello di gomma al suo interno smorza le vibrazioni torsionali dell’albero motore: da qui il suo altro nome, «smorzatore di vibrazioni».",
+			"where": "La grande puleggia in basso sul davanti del motore.",
+			"fails": "La gomma si crepa con l’età e l’anello esterno slitta o oscilla: fischio della cinghia, vibrazioni, segni di fasatura che non coincidono più."
+		},
+		"belt": {
+			"does": "Un’unica lunga cinghia scanalata che trasmette la rotazione dell’albero motore all’alternatore, alla pompa dell’acqua e al compressore del clima.",
+			"where": "Si avvolge attorno alle pulegge sul davanti del motore.",
+			"fails": "Con l’età si crepa e fischia. Se si spezza, la batteria smette di caricarsi e (qui) la pompa dell’acqua si ferma, quindi il motore si surriscalda nel giro di pochi minuti."
+		},
+		"belt_tensioner": {
+			"does": "Un braccio a molla con una puleggia che preme sulla cinghia per tenerla tesa mentre si allunga e si usura.",
+			"where": "Una puleggia liscia su un braccio molleggiato, che preme sul dorso della cinghia.",
+			"fails": "Una molla indebolita fa slittare e fischiare la cinghia; un cuscinetto della puleggia usurato sibila o rumoreggia."
+		},
+		"idler_pulley": {
+			"does": "Una puleggia folle che guida il percorso della cinghia e stabilizza un tratto lungo di essa.",
+			"where": "Una piccola puleggia liscia che tocca il dorso della cinghia sul suo ramo superiore.",
+			"fails": "Il suo cuscinetto si secca e sibila o rumoreggia."
+		},
+		"alternator": {
+			"does": "Un generatore fatto girare dalla cinghia. Alimenta tutto l’impianto elettrico mentre il motore è acceso e ricarica la batteria.",
+			"where": "Il tamburo di alluminio sul davanti, sul lato aspirazione, con una fascia di avvolgimenti di rame attorno alla parte centrale.",
+			"fails": "Spia della batteria accesa, luci che si affievoliscono, poi batteria scarica."
+		},
+		"ac_compressor": {
+			"does": "Fa circolare il gas refrigerante nell’impianto di climatizzazione. Una frizione elettromagnetica nella sua puleggia si innesta solo quando serve raffreddare.",
+			"where": "In basso sul davanti del motore, sotto l’alternatore, con due attacchi per i tubi del refrigerante.",
+			"fails": "Niente aria fredda; un compressore grippato può fare a pezzi la cinghia."
+		},
+		"water_pump": {
+			"does": "Spinge il liquido di raffreddamento attraverso il basamento e la testata e fuori verso il radiatore. All’interno, una girante è fatta ruotare dalla cinghia.",
+			"where": "Sul davanti del motore, sul lato scarico, dietro la sua puleggia, con un raccordo per manicotto.",
+			"fails": "La tenuta dell’albero perde (il liquido di raffreddamento gocciola sul davanti) o il cuscinetto brontola. Se si ferma, il motore si surriscalda."
+		},
+		"thermostat_housing": {
+			"does": "L’uscita del liquido di raffreddamento dalla testata verso il manicotto del radiatore; dentro c’è il termostato.",
+			"where": "Un piccolo gomito di alluminio con un raccordo per manicotto, qui sul retro della testata.",
+			"fails": "La sua guarnizione cede, o un corpo in plastica si crepa, e il liquido di raffreddamento esce."
+		},
+		"thermostat": {
+			"does": "Una valvola azionata da una capsula di cera. Resta chiusa a freddo, così il motore si scalda in fretta; a circa 90 °C la cera fonde e si espande, spingendo la valvola ad aprirsi perché il liquido di raffreddamento arrivi al radiatore.",
+			"where": "Dentro il corpo termostato.",
+			"fails": "Bloccato chiuso: il motore si surriscalda. Bloccato aperto: il motore non va mai bene in temperatura e il riscaldamento soffia aria tiepida."
+		},
+		"coolant_sensor": {
+			"does": "Comunica alla centralina del motore e all’indicatore sul cruscotto quanto è caldo il liquido di raffreddamento. Un motore freddo riceve carburante in più.",
+			"where": "Avvitato nel corpo termostato.",
+			"fails": "Letture sbagliate causano avviamenti difficili, consumi elevati o una ventola di raffreddamento che non si accende mai."
+		},
+		"starter": {
+			"does": "Un potente motore elettrico che fa girare il motore per avviarlo. Il suo solenoide spinge un piccolo pignone nella corona dentata del volano e accende il motore elettrico.",
+			"where": "In basso sul lato aspirazione, nella parte posteriore del basamento, vicino al volano; il piccolo cilindro sopra è il solenoide.",
+			"fails": "Si sente un clic ma il motore non gira, oppure gira lentamente anche con una batteria in buone condizioni."
+		},
+		"flywheel": {
+			"does": "Una pesante ruota d’acciaio sul retro dell’albero motore. La sua inerzia porta avanti il motore in modo regolare da un tempo di scoppio all’altro. Il motorino di avviamento lo fa girare tramite la corona dentata sul suo bordo, e la frizione preme contro la sua faccia.",
+			"where": "Il grande disco dentato sul retro del motore.",
+			"fails": "La sua superficie d’attrito si vetrifica o si crepa con l’usura della frizione; i denti della corona danneggiati fanno grattare il motorino di avviamento."
+		},
+		"oil_filter": {
+			"does": "Trattiene sporcizia e particelle metalliche mentre la pompa dell’olio vi spinge attraverso tutto l’olio.",
+			"where": "La cartuccia avvitata sul lato aspirazione del basamento.",
+			"fails": "Si sostituisce a ogni cambio dell’olio. Un filtro intasato apre la sua valvola di bypass e lascia passare olio sporco."
+		},
+		"dipstick": {
+			"does": "Una lamina metallica graduata che scende fino nella coppa dell’olio, per controllare il livello dell’olio.",
+			"where": "L’impugnatura ad anello (spesso gialla) in cima a un tubo sottile.",
+			"fails": "Se non è infilata fino in fondo, esce vapore d’olio; un livello che continua a scendere significa che il motore brucia o perde olio."
+		},
+		"oil_pressure_switch": {
+			"does": "Accende la spia rossa dell’olio (l’oliatore) se la pressione dell’olio scende troppo.",
+			"where": "Avvitato nel basamento, vicino al filtro dell’olio.",
+			"fails": "Un pressostato guasto perde olio o dà un falso allarme. Un allarme vero significa che bisogna spegnere subito il motore."
+		},
+		"crank_sensor": {
+			"does": "Legge la posizione esatta e la velocità dell’albero motore, così la centralina del motore sa quando far scoccare ogni scintilla e azionare ogni iniettore.",
+			"where": "Sul lato aspirazione del basamento, vicino al volano.",
+			"fails": "Il motore si spegne o non parte: è uno dei pochi sensori senza i quali un motore non può funzionare."
+		},
+		"knock_sensor": {
+			"does": "Un sensore simile a un microfono, imbullonato al basamento. Sente la detonazione (carburante che esplode invece di bruciare in modo regolare), così la centralina del motore può ritardare la scintilla.",
+			"where": "Sul lato aspirazione del basamento, tra i due cilindri centrali.",
+			"fails": "La centralina ritarda la scintilla per sicurezza: meno potenza, consumi più alti."
+		},
+		"cam_sensor": {
+			"does": "Legge la posizione dell’albero a camme, che dice alla centralina del motore in quale tempo si trova ciascun cilindro.",
+			"where": "Sul coperchio punterie, sopra l’estremità posteriore dell’albero a camme di scarico.",
+			"fails": "Avviamento lento, funzionamento irregolare, un codice di errore."
+		},
+		"timing_cover": {
+			"does": "Racchiude la catena di distribuzione e ne trattiene l’olio. Vi è alloggiato il paraolio attorno all’estremità anteriore dell’albero motore.",
+			"where": "L’alto coperchio di alluminio sul davanti del motore, dietro la cinghia.",
+			"fails": "La sua guarnizione o il paraolio dell’albero motore perde, e l’olio cola lungo il davanti del motore."
+		},
+		"timing_chain": {
+			"does": "Collega l’albero motore ai due alberi a camme perché restino esattamente in fase: gli alberi a camme fanno un giro ogni due giri dell’albero motore. Molti motori usano invece una cinghia dentata di gomma.",
+			"where": "Dietro il coperchio della distribuzione, avvolta attorno a tre ingranaggi.",
+			"fails": "Si allunga con l’usura e sferraglia negli avviamenti a freddo. Se salta dei denti o si rompe, le valvole si aprono nel momento sbagliato e possono colpire i pistoni."
+		},
+		"cam_sprockets": {
+			"does": "Le ruote dentate sulle estremità anteriori degli alberi a camme, fatte girare dalla catena. Ognuna ha il doppio dei denti dell’ingranaggio dell’albero motore, quindi gli alberi a camme girano a metà velocità.",
+			"where": "I due ingranaggi grandi in cima alla catena.",
+			"fails": "Denti usurati, a uncino, fanno saltare la catena."
+		},
+		"crank_sprocket": {
+			"does": "La piccola ruota dentata sull’estremità anteriore dell’albero motore che trascina la catena di distribuzione.",
+			"where": "In fondo alla catena, grande la metà degli ingranaggi degli alberi a camme.",
+			"fails": "Si usura insieme alla catena; si sostituiscono in kit."
+		},
+		"chain_tensioner": {
+			"does": "Recupera il gioco della catena: un pistoncino, spinto da una molla e dalla pressione dell’olio, preme un braccio oscillante contro il ramo lento della catena.",
+			"where": "Il braccio curvo lungo il ramo della catena sul lato scarico, e il piccolo corpo che lo spinge.",
+			"fails": "Un tendicatena indebolito lascia sbattere la catena: uno sferragliamento all’avviamento, prima che salga la pressione dell’olio."
+		},
+		"chain_guide": {
+			"does": "Una guida fissa con una superficie di plastica scorrevole che stabilizza il ramo teso della catena.",
+			"where": "Lungo il ramo della catena sul lato aspirazione, di fronte al tendicatena.",
+			"fails": "La superficie di plastica si consuma fino a bucarsi o si sbriciola, e i pezzi finiscono nella coppa dell’olio."
+		},
+		"camshafts": {
+			"does": "Alberi con camme a forma d’uovo. Mentre un albero a camme gira, ogni camma spinge una valvola ad aprirsi e poi la lascia richiudere. I due alberi a camme sopra la testata fanno di questo un motore «bialbero», con doppio albero a camme in testa (DOHC).",
+			"where": "Distesi lungo la parte alta della testata, sotto il coperchio punterie; uno comanda le valvole di aspirazione, l’altro quelle di scarico.",
+			"fails": "Senza abbastanza olio, le camme si consumano: le valvole si aprono meno, e il motore ticchetta e perde potenza."
+		},
+		"intake_cam": {
+			"does": "Le sue otto camme aprono le valvole di aspirazione, facendo entrare aria e carburante in ogni cilindro mentre il suo pistone scende.",
+			"where": "L’albero a camme sul lato della testata verso il collettore di aspirazione.",
+			"fails": "Senza abbastanza olio, le camme si consumano: le valvole si aprono meno, e il motore ticchetta e perde potenza."
+		},
+		"exhaust_cam": {
+			"does": "Le sue otto camme aprono le valvole di scarico, facendo uscire i gas combusti mentre ogni pistone sale.",
+			"where": "L’albero a camme sul lato della testata verso il collettore di scarico.",
+			"fails": "Senza abbastanza olio, le camme si consumano: le valvole si aprono meno, e il motore ticchetta e perde potenza."
+		},
+		"cam_caps": {
+			"does": "Fissano ogni albero a camme nei suoi supporti nella testata.",
+			"where": "La fila di piccoli archi imbullonati sopra ogni albero a camme.",
+			"fails": "Ognuno deve tornare al proprio posto, serrato nell’ordine prescritto; un cappello scambiato o stretto troppo può grippare o spezzare un albero a camme."
+		},
+		"head_gasket": {
+			"does": "Sigilla l’unione tra basamento e testata: tiene i gas della combustione nei cilindri, e il liquido di raffreddamento e l’olio nei loro condotti.",
+			"where": "Il foglio sottile tra il basamento e la testata, con un anello d’acciaio attorno a ogni cilindro.",
+			"fails": "Una guarnizione «bruciata» lascia mescolare gas, liquido di raffreddamento e olio: fumo bianco dallo scarico, perdita di liquido di raffreddamento, olio lattiginoso, surriscaldamento."
+		},
+		"oil_pump": {
+			"does": "Azionata dall’estremità anteriore dell’albero motore, aspira l’olio dalla coppa e lo spinge in pressione, attraverso il filtro, a ogni supporto.",
+			"where": "Attorno all’estremità anteriore dell’albero motore, dietro la catena di distribuzione.",
+			"fails": "Pressione dell’olio bassa. Senza olio, i supporti possono rovinarsi in pochi secondi."
+		},
+		"oil_pickup": {
+			"does": "La cannuccia della pompa dell’olio: un tubo che scende fino al fondo della coppa, con un filtro a rete che blocca le impurità grosse.",
+			"where": "Dentro la coppa dell’olio.",
+			"fails": "La morchia può ostruire il filtro a rete e lasciare la pompa senza olio."
+		},
+		"head_bolts": {
+			"does": "Dieci bulloni lunghi che serrano la testata sulla guarnizione e sul basamento, ciascuno con una forza di diverse tonnellate.",
+			"where": "Attraversano la testata dall’alto in basso, tra gli alberi a camme.",
+			"fails": "Si allungano quando vengono serrati, perciò molti sono monouso; un serraggio non uniforme può deformare la testata."
+		},
+		"spark_plugs": {
+			"does": "Producono la scintilla che accende la miscela aria-carburante: l’alta tensione della bobina salta la piccola distanza tra gli elettrodi sulla punta della candela, dentro la camera di combustione.",
+			"where": "Una per cilindro, avvitata al centro del cielo della camera di combustione, in fondo a un pozzetto profondo.",
+			"fails": "Candele usurate o sporche causano mancate accensioni e avviamenti difficili. Il loro colore mostra come brucia il motore."
+		},
+		"tappets": {
+			"does": "Bicchierini posti tra una camma e l’estremità di una valvola: la camma spinge la punteria, la punteria spinge la valvola.",
+			"where": "Scorrono in sedi ricavate nella testata, una sopra ogni valvola.",
+			"fails": "L’usura apre un gioco tra camma e punteria: il motore ticchetta."
+		},
+		"retainers": {
+			"does": "Un piccolo piattello bloccato in cima allo stelo della valvola, che trattiene l’estremità superiore della molla, così la molla può tirare la valvola in chiusura.",
+			"where": "In cima a ogni molla della valvola.",
+			"fails": "Se uno cede, la valvola cade nel cilindro e distrugge il motore."
+		},
+		"valve_springs": {
+			"does": "Richiudono di scatto ogni valvola appena la camma è passata.",
+			"where": "Avvolte attorno allo stelo di ogni valvola, sotto la sua punteria.",
+			"fails": "Una molla indebolita o rotta lascia sfarfallare la valvola (si chiude in ritardo) agli alti regimi: una mancata accensione, e la valvola può colpire il pistone."
+		},
+		"intake_valves": {
+			"does": "Si aprono per far entrare aria e carburante nel cilindro, poi lo chiudono a tenuta per la compressione e la combustione. Sono la coppia più grande, perché aspirare i gas è più difficile che spingerli fuori.",
+			"where": "Due per cilindro, sul lato aspirazione di ogni camera di combustione.",
+			"fails": "Le incrostazioni carboniose sulla valvola o sulla sua sede le impediscono di chiudere a tenuta: perdita di compressione."
+		},
+		"exhaust_valves": {
+			"does": "Si aprono per far uscire i gas combusti. Sono la coppia più piccola e lavorano roventi, perciò sono fatte di acciaio resistente al calore.",
+			"where": "Due per cilindro, sul lato scarico di ogni camera di combustione.",
+			"fails": "Una valvola «bruciata» non chiude più a tenuta: un cilindro morto, con compressione bassa."
+		},
+		"pistons": {
+			"does": "Scorrono su e giù nei cilindri. I gas della combustione spingono ognuno verso il basso con una forza di diverse tonnellate: quella spinta è la potenza del motore.",
+			"where": "I pezzi di alluminio dentro i cilindri; gli incavi sul loro cielo fanno spazio alle valvole.",
+			"fails": "Il surriscaldamento o la detonazione possono creparli o fonderli. I pistoni usurati battono a freddo («battito dei pistoni»)."
+		},
+		"piston_rings": {
+			"does": "Anelli elastici aperti alloggiati in cave attorno al pistone. I due in alto trattengono i gas sopra il pistone; quello in basso raschia l’olio dalla parete del cilindro.",
+			"where": "Tre fasce vicino alla sommità di ogni pistone.",
+			"fails": "Fasce usurate lasciano trafilare i gas (perdita di compressione) e bruciare olio (fumo blu)."
+		},
+		"comp_rings": {
+			"does": "Le due fasce in alto: trattengono i gas della combustione sopra il pistone e trasmettono il calore del pistone alla parete del cilindro.",
+			"where": "Le due fasce sottili più vicine alla sommità di ogni pistone.",
+			"fails": "Fasce usurate lasciano trafilare i gas nel basamento: perdita di compressione e di potenza."
+		},
+		"oil_rings": {
+			"does": "La fascia in basso: raschia l’olio in eccesso dalla parete del cilindro e lo rimanda nella coppa attraverso fori nel pistone dietro di essa.",
+			"where": "La fascia più larga e più bassa di ogni pistone.",
+			"fails": "Usurata o incollata, lascia salire l’olio nella camera di combustione, dove brucia: fumo blu e livello dell’olio in calo."
+		},
+		"piston_pins": {
+			"does": "Un perno cavo d’acciaio che incerniera il pistone alla parte alta della sua biella.",
+			"where": "Di traverso in ogni pistone, attraverso fori nei suoi fianchi appena sotto le fasce.",
+			"fails": "L’usura dà un leggero doppio battito."
+		},
+		"rods": {
+			"does": "Collegano ogni pistone all’albero motore, trasformando il moto su e giù del pistone nella rotazione dell’albero motore.",
+			"where": "Sotto ogni pistone: il piede di biella tiene lo spinotto, e la testa di biella, divisa e chiusa da un cappello imbullonato, avvolge un perno di biella.",
+			"fails": "«Sbiellare»: una biella si rompe o la sua bronzina cede, e la biella può sfondare il basamento."
+		},
+		"rod_caps": {
+			"does": "La metà inferiore della testa di biella, imbullonata attorno al perno di biella.",
+			"where": "Sotto ogni perno di biella, fissato da due bulloni.",
+			"fails": "Ogni cappello è lavorato insieme alla sua biella e deve tornare su quella, nello stesso verso, altrimenti la bronzina può cedere."
+		},
+		"rod_bearings": {
+			"does": "Sottili gusci di metallo tenero tra la biella e il perno di biella. A motore acceso, il perno galleggia su un velo d’olio in pressione e non li tocca.",
+			"where": "In due metà dentro la testa di ogni biella.",
+			"fails": "Senza abbastanza olio si usurano e battono («battito di biella»), poi ruotano nella biella e distruggono il perno di biella."
+		},
+		"crankshaft": {
+			"does": "Trasforma il moto su e giù dei pistoni in rotazione. Ogni biella spinge su un perno di biella fuori asse (una manovella); i contrappesi sul lato opposto la bilanciano.",
+			"where": "Lungo la parte bassa del basamento, su cinque supporti di banco. La sua estremità anteriore porta l’ingranaggio della distribuzione e la puleggia della cinghia, quella posteriore il volano.",
+			"fails": "Senza abbastanza olio, i suoi perni si usurano e si rigano; raramente si crepa."
+		},
+		"main_bearings": {
+			"does": "Gusci di metallo antifrizione tenero in cui gira l’albero motore, galleggiando sull’olio in pressione.",
+			"where": "Cinque coppie: le metà superiori nel basamento, quelle inferiori nei cappelli di banco.",
+			"fails": "Bronzine usurate causano bassa pressione dell’olio e un battito sordo sotto carico."
+		},
+		"main_caps": {
+			"does": "Cinque archi di ghisa imbullonati dal basso al basamento, che tengono l’albero motore nei suoi supporti.",
+			"where": "Sotto l’albero motore, coperti dalla coppa dell’olio.",
+			"fails": "Ognuno è lavorato in posizione insieme al basamento e deve tornare nello stesso punto, nello stesso verso, altrimenti l’albero motore si blocca."
+		}
+	}
+}

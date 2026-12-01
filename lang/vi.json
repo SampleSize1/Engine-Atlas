@@ -1,0 +1,918 @@
+{
+	"ui": {
+		"canvas_aria": "Động cơ ô tô 3D. Kéo để xoay, cuộn hoặc chụm ngón tay để phóng to, bấm vào một chi tiết để chọn.",
+		"rail_aria": "Các hệ thống của động cơ",
+		"loading_name": "Động cơ",
+		"sub": "Học từng chi tiết của động cơ",
+		"review_hint": "Bấm vào chi tiết bất kỳ để xem tên.",
+		"voice_title": "Lệnh giọng nói (V), chỉ bằng tiếng Anh. Hãy nói tên một hệ thống hoặc một góc nhìn, như “cooling”, “take it apart”, “run the engine” hoặc “whole engine”.",
+		"explode": "Tháo rời",
+		"explode_aria": "Động cơ được tháo rời đến mức nào",
+		"ex_0": "Lắp sẵn",
+		"ex_1": "Tháo nắp",
+		"ex_2": "Tháo nắp máy",
+		"ex_3": "Tháo hết",
+		"ex_0_title": "Toàn bộ động cơ, như khi nằm trong xe",
+		"ex_1_title": "Các nắp, cổ góp và chi tiết bắt bu lông đã được nhấc ra",
+		"ex_2_title": "Nắp quy lát và xích cam cũng đã tháo khỏi thân máy",
+		"ex_3_title": "Mỗi chi tiết một chỗ: piston rút ra, trục khuỷu hạ xuống, xu páp rút khỏi nắp quy lát",
+		"look_front": "Trước",
+		"look_rear": "Sau",
+		"look_intake": "Phía nạp",
+		"look_exhaust": "Phía xả",
+		"look_bottom": "Dưới",
+		"look_front_title": "Phía trước động cơ: dây đai và, sau nắp của nó, xích cam",
+		"look_rear_title": "Phía sau: đầu có bánh đà",
+		"look_intake_title": "Phía nạp: cụm bướm ga, cổ góp hút và kim phun",
+		"look_exhaust_title": "Phía xả: cổ góp xả và bộ xúc tác",
+		"run_speed": "Tốc độ chạy",
+		"run_slow": "Chậm",
+		"run_medium": "Vừa",
+		"run_fast": "Nhanh",
+		"run_btn": "Chạy động cơ",
+		"run_stop": "Dừng",
+		"run_title": "Cho động cơ chạy chậm và xem bốn kỳ (G). Vỏ ngoài hóa thành kính để thấy các chi tiết chuyển động.",
+		"run_study_only": "Động cơ chạy trong chế độ Khám phá. Hãy chuyển sang Khám phá để xem.",
+		"run_eyebrow": "Đang chạy · chu trình bốn kỳ",
+		"run_name": "Nạp · Nén · Nổ · Xả",
+		"run_meta": "Thứ tự nổ 1–3–4–2 · trục khuỷu quay hai vòng mỗi chu trình, trục cam một vòng · G hoặc Esc để dừng",
+		"stroke_intake": "Nạp",
+		"stroke_compression": "Nén",
+		"stroke_power": "Nổ",
+		"stroke_exhaust": "Xả",
+		"stroke_intake_text": "piston đi xuống và xu páp nạp mở cho làn sương không khí và xăng đi vào (xanh lam).",
+		"stroke_compression_text": "cả bốn xu páp đều đóng; piston đi lên và nén hỗn hợp còn một phần mười thể tích (tím).",
+		"stroke_power_text": "tia lửa đốt cháy hỗn hợp; khí cháy đẩy piston xuống (cam). Đây là kỳ duy nhất sinh ra công.",
+		"stroke_exhaust_text": "xu páp xả mở và piston đi lên đẩy khí cháy ra ngoài (xám). Rồi mọi thứ bắt đầu lại.",
+		"xray_title": "Nhìn xuyên qua mọi thứ và bấm vào chi tiết bên dưới (X)",
+		"peel_title": "Bấm vào một chi tiết để ẩn nó và xem phía sau. Shift + bấm cũng vậy.",
+		"reset_title": "Căn lại khung cho cả động cơ, hoặc chi tiết đang hiển thị (R)",
+		"view_hint_narrow": "Phóng to chỉ hiện một hệ thống; bài kiểm tra vẫn tiếp tục. Tháo rời sẽ mở động cơ ra. X-quang cho bạn chạm vào chi tiết xuyên qua mọi thứ phía trước.",
+		"bones": "Chi tiết",
+		"set_names": "44 chính",
+		"set_all": "Cả 61",
+		"set_hint_names": "44 chi tiết mà tài xế nào cũng từng nghe, từ nắp giàn cò đến trục khuỷu. Bất kỳ chi tiết nào trong một bộ đều tính: bấm vào piston nào cũng được cho “Piston”.",
+		"set_hint_all": "Cả 61 chi tiết, đến tận bạc lót, nắp tay biên, thanh dẫn hướng xích và các cảm biến.",
+		"find_bone": "Tìm chi tiết",
+		"search_ph": "vd. piston, máy phát điện, trục cam",
+		"credit": "Mô hình 3D: dựng bằng mã cho công cụ này, {cc}. Tác giả @samplesize_1.",
+		"what_all": "Chuyển sang cả 61",
+		"what_names": "Chuyển sang 44 chính",
+		"thats_the_reveal": "Đây là {name}. Hãy bấm vào chi tiết đang sáng.",
+		"show_hidden": {
+			"other": "Hiện {n} chi tiết đã ẩn"
+		},
+		"zoom_key_title": "Phím {k}. Hiện rõ hệ thống này và làm mờ phần còn lại.",
+		"not_in_quiz": "{area}: hệ thống này không có trong bài này.",
+		"zoom_electrical": "Điện",
+		"zoom_bottom": "Phần dưới",
+		"zoom_top": "Phần trên",
+		"zoom_air": "Nạp khí",
+		"zoom_exhaust": "Khí xả",
+		"zoom_lube": "Bôi trơn",
+		"zoom_cooling": "Làm mát",
+		"zoom_belt": "Dẫn động đai",
+		"voice_listening": "Đang nghe… hãy nói “cooling”, “bottom end”, “take it apart”, “run the engine”, “whole engine”",
+		"study_meta": "{i}/{n} · ← → để di chuyển (càng vào sâu động cơ càng mở ra), bấm vào chi tiết bất kỳ, Esc để bỏ chọn",
+		"peek_meta": "Không có trong bộ này: chuyển Chi tiết sang cả 61 để được hỏi đến · ← → quay lại danh sách",
+		"no_bones": "Không có chi tiết nào trong lựa chọn này",
+		"reveal_eyebrow": "Nó ở đây. Hãy bấm vào chi tiết đang sáng",
+		"rail_title": "Học từng hệ thống một",
+		"whole_body": "Động cơ",
+		"hint_study": "Dùng phím mũi tên đi qua các chi tiết từ ngoài vào trong: càng vào sâu, động cơ càng được tháo ra. Bấm vào chi tiết bất kỳ để xem tên, hoặc bấm Chạy động cơ để xem nó hoạt động. Không tính điểm.",
+		"hint_practice": "Tìm từng chi tiết. Chi tiết làm sai sẽ quay lại sau vài câu cho đến khi bạn làm đúng. Động cơ mở ra vừa đủ cho từng chi tiết; dùng Tháo rời hoặc X-quang để với tới phần còn lại.",
+		"hint_test": "Mỗi chi tiết một lần, có tính giờ, không trợ giúp. Điểm cao nhất của bạn được lưu trong trình duyệt này.",
+		"hints_hint_on": "Tên đi kèm các tên thường gọi khác và một gợi ý, như “Các-te dầu (đáy dầu)” hoặc “Puly trục khuỷu (puly giảm chấn)”.",
+		"hints_hint_off": "Chỉ tên, như “Các-te dầu” và “Puly trục khuỷu”.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> trước / sau · <kbd>G</kbd> chạy động cơ",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> phóng to một hệ thống · <kbd>[</kbd> <kbd>]</kbd> tháo ra / lắp vào · <kbd>Esc</kbd> bỏ chọn, rồi thu nhỏ · <kbd>V</kbd> giọng nói · <kbd>H</kbd> gợi ý · <kbd>X</kbd> X-quang · <kbd>C</kbd> chế độ gọn · <kbd>R</kbd> đặt lại góc nhìn",
+		"toast_hints_off": "Tắt gợi ý: chỉ hiện tên",
+		"peel_on": "Đã bật chế độ ẩn: bấm vào chi tiết sẽ ẩn nó.",
+		"note_does": "Công dụng:",
+		"note_where": "Vị trí:",
+		"note_fails": "Khi hỏng:"
+	},
+	"units": {
+		"valve_cover": [
+			"Nắp giàn cò (nắp che trục cam)",
+			"Nắp giàn cò"
+		],
+		"oil_cap": [
+			"Nắp châm dầu (chỗ đổ dầu máy vào)",
+			"Nắp châm dầu"
+		],
+		"ignition_coils": [
+			"Bô-bin đánh lửa (cuộn đánh lửa)",
+			"Bô-bin đánh lửa"
+		],
+		"oil_pan": [
+			"Các-te dầu (đáy dầu)",
+			"Các-te dầu"
+		],
+		"drain_plug": [
+			"Ốc xả dầu (nút xả các-te)",
+			"Ốc xả dầu"
+		],
+		"throttle_body": [
+			"Cụm bướm ga (van gió mà chân ga điều khiển)",
+			"Cụm bướm ga"
+		],
+		"intake_manifold": [
+			"Cổ góp hút (ống góp nạp)",
+			"Cổ góp hút"
+		],
+		"fuel_rail": [
+			"Ống chia xăng (cấp xăng cho kim phun)",
+			"Ống chia xăng"
+		],
+		"injectors": [
+			"Kim phun (kim phun nhiên liệu)",
+			"Kim phun"
+		],
+		"exhaust_manifold": [
+			"Cổ góp xả (ống góp xả)",
+			"Cổ góp xả"
+		],
+		"cat": [
+			"Bộ xúc tác (bộ chuyển đổi xúc tác)",
+			"Bộ xúc tác"
+		],
+		"o2_sensor": [
+			"Cảm biến ô-xy (cảm biến O2, cảm biến lambda)",
+			"Cảm biến ô-xy"
+		],
+		"crank_pulley": [
+			"Puly trục khuỷu (puly giảm chấn)",
+			"Puly trục khuỷu"
+		],
+		"belt": [
+			"Dây curoa tổng (dây đai dẫn động phụ tải)",
+			"Dây curoa tổng"
+		],
+		"belt_tensioner": [
+			"Bộ căng đai (giữ dây đai luôn căng)",
+			"Bộ căng đai"
+		],
+		"idler_pulley": [
+			"Puly tì (dẫn hướng dây đai)",
+			"Puly tì"
+		],
+		"alternator": [
+			"Máy phát điện (tạo ra điện)",
+			"Máy phát điện"
+		],
+		"ac_compressor": [
+			"Lốc điều hòa (máy nén điều hòa)",
+			"Lốc điều hòa"
+		],
+		"water_pump": [
+			"Bơm nước (bơm nước làm mát)",
+			"Bơm nước"
+		],
+		"thermostat_housing": [
+			"Vỏ van hằng nhiệt (cửa ra nước làm mát)",
+			"Vỏ van hằng nhiệt"
+		],
+		"coolant_sensor": [
+			"Cảm biến nhiệt độ nước làm mát",
+			"Cảm biến nhiệt độ nước làm mát"
+		],
+		"starter": [
+			"Máy khởi động (củ đề)",
+			"Máy khởi động"
+		],
+		"flywheel": [
+			"Bánh đà",
+			"Bánh đà"
+		],
+		"oil_filter": [
+			"Lọc dầu",
+			"Lọc dầu"
+		],
+		"dipstick": [
+			"Que thăm dầu (que đo mức dầu)",
+			"Que thăm dầu"
+		],
+		"oil_pressure_switch": [
+			"Công tắc áp suất dầu (cảm biến áp suất dầu)",
+			"Công tắc áp suất dầu"
+		],
+		"crank_sensor": [
+			"Cảm biến vị trí trục khuỷu (cảm biến trục khuỷu)",
+			"Cảm biến vị trí trục khuỷu"
+		],
+		"knock_sensor": [
+			"Cảm biến kích nổ (nghe tiếng gõ)",
+			"Cảm biến kích nổ"
+		],
+		"cam_sensor": [
+			"Cảm biến vị trí trục cam (cảm biến cam)",
+			"Cảm biến vị trí trục cam"
+		],
+		"timing_cover": [
+			"Nắp xích cam (nắp trước)",
+			"Nắp xích cam"
+		],
+		"head": [
+			"Nắp quy lát (mặt máy)",
+			"Nắp quy lát"
+		],
+		"block": [
+			"Khối xi-lanh (thân máy, lốc máy)",
+			"Khối xi-lanh"
+		],
+		"thermostat": [
+			"Van hằng nhiệt",
+			"Van hằng nhiệt"
+		],
+		"timing_chain": [
+			"Xích cam",
+			"Xích cam"
+		],
+		"cam_sprockets": [
+			"Nhông cam (bánh răng cam)",
+			"Nhông cam"
+		],
+		"crank_sprocket": [
+			"Nhông trục khuỷu (bánh răng trục khuỷu)",
+			"Nhông trục khuỷu"
+		],
+		"chain_tensioner": [
+			"Bộ tăng xích cam",
+			"Bộ tăng xích cam"
+		],
+		"chain_guide": [
+			"Thanh dẫn hướng xích cam",
+			"Thanh dẫn hướng xích cam"
+		],
+		"intake_cam": [
+			"Trục cam nạp (mở xu páp nạp)",
+			"Trục cam nạp"
+		],
+		"exhaust_cam": [
+			"Trục cam xả (mở xu páp xả)",
+			"Trục cam xả"
+		],
+		"cam_caps": [
+			"Nắp bạc trục cam (nắp gối cam)",
+			"Nắp bạc trục cam"
+		],
+		"head_gasket": [
+			"Gioăng mặt máy",
+			"Gioăng mặt máy"
+		],
+		"oil_pump": [
+			"Bơm dầu",
+			"Bơm dầu"
+		],
+		"oil_pickup": [
+			"Ống hút dầu (miệng hút và lưới lọc)",
+			"Ống hút dầu"
+		],
+		"head_bolts": [
+			"Bu lông nắp quy lát",
+			"Bu lông nắp quy lát"
+		],
+		"spark_plugs": [
+			"Bugi",
+			"Bugi"
+		],
+		"tappets": [
+			"Con đội (con đội kiểu cốc)",
+			"Con đội"
+		],
+		"retainers": [
+			"Đĩa chặn lò xo xu páp",
+			"Đĩa chặn lò xo xu páp"
+		],
+		"valve_springs": [
+			"Lò xo xu páp",
+			"Lò xo xu páp"
+		],
+		"intake_valves": [
+			"Xu páp nạp (xu páp hút)",
+			"Xu páp nạp"
+		],
+		"exhaust_valves": [
+			"Xu páp xả",
+			"Xu páp xả"
+		],
+		"pistons": [
+			"Piston",
+			"Piston"
+		],
+		"comp_rings": [
+			"Xéc-măng hơi (hai xéc-măng trên cùng)",
+			"Xéc-măng hơi"
+		],
+		"oil_rings": [
+			"Xéc-măng dầu (xéc-măng dưới cùng)",
+			"Xéc-măng dầu"
+		],
+		"piston_pins": [
+			"Chốt piston (ắc piston)",
+			"Chốt piston"
+		],
+		"rods": [
+			"Thanh truyền (tay biên)",
+			"Thanh truyền"
+		],
+		"rod_caps": [
+			"Nắp tay biên (nắp đầu to thanh truyền)",
+			"Nắp tay biên"
+		],
+		"rod_bearings": [
+			"Bạc tay biên (bạc đầu to thanh truyền)",
+			"Bạc tay biên"
+		],
+		"crankshaft": [
+			"Trục khuỷu (cốt máy)",
+			"Trục khuỷu"
+		],
+		"main_bearings": [
+			"Bạc cổ chính (bạc trục khuỷu)",
+			"Bạc cổ chính"
+		],
+		"main_caps": [
+			"Nắp bạc cổ chính (nắp cổ chính)",
+			"Nắp bạc cổ chính"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Nắp giàn cò (nắp che trục cam)",
+			"Nắp giàn cò"
+		],
+		"oil_cap": [
+			"Nắp châm dầu (chỗ đổ dầu máy vào)",
+			"Nắp châm dầu"
+		],
+		"ignition_coils": [
+			"Bô-bin đánh lửa (cuộn đánh lửa)",
+			"Bô-bin đánh lửa"
+		],
+		"oil_pan": [
+			"Các-te dầu (đáy dầu)",
+			"Các-te dầu"
+		],
+		"drain_plug": [
+			"Ốc xả dầu (nút xả các-te)",
+			"Ốc xả dầu"
+		],
+		"throttle_body": [
+			"Cụm bướm ga (van gió mà chân ga điều khiển)",
+			"Cụm bướm ga"
+		],
+		"intake_manifold": [
+			"Cổ góp hút (ống góp nạp)",
+			"Cổ góp hút"
+		],
+		"fuel_rail": [
+			"Ống chia xăng (cấp xăng cho kim phun)",
+			"Ống chia xăng"
+		],
+		"injectors": [
+			"Kim phun (kim phun nhiên liệu)",
+			"Kim phun"
+		],
+		"exhaust_manifold": [
+			"Cổ góp xả (ống góp xả)",
+			"Cổ góp xả"
+		],
+		"cat": [
+			"Bộ xúc tác (bộ chuyển đổi xúc tác)",
+			"Bộ xúc tác"
+		],
+		"o2_sensor": [
+			"Cảm biến ô-xy (cảm biến O2, cảm biến lambda)",
+			"Cảm biến ô-xy"
+		],
+		"crank_pulley": [
+			"Puly trục khuỷu (puly giảm chấn)",
+			"Puly trục khuỷu"
+		],
+		"belt": [
+			"Dây curoa tổng (dây đai dẫn động phụ tải)",
+			"Dây curoa tổng"
+		],
+		"belt_tensioner": [
+			"Bộ căng đai (giữ dây đai luôn căng)",
+			"Bộ căng đai"
+		],
+		"idler_pulley": [
+			"Puly tì (dẫn hướng dây đai)",
+			"Puly tì"
+		],
+		"alternator": [
+			"Máy phát điện (tạo ra điện)",
+			"Máy phát điện"
+		],
+		"ac_compressor": [
+			"Lốc điều hòa (máy nén điều hòa)",
+			"Lốc điều hòa"
+		],
+		"water_pump": [
+			"Bơm nước (bơm nước làm mát)",
+			"Bơm nước"
+		],
+		"thermostat_housing": [
+			"Vỏ van hằng nhiệt (cửa ra nước làm mát)",
+			"Vỏ van hằng nhiệt"
+		],
+		"coolant_sensor": [
+			"Cảm biến nhiệt độ nước làm mát",
+			"Cảm biến nhiệt độ nước làm mát"
+		],
+		"starter": [
+			"Máy khởi động (củ đề)",
+			"Máy khởi động"
+		],
+		"flywheel": [
+			"Bánh đà",
+			"Bánh đà"
+		],
+		"oil_filter": [
+			"Lọc dầu",
+			"Lọc dầu"
+		],
+		"dipstick": [
+			"Que thăm dầu (que đo mức dầu)",
+			"Que thăm dầu"
+		],
+		"oil_pressure_switch": [
+			"Công tắc áp suất dầu (cảm biến áp suất dầu)",
+			"Công tắc áp suất dầu"
+		],
+		"crank_sensor": [
+			"Cảm biến vị trí trục khuỷu (cảm biến trục khuỷu)",
+			"Cảm biến vị trí trục khuỷu"
+		],
+		"knock_sensor": [
+			"Cảm biến kích nổ (nghe tiếng gõ)",
+			"Cảm biến kích nổ"
+		],
+		"cam_sensor": [
+			"Cảm biến vị trí trục cam (cảm biến cam)",
+			"Cảm biến vị trí trục cam"
+		],
+		"timing_cover": [
+			"Nắp xích cam (nắp trước)",
+			"Nắp xích cam"
+		],
+		"head": [
+			"Nắp quy lát (mặt máy)",
+			"Nắp quy lát"
+		],
+		"block": [
+			"Khối xi-lanh (thân máy, lốc máy)",
+			"Khối xi-lanh"
+		],
+		"thermostat": [
+			"Van hằng nhiệt",
+			"Van hằng nhiệt"
+		],
+		"timing_chain": [
+			"Xích cam",
+			"Xích cam"
+		],
+		"cam_sprockets": [
+			"Nhông cam (bánh răng cam)",
+			"Nhông cam"
+		],
+		"crank_sprocket": [
+			"Nhông trục khuỷu (bánh răng trục khuỷu)",
+			"Nhông trục khuỷu"
+		],
+		"chain_tensioner": [
+			"Bộ tăng xích cam",
+			"Bộ tăng xích cam"
+		],
+		"chain_guide": [
+			"Thanh dẫn hướng xích cam",
+			"Thanh dẫn hướng xích cam"
+		],
+		"camshafts": [
+			"Trục cam (cam)",
+			"Trục cam"
+		],
+		"cam_caps": [
+			"Nắp bạc trục cam (nắp gối cam)",
+			"Nắp bạc trục cam"
+		],
+		"head_gasket": [
+			"Gioăng mặt máy",
+			"Gioăng mặt máy"
+		],
+		"oil_pump": [
+			"Bơm dầu",
+			"Bơm dầu"
+		],
+		"oil_pickup": [
+			"Ống hút dầu (miệng hút và lưới lọc)",
+			"Ống hút dầu"
+		],
+		"head_bolts": [
+			"Bu lông nắp quy lát",
+			"Bu lông nắp quy lát"
+		],
+		"spark_plugs": [
+			"Bugi",
+			"Bugi"
+		],
+		"tappets": [
+			"Con đội (con đội kiểu cốc)",
+			"Con đội"
+		],
+		"retainers": [
+			"Đĩa chặn lò xo xu páp",
+			"Đĩa chặn lò xo xu páp"
+		],
+		"valve_springs": [
+			"Lò xo xu páp",
+			"Lò xo xu páp"
+		],
+		"intake_valves": [
+			"Xu páp nạp (xu páp hút)",
+			"Xu páp nạp"
+		],
+		"exhaust_valves": [
+			"Xu páp xả",
+			"Xu páp xả"
+		],
+		"pistons": [
+			"Piston",
+			"Piston"
+		],
+		"piston_rings": [
+			"Xéc-măng",
+			"Xéc-măng"
+		],
+		"piston_pins": [
+			"Chốt piston (ắc piston)",
+			"Chốt piston"
+		],
+		"rods": [
+			"Thanh truyền (tay biên)",
+			"Thanh truyền"
+		],
+		"rod_bearings": [
+			"Bạc tay biên (bạc đầu to thanh truyền)",
+			"Bạc tay biên"
+		],
+		"crankshaft": [
+			"Trục khuỷu (cốt máy)",
+			"Trục khuỷu"
+		],
+		"main_bearings": [
+			"Bạc cổ chính (bạc trục khuỷu)",
+			"Bạc cổ chính"
+		],
+		"main_caps": [
+			"Nắp bạc cổ chính (nắp cổ chính)",
+			"Nắp bạc cổ chính"
+		]
+	},
+	"regions": {
+		"bottom": "Phần dưới động cơ",
+		"top": "Phần trên động cơ",
+		"air": "Không khí và nhiên liệu",
+		"exhaust": "Khí xả",
+		"electrical": "Đánh lửa và điện",
+		"lube": "Bôi trơn",
+		"cooling": "Làm mát",
+		"belt": "Dẫn động đai"
+	},
+	"subs": {
+		"b_block": "Thân máy và trục khuỷu",
+		"b_pistons": "Piston và thanh truyền",
+		"t_head": "Nắp quy lát và các nắp",
+		"t_valves": "Trục cam và xu páp",
+		"t_timing": "Dẫn động cam",
+		"air_all": "Không khí và nhiên liệu",
+		"exhaust_all": "Khí xả",
+		"e_ignition": "Đánh lửa",
+		"e_power": "Khởi động và sạc",
+		"e_sensors": "Cảm biến",
+		"lube_all": "Bôi trơn",
+		"cooling_all": "Làm mát",
+		"belt_all": "Dẫn động đai"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Bịt kín phía trên nắp quy lát để dầu văng lên các trục cam không thoát ra ngoài. Quanh mép nắp có một gioăng cao su.",
+			"where": "Cái nắp trên cùng của động cơ; các bô-bin đánh lửa và nắp châm dầu nằm trên nó.",
+			"fails": "Gioăng của nó chai cứng theo thời gian và rỉ dầu xuống thành động cơ: một trong những chỗ rò dầu phổ biến nhất, và sửa không tốn kém."
+		},
+		"oil_cap": {
+			"does": "Đậy lỗ để châm dầu máy mới vào.",
+			"where": "Trên nắp giàn cò, thường có ký hiệu bình dầu hoặc ghi cấp độ nhớt của dầu.",
+			"fails": "Nếu đậy lỏng hoặc quên đậy, dầu sẽ phun khắp động cơ. Cặn bùn trông như sốt mayonnaise dưới nắp có thể do xe chạy nhiều chuyến ngắn, hoặc do nước làm mát lọt vào dầu."
+		},
+		"ignition_coils": {
+			"does": "Nâng điện áp 12 vôn của ắc quy lên hàng chục nghìn vôn mà tia lửa cần. Ở đây mỗi bugi có một bô-bin riêng gắn ngay trên nó (kiểu bô-bin trên bugi, coil-on-plug).",
+			"where": "Một hàng bốn chiếc trên nắp giàn cò, mỗi chiếc có một giắc cắm điện.",
+			"fails": "Một bô-bin hỏng khiến một xi-lanh không đánh lửa: hiện tượng bỏ máy. Động cơ rung, mất công suất và đèn báo lỗi động cơ nhấp nháy."
+		},
+		"head": {
+			"does": "Đậy kín phía trên các xi-lanh và tạo thành nóc của mỗi buồng đốt. Mang các xu páp, trục cam và bugi, cùng các đường dẫn cho khí nạp vào, khí xả ra, nước làm mát và dầu.",
+			"where": "Khối nhôm đúc lớn nằm giữa khối xi-lanh và nắp giàn cò.",
+			"fails": "Quá nhiệt có thể làm nó cong vênh hoặc nứt, và nắp quy lát bị cong vênh có thể làm bục gioăng mặt máy."
+		},
+		"block": {
+			"does": "Thân chính của động cơ. Bốn xi-lanh của nó dẫn hướng các piston, trục khuỷu quay trong các ổ bạc dọc phía đáy, và nước làm mát chảy qua các đường dẫn quanh xi-lanh.",
+			"where": "Khối đúc lớn nhất, nằm giữa mọi thứ; gần như mọi chi tiết khác đều bắt bu lông vào nó.",
+			"fails": "Hiếm khi hỏng. Quá nhiệt nghiêm trọng, hoặc nước làm mát bị đóng băng, có thể làm nó nứt; thành xi-lanh bị mòn khiến động cơ đốt dầu."
+		},
+		"oil_pan": {
+			"does": "Chứa lượng dầu của động cơ (ở đây là bốn đến năm lít) và đậy kín đáy động cơ.",
+			"where": "Cái chậu dưới khối xi-lanh: phần thấp nhất của động cơ.",
+			"fails": "Vì nằm thấp nên nó có thể bị móp khi va vào lề đường hoặc vật lạ trên đường; gioăng và ốc xả của nó là những chỗ hay rò dầu."
+		},
+		"drain_plug": {
+			"does": "Được tháo ra mỗi lần thay dầu để dầu cũ chảy ra.",
+			"where": "Một con bu lông duy nhất, nằm thấp trên thành phần sâu nhất của các-te dầu.",
+			"fails": "Siết quá chặt sẽ làm toét ren của các-te; dùng lại vòng đệm làm kín cũ có thể khiến dầu rỉ giọt."
+		},
+		"throttle_body": {
+			"does": "Một vỏ có lá van (bướm ga) quyết định lượng không khí động cơ hút vào. Đạp chân ga sẽ mở nó ra; thêm không khí, kèm lượng nhiên liệu tương ứng, nghĩa là thêm công suất.",
+			"where": "Ở miệng cổ góp hút, chỗ ống dẫn từ lọc gió nối vào.",
+			"fails": "Muội than bám quanh lá van: chạy không tải rung giật hoặc không ổn định. Vệ sinh thường khắc phục được."
+		},
+		"intake_manifold": {
+			"does": "Chia đều không khí đi vào cho bốn xi-lanh: một khoang chứa (buồng góp) với một ống nhánh dẫn tới các cửa nạp của từng xi-lanh.",
+			"where": "Bộ bốn ống cong ở phía nạp của nắp quy lát.",
+			"fails": "Gioăng bị hở hoặc cổ góp bị nứt sẽ cho lọt vào lượng không khí mà hộp điều khiển chưa đo (rò chân không): chạy không tải rung giật và báo mã lỗi hỗn hợp nghèo."
+		},
+		"fuel_rail": {
+			"does": "Một ống chứa xăng có áp suất, cấp xăng cho cả bốn kim phun.",
+			"where": "Ống thẳng chạy ngang qua đầu trên của các kim phun.",
+			"fails": "Bản thân nó ít khi hỏng; gioăng kim phun bị rò ở chỗ tiếp giáp với ống chia gây mùi xăng, và đó là nguy cơ cháy."
+		},
+		"injectors": {
+			"does": "Các vòi phun mở bằng điện, phun làn sương xăng mịn vào không khí ngay trước xu páp nạp, mỗi lần mở chỉ vài phần nghìn giây. Động cơ này phun vào cửa nạp; nhiều động cơ mới hơn phun thẳng vào xi-lanh (phun trực tiếp).",
+			"where": "Mỗi xi-lanh một chiếc, nằm giữa ống chia xăng và cổ góp hút.",
+			"fails": "Kim phun bị tắc hoặc rò gây bỏ máy, máy chạy rung giật và tốn nhiên liệu."
+		},
+		"exhaust_manifold": {
+			"does": "Gom khí cháy từ bốn cửa xả và dẫn vào một ống.",
+			"where": "Bốn ống ở phía xả của nắp quy lát: một trong những chi tiết nóng nhất ở bên ngoài động cơ.",
+			"fails": "Các chu kỳ nóng lạnh làm nó nứt hoặc bục gioăng: tiếng kêu tạch tạch, to nhất khi máy còn nguội."
+		},
+		"cat": {
+			"does": "Làm sạch khí xả. Bên trong là một lõi gốm tổ ong phủ bạch kim, paladi và rođi, biến cacbon monoxit, nhiên liệu chưa cháy và các oxit nitơ thành cacbon đioxit, nước và nitơ.",
+			"where": "Cái hộp trên đường ống xả, ngay sau cổ góp.",
+			"fails": "Bị tắc hoặc ngừng hoạt động sau những lần bỏ máy hoặc đốt dầu: mất công suất, mùi trứng thối, không đạt kiểm định khí thải. Kẻ trộm cũng lấy cắp nó vì các kim loại quý bên trong."
+		},
+		"o2_sensor": {
+			"does": "Đo lượng ô-xy còn lại trong khí xả để hộp điều khiển động cơ giữ tỉ lệ hỗn hợp không khí – nhiên liệu cho đúng.",
+			"where": "Vặn vào đường ống xả ngay trước bộ xúc tác; đa số xe có thêm một cảm biến thứ hai sau bộ xúc tác, không được thể hiện ở đây.",
+			"fails": "Cảm biến phản hồi chậm hoặc đã chết làm tăng mức tiêu hao nhiên liệu và làm sáng đèn báo lỗi động cơ."
+		},
+		"crank_pulley": {
+			"does": "Bắt bu lông vào đầu trước trục khuỷu, nó dẫn động dây curoa. Một vòng cao su bên trong giảm dao động xoắn của trục khuỷu: vì thế nó còn có tên khác là “puly giảm chấn”.",
+			"where": "Puly lớn ở phía dưới mặt trước động cơ.",
+			"fails": "Cao su nứt theo thời gian và vành ngoài bị trượt hoặc đảo: dây curoa rít, rung, các dấu cân cam không còn khớp nhau."
+		},
+		"belt": {
+			"does": "Một sợi dây curoa gân dài duy nhất, truyền chuyển động quay của trục khuỷu tới máy phát điện, bơm nước và lốc điều hòa.",
+			"where": "Vòng quanh các puly ở mặt trước động cơ.",
+			"fails": "Nứt và rít khi cũ. Nếu nó đứt, ắc quy không được sạc nữa và (ở đây) bơm nước ngừng quay, nên động cơ quá nhiệt chỉ trong vài phút."
+		},
+		"belt_tensioner": {
+			"does": "Một cần có lò xo mang một puly, ép lên dây curoa để giữ dây luôn căng khi dây giãn và mòn dần.",
+			"where": "Một puly trơn trên một cần có lò xo, ép vào mặt lưng của dây curoa.",
+			"fails": "Lò xo yếu khiến dây curoa trượt và rít; vòng bi puly bị mòn kêu hú hoặc kêu ù ù."
+		},
+		"idler_pulley": {
+			"does": "Một puly quay tự do, dẫn đường cho dây curoa và giữ ổn định một đoạn dây dài.",
+			"where": "Một puly trơn nhỏ tì vào mặt lưng của dây curoa ở đoạn trên.",
+			"fails": "Vòng bi của nó bị khô mỡ và kêu hú hoặc kêu ù ù."
+		},
+		"alternator": {
+			"does": "Một máy phát được dây curoa làm quay. Nó cấp điện cho mọi thứ dùng điện khi động cơ chạy và sạc lại ắc quy.",
+			"where": "Cái trống nhôm ở phía trước, bên phía nạp, có một dải cuộn dây đồng quanh phần giữa.",
+			"fails": "Đèn báo ắc quy sáng, đèn xe mờ dần, rồi ắc quy hết điện."
+		},
+		"ac_compressor": {
+			"does": "Bơm môi chất lạnh đi khắp hệ thống điều hòa. Một ly hợp điện từ trong puly của nó chỉ đóng lại khi cần làm lạnh.",
+			"where": "Nằm thấp ở mặt trước động cơ, bên dưới máy phát điện, có hai đầu nối ống môi chất lạnh.",
+			"fails": "Không có gió lạnh; lốc điều hòa bị bó kẹt có thể xé nát dây curoa."
+		},
+		"water_pump": {
+			"does": "Đẩy nước làm mát qua khối xi-lanh và nắp quy lát rồi ra két nước. Một cánh bơm bên trong được dây curoa làm quay.",
+			"where": "Ở mặt trước động cơ, bên phía xả, phía sau puly dây curoa của nó, có một cổ nối ống.",
+			"fails": "Phớt trục bị rò (nước làm mát nhỏ giọt ở phía trước) hoặc vòng bi kêu rền. Nếu bơm ngừng chạy, động cơ sẽ quá nhiệt."
+		},
+		"thermostat_housing": {
+			"does": "Lối ra của nước làm mát từ nắp quy lát sang ống nối két nước; van hằng nhiệt nằm bên trong nó.",
+			"where": "Một cút nối nhôm nhỏ có cổ nối ống, ở đây nằm phía sau nắp quy lát.",
+			"fails": "Gioăng của nó hỏng, hoặc vỏ bằng nhựa bị nứt, và nước làm mát rò ra ngoài."
+		},
+		"thermostat": {
+			"does": "Một van được điều khiển bằng một viên sáp. Khi nguội van đóng để động cơ nhanh nóng lên; ở khoảng 90 °C sáp nóng chảy và nở ra, đẩy van mở để nước làm mát chảy tới két nước.",
+			"where": "Bên trong vỏ van hằng nhiệt.",
+			"fails": "Kẹt đóng: động cơ quá nhiệt. Kẹt mở: động cơ không bao giờ nóng lên đúng mức và máy sưởi chỉ thổi ra hơi mát."
+		},
+		"coolant_sensor": {
+			"does": "Báo cho hộp điều khiển động cơ và đồng hồ trên bảng táp-lô biết nước làm mát nóng đến mức nào. Động cơ nguội sẽ được cấp thêm nhiên liệu.",
+			"where": "Vặn vào vỏ van hằng nhiệt.",
+			"fails": "Đọc sai sẽ gây khó nổ máy, tốn nhiên liệu hoặc quạt làm mát không bao giờ bật."
+		},
+		"starter": {
+			"does": "Một mô-tơ điện mạnh làm quay động cơ để khởi động. Công tắc từ của nó đẩy một bánh răng nhỏ ăn khớp vào vành răng bánh đà và đóng điện cho mô-tơ.",
+			"where": "Nằm thấp ở phía nạp, cuối khối xi-lanh phía sau, cạnh bánh đà; khối trụ nhỏ phía trên là công tắc từ.",
+			"fails": "Có tiếng tách nhưng động cơ không quay, hoặc quay chậm dù ắc quy vẫn tốt."
+		},
+		"flywheel": {
+			"does": "Một bánh thép nặng ở đầu sau trục khuỷu. Quán tính của nó giúp động cơ quay êm giữa các kỳ nổ. Máy khởi động làm nó quay qua vành răng trên mép bánh, và ly hợp ép vào mặt của nó.",
+			"where": "Đĩa lớn có răng ở phía sau động cơ.",
+			"fails": "Mặt ma sát của nó bị chai bóng hoặc nứt do ly hợp mòn; răng vành răng bị hỏng khiến máy khởi động kêu ken két."
+		},
+		"oil_filter": {
+			"does": "Giữ lại cặn bẩn và mạt kim loại khi bơm dầu đẩy toàn bộ dầu đi qua nó.",
+			"where": "Cái hộp vặn vào khối xi-lanh ở phía nạp.",
+			"fails": "Được thay mỗi lần thay dầu. Lọc bị tắc sẽ mở van an toàn của nó và để dầu bẩn đi qua."
+		},
+		"dipstick": {
+			"does": "Một thanh kim loại có vạch chia, thò xuống tận các-te dầu, dùng để kiểm tra mức dầu.",
+			"where": "Tay cầm hình vòng (thường màu vàng) ở đầu trên một ống nhỏ.",
+			"fails": "Nếu không cắm hết vào, hơi dầu sẽ thoát ra; mức dầu cứ tụt dần nghĩa là động cơ đang đốt dầu hoặc rò dầu."
+		},
+		"oil_pressure_switch": {
+			"does": "Bật đèn cảnh báo hình bình dầu màu đỏ nếu áp suất dầu xuống quá thấp.",
+			"where": "Vặn vào khối xi-lanh, gần lọc dầu.",
+			"fails": "Công tắc hỏng thì rò dầu hoặc báo sai. Cảnh báo thật nghĩa là phải tắt máy ngay lập tức."
+		},
+		"crank_sensor": {
+			"does": "Đọc chính xác vị trí và tốc độ của trục khuỷu, để hộp điều khiển động cơ biết lúc nào đánh lửa từng bugi và mở từng kim phun.",
+			"where": "Ở phía nạp của khối xi-lanh, gần bánh đà.",
+			"fails": "Động cơ chết máy hoặc không nổ: đây là một trong số ít cảm biến mà thiếu nó thì động cơ không chạy được."
+		},
+		"knock_sensor": {
+			"does": "Một cảm biến giống như micrô, bắt bu lông vào khối xi-lanh. Nó “nghe” tiếng kích nổ (nhiên liệu nổ thay vì cháy êm) để hộp điều khiển động cơ có thể lùi thời điểm đánh lửa.",
+			"where": "Ở phía nạp của khối xi-lanh, giữa hai xi-lanh ở giữa.",
+			"fails": "Hộp điều khiển lùi thời điểm đánh lửa cho an toàn: công suất giảm, tốn nhiên liệu hơn."
+		},
+		"cam_sensor": {
+			"does": "Đọc vị trí trục cam, từ đó hộp điều khiển động cơ biết mỗi xi-lanh đang ở kỳ nào.",
+			"where": "Trên nắp giàn cò, phía trên đầu sau của trục cam xả.",
+			"fails": "Nổ máy chậm, máy chạy rung giật, báo mã lỗi."
+		},
+		"timing_cover": {
+			"does": "Bao kín xích cam và giữ dầu của nó ở bên trong. Phớt quanh đầu trước trục khuỷu nằm trên nắp này.",
+			"where": "Nắp nhôm cao ở mặt trước động cơ, phía sau dây curoa.",
+			"fails": "Gioăng của nắp hoặc phớt trục khuỷu rò dầu xuống mặt trước động cơ."
+		},
+		"timing_chain": {
+			"does": "Nối trục khuỷu với hai trục cam để chúng luôn quay khớp nhịp chính xác: trục khuỷu quay hai vòng thì trục cam quay một vòng. Nhiều động cơ dùng dây curoa cam bằng cao su có răng thay cho xích.",
+			"where": "Sau nắp xích cam, vòng quanh ba nhông.",
+			"fails": "Giãn ra do mòn và kêu lạch cạch khi khởi động nguội. Nếu xích nhảy răng hoặc đứt, xu páp mở sai thời điểm và có thể va vào piston."
+		},
+		"cam_sprockets": {
+			"does": "Các bánh răng ở đầu trước trục cam mà xích kéo quay. Mỗi nhông có số răng gấp đôi nhông trục khuỷu, nên trục cam quay với nửa tốc độ.",
+			"where": "Hai nhông lớn ở đầu trên của xích.",
+			"fails": "Răng mòn vẹt thành hình móc khiến xích bị nhảy răng."
+		},
+		"crank_sprocket": {
+			"does": "Bánh răng nhỏ ở đầu trước trục khuỷu, dẫn động xích cam.",
+			"where": "Ở đầu dưới của xích, kích thước bằng một nửa nhông cam.",
+			"fails": "Mòn cùng với xích; được thay cả bộ."
+		},
+		"chain_tensioner": {
+			"does": "Thu bớt độ chùng của xích: một chốt đẩy, được lò xo và áp suất dầu đẩy ra, ép một cần xoay vào nhánh chùng của xích.",
+			"where": "Cần cong chạy dọc nhánh xích phía xả, và thân nhỏ đẩy vào cần đó.",
+			"fails": "Bộ tăng xích yếu khiến xích bị đập: tiếng lạch cạch lúc mới nổ máy, trước khi áp suất dầu kịp lên."
+		},
+		"chain_guide": {
+			"does": "Một thanh cố định có mặt nhựa trơn, giữ ổn định nhánh căng của xích.",
+			"where": "Dọc nhánh xích phía nạp, đối diện bộ tăng xích.",
+			"fails": "Mặt nhựa mòn thủng hoặc vỡ vụn, và các mảnh vỡ rơi xuống các-te dầu."
+		},
+		"camshafts": {
+			"does": "Những trục có các vấu cam hình quả trứng. Khi trục cam quay, mỗi vấu đẩy một xu páp mở ra rồi để nó đóng lại. Hai trục cam đặt trên nắp quy lát khiến đây là động cơ “trục cam kép đặt trên” (DOHC).",
+			"where": "Nằm dọc phía trên nắp quy lát, dưới nắp giàn cò; một trục điều khiển các xu páp nạp, trục kia điều khiển các xu páp xả.",
+			"fails": "Thiếu dầu, các vấu cam mòn dần: xu páp mở ít hơn, động cơ kêu tạch tạch và mất công suất."
+		},
+		"intake_cam": {
+			"does": "Tám vấu cam của nó mở các xu páp nạp, cho không khí và nhiên liệu vào từng xi-lanh khi piston đi xuống.",
+			"where": "Trục cam ở phía cổ góp hút của nắp quy lát.",
+			"fails": "Thiếu dầu, các vấu cam mòn dần: xu páp mở ít hơn, động cơ kêu tạch tạch và mất công suất."
+		},
+		"exhaust_cam": {
+			"does": "Tám vấu cam của nó mở các xu páp xả, cho khí cháy thoát ra khi từng piston đi lên.",
+			"where": "Trục cam ở phía cổ góp xả của nắp quy lát.",
+			"fails": "Thiếu dầu, các vấu cam mòn dần: xu páp mở ít hơn, động cơ kêu tạch tạch và mất công suất."
+		},
+		"cam_caps": {
+			"does": "Kẹp chặt từng trục cam vào các ổ đỡ của nó trên nắp quy lát.",
+			"where": "Hàng nắp hình vòm nhỏ bắt bu lông phía trên mỗi trục cam.",
+			"fails": "Mỗi nắp phải lắp lại đúng chỗ của nó và siết theo thứ tự; nắp bị lắp lẫn hoặc siết quá chặt có thể làm trục cam bó kẹt hoặc gãy."
+		},
+		"head_gasket": {
+			"does": "Làm kín mối ghép giữa khối xi-lanh và nắp quy lát: giữ khí cháy trong xi-lanh, còn nước làm mát và dầu trong các đường dẫn riêng của chúng.",
+			"where": "Tấm mỏng giữa khối xi-lanh và nắp quy lát, có một vòng thép quanh mỗi xi-lanh.",
+			"fails": "Gioăng bị “bục” để khí cháy, nước làm mát và dầu lẫn vào nhau: khói xả trắng, hao nước làm mát, dầu đục như sữa, quá nhiệt."
+		},
+		"oil_pump": {
+			"does": "Được đầu trước trục khuỷu dẫn động, nó hút dầu từ các-te và đẩy dầu có áp suất qua lọc tới mọi ổ bạc.",
+			"where": "Bao quanh đầu trước trục khuỷu, phía sau xích cam.",
+			"fails": "Áp suất dầu thấp. Không có dầu, các ổ bạc có thể hỏng chỉ trong vài giây."
+		},
+		"oil_pickup": {
+			"does": "Chiếc “ống hút” của bơm dầu: một ống thò xuống tận đáy các-te, có lưới lọc để chặn các mảnh vụn lớn.",
+			"where": "Bên trong các-te dầu.",
+			"fails": "Cặn bùn có thể bít lưới lọc và khiến bơm bị thiếu dầu."
+		},
+		"head_bolts": {
+			"does": "Mười bu lông dài ép nắp quy lát xuống gioăng và khối xi-lanh, mỗi con với lực vài tấn.",
+			"where": "Xuyên qua nắp quy lát, nằm giữa các trục cam.",
+			"fails": "Chúng giãn ra khi siết, nên nhiều loại chỉ dùng một lần; siết không đều có thể làm cong vênh nắp quy lát."
+		},
+		"spark_plugs": {
+			"does": "Tạo tia lửa đốt cháy hỗn hợp không khí – nhiên liệu: điện cao áp từ bô-bin phóng qua khe hở nhỏ ở đầu bugi, bên trong buồng đốt.",
+			"where": "Mỗi xi-lanh một chiếc, vặn vào giữa nóc buồng đốt, ở đáy một giếng sâu.",
+			"fails": "Bugi mòn hoặc bám muội gây bỏ máy và khó nổ máy. Màu của bugi cho biết động cơ đang đốt cháy ra sao."
+		},
+		"tappets": {
+			"does": "Những chiếc cốc nằm giữa vấu cam và đầu xu páp: vấu cam đẩy con đội, con đội đẩy xu páp.",
+			"where": "Trượt trong các lỗ trên nắp quy lát, mỗi chiếc nằm trên một xu páp.",
+			"fails": "Mòn làm hở khe giữa vấu cam và con đội: động cơ kêu tạch tạch."
+		},
+		"retainers": {
+			"does": "Một nắp nhỏ khóa vào đầu trên thân xu páp, giữ đầu trên của lò xo, để lò xo có thể kéo xu páp đóng lại.",
+			"where": "Trên đỉnh mỗi lò xo xu páp.",
+			"fails": "Nếu một chiếc tuột ra, xu páp rơi vào xi-lanh và phá hỏng động cơ."
+		},
+		"valve_springs": {
+			"does": "Bật mỗi xu páp đóng lại ngay khi vấu cam đã đi qua.",
+			"where": "Quấn quanh thân mỗi xu páp, bên dưới con đội.",
+			"fails": "Lò xo yếu hoặc gãy khiến xu páp không đóng kịp (đóng trễ) ở tốc độ động cơ cao: bỏ máy, và xu páp có thể va vào piston."
+		},
+		"intake_valves": {
+			"does": "Mở ra cho không khí và nhiên liệu vào xi-lanh, rồi đóng kín để nén và đốt. Chúng là cặp lớn hơn, vì hút khí vào khó hơn đẩy khí ra.",
+			"where": "Hai chiếc cho mỗi xi-lanh, ở phía nạp của mỗi buồng đốt.",
+			"fails": "Muội than trên xu páp hoặc đế xu páp khiến nó không còn kín: mất áp suất nén."
+		},
+		"exhaust_valves": {
+			"does": "Mở ra cho khí cháy thoát ra. Chúng là cặp nhỏ hơn, và nóng đỏ khi làm việc, nên được làm bằng thép chịu nhiệt.",
+			"where": "Hai chiếc cho mỗi xi-lanh, ở phía xả của mỗi buồng đốt.",
+			"fails": "Xu páp bị “cháy” không còn kín: một xi-lanh chết, áp suất nén thấp."
+		},
+		"pistons": {
+			"does": "Trượt lên xuống trong xi-lanh. Khí cháy đẩy mỗi piston đi xuống với lực vài tấn: lực đẩy đó chính là công suất của động cơ.",
+			"where": "Các chi tiết bằng nhôm bên trong xi-lanh; các hốc lõm trên đỉnh piston chừa chỗ cho xu páp.",
+			"fails": "Quá nhiệt hoặc kích nổ có thể làm piston nứt hoặc chảy. Piston mòn kêu lạch cạch khi máy nguội (“gõ piston”)."
+		},
+		"piston_rings": {
+			"does": "Những vòng đàn hồi hở miệng nằm trong các rãnh quanh piston. Hai vòng trên làm kín khí phía trên piston; vòng dưới cùng gạt dầu khỏi thành xi-lanh.",
+			"where": "Ba vòng gần đỉnh mỗi piston.",
+			"fails": "Xéc-măng mòn để khí lọt qua (mất áp suất nén) và dầu bị đốt (khói xanh)."
+		},
+		"comp_rings": {
+			"does": "Hai vòng trên cùng: chúng làm kín khí cháy phía trên piston và truyền nhiệt của piston ra thành xi-lanh.",
+			"where": "Hai vòng hẹp nằm gần đỉnh mỗi piston nhất.",
+			"fails": "Xéc-măng mòn để khí lọt qua xuống các-te: mất áp suất nén và công suất."
+		},
+		"oil_rings": {
+			"does": "Vòng dưới cùng: gạt dầu thừa khỏi thành xi-lanh và đưa dầu về các-te qua các lỗ trên piston phía sau nó.",
+			"where": "Vòng rộng hơn, nằm thấp nhất trên mỗi piston.",
+			"fails": "Khi mòn hoặc bị kẹt, nó để dầu lọt lên buồng đốt và bị đốt cháy: khói xanh và mức dầu tụt dần."
+		},
+		"piston_pins": {
+			"does": "Một chốt thép rỗng làm khớp bản lề nối piston với đầu trên của thanh truyền.",
+			"where": "Xuyên ngang mỗi piston, qua các lỗ ở hai bên thân piston, ngay dưới các xéc-măng.",
+			"fails": "Khi mòn sẽ có tiếng gõ kép nhẹ."
+		},
+		"rods": {
+			"does": "Nối mỗi piston với trục khuỷu, biến chuyển động lên xuống của piston thành chuyển động quay của trục khuỷu.",
+			"where": "Dưới mỗi piston: đầu nhỏ giữ chốt piston, còn đầu to, được chia đôi với một nắp bắt bu lông, ôm quanh một chốt khuỷu.",
+			"fails": "“Văng tay biên”: thanh truyền gãy hoặc bạc của nó hỏng, và thanh truyền có thể đâm thủng khối xi-lanh."
+		},
+		"rod_caps": {
+			"does": "Nửa dưới của đầu to thanh truyền, bắt bu lông ôm quanh chốt khuỷu.",
+			"where": "Dưới mỗi chốt khuỷu, được giữ bằng hai bu lông.",
+			"fails": "Mỗi nắp được gia công cùng với chính thanh truyền của nó và phải lắp lại vào đúng thanh truyền đó, đúng chiều, nếu không bạc có thể hỏng."
+		},
+		"rod_bearings": {
+			"does": "Những miếng bạc mỏng bằng kim loại mềm nằm giữa thanh truyền và chốt khuỷu. Khi động cơ chạy, chốt khuỷu nổi trên một màng dầu có áp suất và không chạm vào bạc.",
+			"where": "Gồm hai nửa, nằm trong đầu to của mỗi thanh truyền.",
+			"fails": "Thiếu dầu, bạc mòn và kêu gõ (“gõ tay biên”), rồi xoay trong thanh truyền và phá hỏng chốt khuỷu."
+		},
+		"crankshaft": {
+			"does": "Biến chuyển động lên xuống của các piston thành chuyển động quay. Mỗi thanh truyền đẩy vào một chốt khuỷu lệch tâm (một khuỷu); các đối trọng ở phía đối diện giữ cân bằng cho nó.",
+			"where": "Dọc phía đáy khối xi-lanh, trong năm bạc cổ chính. Đầu trước mang nhông trục khuỷu và puly dây curoa, đầu sau mang bánh đà.",
+			"fails": "Thiếu dầu, các cổ trục mòn và bị trầy xước; hiếm khi trục bị nứt."
+		},
+		"main_bearings": {
+			"does": "Những miếng bạc bằng kim loại mềm, trong đó trục khuỷu quay, nổi trên dầu có áp suất.",
+			"where": "Năm cặp: nửa trên nằm trong khối xi-lanh, nửa dưới nằm trong nắp bạc cổ chính.",
+			"fails": "Bạc mòn gây áp suất dầu thấp và tiếng gõ trầm khi động cơ chịu tải."
+		},
+		"main_caps": {
+			"does": "Năm vòm bằng gang bắt bu lông ngược lên khối xi-lanh, giữ trục khuỷu trong các bạc của nó.",
+			"where": "Dưới trục khuỷu, được các-te dầu che kín.",
+			"fails": "Mỗi nắp được gia công tại chỗ cùng với khối xi-lanh và phải lắp lại đúng vị trí, đúng chiều, nếu không trục khuỷu sẽ bị bó kẹt."
+		}
+	}
+}

@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "Moteur de voiture en 3D. Fais glisser pour tourner, fais défiler ou pince pour zoomer, clique sur une pièce pour la sélectionner.",
+		"rail_aria": "Systèmes du moteur",
+		"loading_name": "Moteur",
+		"sub": "Apprends chaque pièce d’un moteur",
+		"review_hint": "Clique sur une pièce pour voir son nom.",
+		"voice_title": "Commandes vocales (V), en anglais uniquement. Dis un système ou une vue, comme « cooling », « take it apart », « run the engine » ou « whole engine ».",
+		"explode": "Démonter",
+		"explode_aria": "À quel point le moteur est démonté",
+		"ex_0": "Assemblé",
+		"ex_1": "Sans caches",
+		"ex_2": "Sans culasse",
+		"ex_3": "Tout démonté",
+		"ex_0_title": "Le moteur entier, tel qu’il est dans la voiture",
+		"ex_1_title": "Les caches, collecteurs et pièces boulonnées retirés",
+		"ex_2_title": "La culasse et la chaîne de distribution enlevées du bloc aussi",
+		"ex_3_title": "Chaque pièce à part : pistons sortis, vilebrequin descendu, soupapes sorties de la culasse",
+		"look_front": "Avant",
+		"look_rear": "Arrière",
+		"look_intake": "Admission",
+		"look_exhaust": "Échappement",
+		"look_bottom": "Dessous",
+		"look_front_title": "L’avant du moteur : la courroie et, derrière son carter, la chaîne de distribution",
+		"look_rear_title": "L’arrière : le côté du volant moteur",
+		"look_intake_title": "Le côté admission : boîtier papillon, collecteur d’admission et injecteurs",
+		"look_exhaust_title": "Le côté échappement : collecteur d’échappement et pot catalytique",
+		"run_speed": "Vitesse",
+		"run_slow": "Lente",
+		"run_medium": "Moyenne",
+		"run_fast": "Rapide",
+		"run_btn": "Faire tourner",
+		"run_stop": "Arrêter",
+		"run_title": "Fais tourner le moteur au ralenti et regarde les quatre temps (G). Les carters deviennent du verre pour qu’on voie les pièces en mouvement.",
+		"run_study_only": "Le moteur tourne en mode Explorer. Passe en Explorer pour le voir.",
+		"run_eyebrow": "En marche · le cycle à quatre temps",
+		"run_name": "Admission · Compression · Combustion · Échappement",
+		"run_meta": "Ordre d’allumage 1–3–4–2 · le vilebrequin fait deux tours par cycle, les arbres à cames un · G ou Échap pour arrêter",
+		"stroke_intake": "Admission",
+		"stroke_compression": "Compression",
+		"stroke_power": "Combustion",
+		"stroke_exhaust": "Échappement",
+		"stroke_intake_text": "le piston descend et les soupapes d’admission ouvertes laissent entrer un brouillard d’air et d’essence (bleu).",
+		"stroke_compression_text": "les quatre soupapes se ferment ; le piston remonte et comprime le mélange au dixième de son volume (violet).",
+		"stroke_power_text": "l’étincelle l’enflamme ; le gaz qui brûle pousse le piston vers le bas (orange). C’est le seul temps qui produit de la force.",
+		"stroke_exhaust_text": "les soupapes d’échappement s’ouvrent et le piston qui remonte chasse les gaz brûlés (gris). Puis tout recommence.",
+		"xray_title": "Voir à travers tout et cliquer sur la pièce en dessous (X)",
+		"peel_title": "Clique sur une pièce pour la masquer et voir ce qu’il y a derrière. Maj + clic fait la même chose.",
+		"reset_title": "Recadrer le moteur, ou la pièce affichée (R)",
+		"view_hint_narrow": "Le zoom montre un système ; le quiz continue. Démonter ouvre le moteur. Les rayons X te laissent toucher une pièce à travers ce qui est devant.",
+		"bones": "Pièces",
+		"set_names": "Principales 44",
+		"set_all": "Les 61",
+		"set_hint_names": "Les 44 pièces dont tout conducteur a entendu parler, du couvre-culasse au vilebrequin. N’importe quelle pièce d’un ensemble compte : clique sur n’importe quel piston pour « Pistons ».",
+		"set_hint_all": "Les 61 pièces, jusqu’aux coussinets, chapeaux de bielle, guide de chaîne et capteurs.",
+		"find_bone": "Trouver une pièce",
+		"search_ph": "ex. piston, alternateur, came",
+		"credit": "Modèle 3D : construit en code pour cet outil, {cc}. Fait par @samplesize_1.",
+		"what_all": "Passage aux 61",
+		"what_names": "Passage aux 44 principales",
+		"thats_the_reveal": "C’est : {name}. Clique sur la pièce qui brille.",
+		"show_hidden": {
+			"one": "Afficher {n} pièce masquée",
+			"other": "Afficher {n} pièces masquées"
+		},
+		"zoom_key_title": "Touche {k}. Montre ce système en opaque et estompe le reste.",
+		"not_in_quiz": "{area} : ce système ne fait pas partie de ce quiz.",
+		"zoom_electrical": "Électrique",
+		"zoom_bottom": "Bas moteur",
+		"zoom_top": "Haut moteur",
+		"zoom_air": "Admission",
+		"zoom_exhaust": "Échappement",
+		"zoom_lube": "Lubrification",
+		"zoom_cooling": "Circuit d’eau",
+		"zoom_belt": "Courroie",
+		"voice_listening": "J’écoute… dis « cooling », « bottom end », « take it apart », « run the engine », « whole engine »",
+		"study_meta": "{i} sur {n} · ← → pour avancer (le moteur s’ouvre à mesure que tu vas plus loin), clique sur une pièce, Échap pour effacer",
+		"peek_meta": "Pas dans cet ensemble : passe Pièces sur les 61 pour être interrogé dessus · ← → retour à la liste",
+		"no_bones": "Aucune pièce dans cette sélection",
+		"reveal_eyebrow": "La voici. Clique sur la pièce qui brille",
+		"rail_title": "Étudier un système à la fois",
+		"whole_body": "Moteur entier",
+		"hint_study": "Parcours les pièces avec les flèches, de l’extérieur vers l’intérieur : le moteur se démonte à mesure que tu avances. Clique sur une pièce pour la nommer, ou appuie sur Faire tourner pour le voir fonctionner. Pas de score.",
+		"hint_practice": "Trouve chaque pièce. Les erreurs reviennent quelques questions plus tard jusqu’à ce que tu les réussisses. Le moteur s’ouvre autant que chaque pièce le demande ; utilise Démonter ou les rayons X pour atteindre le reste.",
+		"hint_test": "Chaque pièce une fois, chronométré, sans aide. Ton meilleur score est enregistré dans ce navigateur.",
+		"hints_hint_on": "Les noms portent leurs autres noms courants et un indice, comme « Carter d’huile (bas moteur) » ou « Poulie de vilebrequin (damper) ».",
+		"hints_hint_off": "Noms seuls, comme « Carter d’huile » et « Poulie de vilebrequin ».",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> précédent / suivant · <kbd>G</kbd> faire tourner le moteur",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> zoomer sur un système · <kbd>[</kbd> <kbd>]</kbd> démonter / remonter · <kbd>Échap</kbd> effacer la sélection, puis dézoomer · <kbd>V</kbd> voix · <kbd>H</kbd> indices · <kbd>X</kbd> rayons X · <kbd>C</kbd> vue épurée · <kbd>R</kbd> réinitialiser la vue",
+		"toast_hints_off": "Indices désactivés : noms seuls",
+		"peel_on": "Masquage activé : cliquer sur une pièce la masque.",
+		"note_does": "Rôle :",
+		"note_where": "Où :",
+		"note_fails": "En cas de panne :"
+	},
+	"units": {
+		"valve_cover": [
+			"Couvre-culasse (cache-culbuteurs)",
+			"Couvre-culasse"
+		],
+		"oil_cap": [
+			"Bouchon de remplissage d’huile (où l’on verse l’huile)",
+			"Bouchon de remplissage d’huile"
+		],
+		"ignition_coils": [
+			"Bobines d’allumage (bobines crayon)",
+			"Bobines d’allumage"
+		],
+		"oil_pan": [
+			"Carter d’huile (bas moteur)",
+			"Carter d’huile"
+		],
+		"drain_plug": [
+			"Bouchon de vidange (bouchon du carter)",
+			"Bouchon de vidange"
+		],
+		"throttle_body": [
+			"Boîtier papillon (la valve d’air commandée par l’accélérateur)",
+			"Boîtier papillon"
+		],
+		"intake_manifold": [
+			"Collecteur d’admission (répartiteur d’admission)",
+			"Collecteur d’admission"
+		],
+		"fuel_rail": [
+			"Rampe d’injection (alimente les injecteurs)",
+			"Rampe d’injection"
+		],
+		"injectors": [
+			"Injecteurs de carburant",
+			"Injecteurs"
+		],
+		"exhaust_manifold": [
+			"Collecteur d’échappement",
+			"Collecteur d’échappement"
+		],
+		"cat": [
+			"Pot catalytique (catalyseur)",
+			"Pot catalytique"
+		],
+		"o2_sensor": [
+			"Sonde lambda (capteur d’oxygène)",
+			"Sonde lambda"
+		],
+		"crank_pulley": [
+			"Poulie de vilebrequin (damper)",
+			"Poulie de vilebrequin"
+		],
+		"belt": [
+			"Courroie d’accessoires (courroie multipistes)",
+			"Courroie d’accessoires"
+		],
+		"belt_tensioner": [
+			"Tendeur de courroie (garde la courroie tendue)",
+			"Tendeur de courroie"
+		],
+		"idler_pulley": [
+			"Galet enrouleur (guide la courroie)",
+			"Galet enrouleur"
+		],
+		"alternator": [
+			"Alternateur (produit l’électricité)",
+			"Alternateur"
+		],
+		"ac_compressor": [
+			"Compresseur de clim (pompe de la climatisation)",
+			"Compresseur de clim"
+		],
+		"water_pump": [
+			"Pompe à eau (pompe de liquide de refroidissement)",
+			"Pompe à eau"
+		],
+		"thermostat_housing": [
+			"Boîtier de thermostat (sortie du liquide de refroidissement)",
+			"Boîtier de thermostat"
+		],
+		"coolant_sensor": [
+			"Sonde de température du liquide de refroidissement",
+			"Sonde de température du liquide de refroidissement"
+		],
+		"starter": [
+			"Démarreur",
+			"Démarreur"
+		],
+		"flywheel": [
+			"Volant moteur",
+			"Volant moteur"
+		],
+		"oil_filter": [
+			"Filtre à huile",
+			"Filtre à huile"
+		],
+		"dipstick": [
+			"Jauge à huile (jauge de niveau d’huile)",
+			"Jauge à huile"
+		],
+		"oil_pressure_switch": [
+			"Manocontact de pression d’huile (capteur de pression d’huile)",
+			"Manocontact d’huile"
+		],
+		"crank_sensor": [
+			"Capteur de position du vilebrequin (capteur PMH)",
+			"Capteur de vilebrequin"
+		],
+		"knock_sensor": [
+			"Capteur de cliquetis (détecte le cognement)",
+			"Capteur de cliquetis"
+		],
+		"cam_sensor": [
+			"Capteur de position de l’arbre à cames (capteur d’arbre à cames)",
+			"Capteur d’arbre à cames"
+		],
+		"timing_cover": [
+			"Carter de distribution (couvercle avant)",
+			"Carter de distribution"
+		],
+		"head": [
+			"Culasse",
+			"Culasse"
+		],
+		"block": [
+			"Bloc-cylindres (bloc moteur)",
+			"Bloc-cylindres"
+		],
+		"thermostat": [
+			"Thermostat",
+			"Thermostat"
+		],
+		"timing_chain": [
+			"Chaîne de distribution",
+			"Chaîne de distribution"
+		],
+		"cam_sprockets": [
+			"Pignons d’arbres à cames",
+			"Pignons d’arbres à cames"
+		],
+		"crank_sprocket": [
+			"Pignon de vilebrequin",
+			"Pignon de vilebrequin"
+		],
+		"chain_tensioner": [
+			"Tendeur de chaîne de distribution",
+			"Tendeur de chaîne de distribution"
+		],
+		"chain_guide": [
+			"Guide de chaîne de distribution (patin)",
+			"Guide de chaîne"
+		],
+		"intake_cam": [
+			"Arbre à cames d’admission (ouvre les soupapes d’admission)",
+			"Arbre à cames d’admission"
+		],
+		"exhaust_cam": [
+			"Arbre à cames d’échappement (ouvre les soupapes d’échappement)",
+			"Arbre à cames d’échappement"
+		],
+		"cam_caps": [
+			"Chapeaux d’arbres à cames",
+			"Chapeaux d’arbres à cames"
+		],
+		"head_gasket": [
+			"Joint de culasse",
+			"Joint de culasse"
+		],
+		"oil_pump": [
+			"Pompe à huile",
+			"Pompe à huile"
+		],
+		"oil_pickup": [
+			"Crépine d’huile (tube d’aspiration et crépine)",
+			"Crépine d’huile"
+		],
+		"head_bolts": [
+			"Vis de culasse (goujons de culasse)",
+			"Vis de culasse"
+		],
+		"spark_plugs": [
+			"Bougies d’allumage",
+			"Bougies"
+		],
+		"tappets": [
+			"Poussoirs (poussoirs à coupelle)",
+			"Poussoirs"
+		],
+		"retainers": [
+			"Coupelles de ressorts de soupape",
+			"Coupelles de ressorts"
+		],
+		"valve_springs": [
+			"Ressorts de soupape",
+			"Ressorts de soupape"
+		],
+		"intake_valves": [
+			"Soupapes d’admission",
+			"Soupapes d’admission"
+		],
+		"exhaust_valves": [
+			"Soupapes d’échappement",
+			"Soupapes d’échappement"
+		],
+		"pistons": [
+			"Pistons",
+			"Pistons"
+		],
+		"comp_rings": [
+			"Segments de compression (les deux segments du haut)",
+			"Segments de compression"
+		],
+		"oil_rings": [
+			"Segment racleur (le segment du bas)",
+			"Segments racleurs"
+		],
+		"piston_pins": [
+			"Axes de piston",
+			"Axes de piston"
+		],
+		"rods": [
+			"Bielles",
+			"Bielles"
+		],
+		"rod_caps": [
+			"Chapeaux de bielle (chapeaux de tête de bielle)",
+			"Chapeaux de bielle"
+		],
+		"rod_bearings": [
+			"Coussinets de bielle (demi-coussinets de tête de bielle)",
+			"Coussinets de bielle"
+		],
+		"crankshaft": [
+			"Vilebrequin",
+			"Vilebrequin"
+		],
+		"main_bearings": [
+			"Paliers de vilebrequin (coussinets de ligne d’arbre)",
+			"Paliers de vilebrequin"
+		],
+		"main_caps": [
+			"Chapeaux de paliers (chapeaux de vilebrequin)",
+			"Chapeaux de paliers"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Couvre-culasse (cache-culbuteurs)",
+			"Couvre-culasse"
+		],
+		"oil_cap": [
+			"Bouchon de remplissage d’huile (où l’on verse l’huile)",
+			"Bouchon de remplissage d’huile"
+		],
+		"ignition_coils": [
+			"Bobines d’allumage (bobines crayon)",
+			"Bobines d’allumage"
+		],
+		"oil_pan": [
+			"Carter d’huile (bas moteur)",
+			"Carter d’huile"
+		],
+		"drain_plug": [
+			"Bouchon de vidange (bouchon du carter)",
+			"Bouchon de vidange"
+		],
+		"throttle_body": [
+			"Boîtier papillon (la valve d’air commandée par l’accélérateur)",
+			"Boîtier papillon"
+		],
+		"intake_manifold": [
+			"Collecteur d’admission (répartiteur d’admission)",
+			"Collecteur d’admission"
+		],
+		"fuel_rail": [
+			"Rampe d’injection (alimente les injecteurs)",
+			"Rampe d’injection"
+		],
+		"injectors": [
+			"Injecteurs de carburant",
+			"Injecteurs"
+		],
+		"exhaust_manifold": [
+			"Collecteur d’échappement",
+			"Collecteur d’échappement"
+		],
+		"cat": [
+			"Pot catalytique (catalyseur)",
+			"Pot catalytique"
+		],
+		"o2_sensor": [
+			"Sonde lambda (capteur d’oxygène)",
+			"Sonde lambda"
+		],
+		"crank_pulley": [
+			"Poulie de vilebrequin (damper)",
+			"Poulie de vilebrequin"
+		],
+		"belt": [
+			"Courroie d’accessoires (courroie multipistes)",
+			"Courroie d’accessoires"
+		],
+		"belt_tensioner": [
+			"Tendeur de courroie (garde la courroie tendue)",
+			"Tendeur de courroie"
+		],
+		"idler_pulley": [
+			"Galet enrouleur (guide la courroie)",
+			"Galet enrouleur"
+		],
+		"alternator": [
+			"Alternateur (produit l’électricité)",
+			"Alternateur"
+		],
+		"ac_compressor": [
+			"Compresseur de clim (pompe de la climatisation)",
+			"Compresseur de clim"
+		],
+		"water_pump": [
+			"Pompe à eau (pompe de liquide de refroidissement)",
+			"Pompe à eau"
+		],
+		"thermostat_housing": [
+			"Boîtier de thermostat (sortie du liquide de refroidissement)",
+			"Boîtier de thermostat"
+		],
+		"coolant_sensor": [
+			"Sonde de température du liquide de refroidissement",
+			"Sonde de température du liquide de refroidissement"
+		],
+		"starter": [
+			"Démarreur",
+			"Démarreur"
+		],
+		"flywheel": [
+			"Volant moteur",
+			"Volant moteur"
+		],
+		"oil_filter": [
+			"Filtre à huile",
+			"Filtre à huile"
+		],
+		"dipstick": [
+			"Jauge à huile (jauge de niveau d’huile)",
+			"Jauge à huile"
+		],
+		"oil_pressure_switch": [
+			"Manocontact de pression d’huile (capteur de pression d’huile)",
+			"Manocontact d’huile"
+		],
+		"crank_sensor": [
+			"Capteur de position du vilebrequin (capteur PMH)",
+			"Capteur de vilebrequin"
+		],
+		"knock_sensor": [
+			"Capteur de cliquetis (détecte le cognement)",
+			"Capteur de cliquetis"
+		],
+		"cam_sensor": [
+			"Capteur de position de l’arbre à cames (capteur d’arbre à cames)",
+			"Capteur d’arbre à cames"
+		],
+		"timing_cover": [
+			"Carter de distribution (couvercle avant)",
+			"Carter de distribution"
+		],
+		"head": [
+			"Culasse",
+			"Culasse"
+		],
+		"block": [
+			"Bloc-cylindres (bloc moteur)",
+			"Bloc-cylindres"
+		],
+		"thermostat": [
+			"Thermostat",
+			"Thermostat"
+		],
+		"timing_chain": [
+			"Chaîne de distribution",
+			"Chaîne de distribution"
+		],
+		"cam_sprockets": [
+			"Pignons d’arbres à cames",
+			"Pignons d’arbres à cames"
+		],
+		"crank_sprocket": [
+			"Pignon de vilebrequin",
+			"Pignon de vilebrequin"
+		],
+		"chain_tensioner": [
+			"Tendeur de chaîne de distribution",
+			"Tendeur de chaîne de distribution"
+		],
+		"chain_guide": [
+			"Guide de chaîne de distribution (patin)",
+			"Guide de chaîne"
+		],
+		"camshafts": [
+			"Arbres à cames (cames)",
+			"Arbres à cames"
+		],
+		"cam_caps": [
+			"Chapeaux d’arbres à cames",
+			"Chapeaux d’arbres à cames"
+		],
+		"head_gasket": [
+			"Joint de culasse",
+			"Joint de culasse"
+		],
+		"oil_pump": [
+			"Pompe à huile",
+			"Pompe à huile"
+		],
+		"oil_pickup": [
+			"Crépine d’huile (tube d’aspiration et crépine)",
+			"Crépine d’huile"
+		],
+		"head_bolts": [
+			"Vis de culasse (goujons de culasse)",
+			"Vis de culasse"
+		],
+		"spark_plugs": [
+			"Bougies d’allumage",
+			"Bougies"
+		],
+		"tappets": [
+			"Poussoirs (poussoirs à coupelle)",
+			"Poussoirs"
+		],
+		"retainers": [
+			"Coupelles de ressorts de soupape",
+			"Coupelles de ressorts"
+		],
+		"valve_springs": [
+			"Ressorts de soupape",
+			"Ressorts de soupape"
+		],
+		"intake_valves": [
+			"Soupapes d’admission",
+			"Soupapes d’admission"
+		],
+		"exhaust_valves": [
+			"Soupapes d’échappement",
+			"Soupapes d’échappement"
+		],
+		"pistons": [
+			"Pistons",
+			"Pistons"
+		],
+		"piston_rings": [
+			"Segments de piston (segments)",
+			"Segments"
+		],
+		"piston_pins": [
+			"Axes de piston",
+			"Axes de piston"
+		],
+		"rods": [
+			"Bielles",
+			"Bielles"
+		],
+		"rod_bearings": [
+			"Coussinets de bielle (demi-coussinets de tête de bielle)",
+			"Coussinets de bielle"
+		],
+		"crankshaft": [
+			"Vilebrequin",
+			"Vilebrequin"
+		],
+		"main_bearings": [
+			"Paliers de vilebrequin (coussinets de ligne d’arbre)",
+			"Paliers de vilebrequin"
+		],
+		"main_caps": [
+			"Chapeaux de paliers (chapeaux de vilebrequin)",
+			"Chapeaux de paliers"
+		]
+	},
+	"regions": {
+		"bottom": "Bas moteur",
+		"top": "Haut moteur",
+		"air": "Air et carburant",
+		"exhaust": "Échappement",
+		"electrical": "Allumage et électricité",
+		"lube": "Lubrification",
+		"cooling": "Refroidissement",
+		"belt": "Courroie d’accessoires"
+	},
+	"subs": {
+		"b_block": "Bloc et vilebrequin",
+		"b_pistons": "Pistons et bielles",
+		"t_head": "Culasse et caches",
+		"t_valves": "Cames et soupapes",
+		"t_timing": "Distribution",
+		"air_all": "Air et carburant",
+		"exhaust_all": "Échappement",
+		"e_ignition": "Allumage",
+		"e_power": "Démarrage et charge",
+		"e_sensors": "Capteurs",
+		"lube_all": "Lubrification",
+		"cooling_all": "Refroidissement",
+		"belt_all": "Courroie d’accessoires"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Ferme hermétiquement le dessus de la culasse pour que l’huile projetée sur les arbres à cames reste à l’intérieur. Un joint en caoutchouc court tout autour de son bord.",
+			"where": "Le couvercle tout en haut du moteur ; les bobines d’allumage et le bouchon de remplissage d’huile sont posés dessus.",
+			"fails": "Son joint durcit avec l’âge et laisse couler de l’huile le long du moteur : l’une des fuites d’huile les plus courantes, et peu chère à réparer."
+		},
+		"oil_cap": {
+			"does": "Ferme l’orifice par lequel on verse l’huile neuve.",
+			"where": "Sur le dessus du couvre-culasse, généralement marqué d’un symbole de burette d’huile ou de la viscosité de l’huile.",
+			"fails": "Mal serré ou absent, il laisse l’huile gicler sur le moteur. Un dépôt boueux d’aspect mayonnaise dessous peut signaler beaucoup de petits trajets, ou du liquide de refroidissement qui passe dans l’huile."
+		},
+		"ignition_coils": {
+			"does": "Élèvent les 12 volts de la batterie aux dizaines de milliers de volts dont une étincelle a besoin. Ici, chaque bougie a sa propre bobine posée directement dessus (bobine crayon).",
+			"where": "Une rangée de quatre sur le couvre-culasse, chacune avec son connecteur électrique.",
+			"fails": "Une bobine défaillante laisse un cylindre sans allumage : un raté d’allumage. Le moteur tremble, perd de la puissance et le voyant moteur clignote."
+		},
+		"head": {
+			"does": "Ferme le haut des cylindres et forme le plafond de chaque chambre de combustion. Elle porte les soupapes, les arbres à cames et les bougies, avec des conduits pour l’air qui entre, les gaz d’échappement qui sortent, le liquide de refroidissement et l’huile.",
+			"where": "La grosse pièce en fonte d’aluminium entre le bloc-cylindres et le couvre-culasse.",
+			"fails": "Une surchauffe peut la voiler ou la fissurer, et une culasse voilée peut faire claquer le joint de culasse."
+		},
+		"block": {
+			"does": "Le corps principal du moteur. Ses quatre cylindres guident les pistons, le vilebrequin tourne dans des paliers le long de sa partie basse, et le liquide de refroidissement circule dans des conduits autour des cylindres.",
+			"where": "La plus grosse pièce de fonderie, au centre de tout ; presque toutes les autres pièces y sont boulonnées.",
+			"fails": "Il tombe rarement en panne. Une forte surchauffe, ou un liquide de refroidissement qui gèle, peut le fissurer ; des parois de cylindres usées font consommer de l’huile au moteur."
+		},
+		"oil_pan": {
+			"does": "Contient la réserve d’huile du moteur (ici, de quatre à cinq litres) et ferme le moteur par le bas.",
+			"where": "Le bac sous le bloc-cylindres : la partie la plus basse du moteur.",
+			"fails": "Il est placé bas, donc une bordure de trottoir ou un débris sur la route peut le cabosser ; son joint et le bouchon de vidange sont des points de fuite fréquents."
+		},
+		"drain_plug": {
+			"does": "Dévissé à chaque vidange pour laisser s’écouler l’huile usagée.",
+			"where": "Une seule vis, en bas sur le côté de la partie profonde du carter d’huile.",
+			"fails": "Un serrage excessif foire le filetage du carter ; réutiliser l’ancienne rondelle d’étanchéité peut provoquer un goutte-à-goutte."
+		},
+		"throttle_body": {
+			"does": "Un boîtier avec un volet (le papillon) qui règle la quantité d’air aspirée par le moteur. Appuyer sur l’accélérateur l’ouvre ; plus d’air, avec le carburant qui va avec, donne plus de puissance.",
+			"where": "À l’entrée du collecteur d’admission, là où arrive la conduite venant du filtre à air.",
+			"fails": "De la calamine s’accumule autour du papillon : un ralenti irrégulier ou instable. Un nettoyage suffit généralement."
+		},
+		"intake_manifold": {
+			"does": "Répartit l’air entrant à parts égales entre les quatre cylindres : un réservoir (le plénum) d’où part un tube (une pipe) vers les conduits d’admission de chaque cylindre.",
+			"where": "L’ensemble de quatre tubes courbes du côté admission de la culasse.",
+			"fails": "Un joint qui fuit ou un collecteur fissuré laisse entrer de l’air que le calculateur n’a pas mesuré (une prise d’air) : ralenti irrégulier et un code défaut de mélange pauvre."
+		},
+		"fuel_rail": {
+			"does": "Un tube qui garde l’essence sous pression et alimente les quatre injecteurs.",
+			"where": "Le tube droit qui passe au-dessus des injecteurs.",
+			"fails": "Tombe rarement en panne elle-même ; des joints d’injecteurs qui fuient à leur jonction avec la rampe donnent une odeur d’essence, ce qui est un risque d’incendie."
+		},
+		"injectors": {
+			"does": "Des buses à commande électrique qui pulvérisent un fin brouillard d’essence dans l’air juste avant les soupapes d’admission, chacune s’ouvrant pendant quelques millièmes de seconde. Ce moteur injecte dans les conduits d’admission ; beaucoup de moteurs plus récents injectent directement dans le cylindre (injection directe).",
+			"where": "Un par cylindre, entre la rampe d’injection et le collecteur d’admission.",
+			"fails": "Des injecteurs encrassés ou qui fuient provoquent des ratés d’allumage, un fonctionnement irrégulier et une surconsommation de carburant."
+		},
+		"exhaust_manifold": {
+			"does": "Recueille les gaz brûlés des quatre conduits d’échappement et les conduit dans un seul tuyau.",
+			"where": "Les quatre tuyaux du côté échappement de la culasse : l’une des pièces les plus chaudes à l’extérieur du moteur.",
+			"fails": "Les cycles de chauffe le fissurent ou font lâcher son joint : un tic-tac plus fort quand le moteur est froid."
+		},
+		"cat": {
+			"does": "Dépollue les gaz d’échappement. À l’intérieur, un nid d’abeilles en céramique recouvert de platine, de palladium et de rhodium transforme le monoxyde de carbone, le carburant imbrûlé et les oxydes d’azote en dioxyde de carbone, en eau et en azote.",
+			"where": "Le boîtier sur l’échappement, juste après le collecteur.",
+			"fails": "Se bouche ou cesse de fonctionner après des ratés d’allumage ou une consommation d’huile : perte de puissance, odeur d’œuf pourri, échec au contrôle antipollution. Des voleurs le dérobent aussi pour ses métaux précieux."
+		},
+		"o2_sensor": {
+			"does": "Mesure l’oxygène restant dans les gaz d’échappement pour que le calculateur moteur maintienne le bon mélange air-carburant.",
+			"where": "Vissée dans l’échappement juste avant le pot catalytique ; la plupart des voitures en ont une seconde après lui, non représentée ici.",
+			"fails": "Une sonde lente ou morte fait monter la consommation et allume le voyant moteur."
+		},
+		"crank_pulley": {
+			"does": "Boulonnée à l’extrémité avant du vilebrequin, elle entraîne la courroie. Une bague en caoutchouc à l’intérieur amortit les vibrations de torsion du vilebrequin : d’où son autre nom, « damper ».",
+			"where": "La grande poulie en bas de l’avant du moteur.",
+			"fails": "Le caoutchouc se craquelle avec l’âge et la bague extérieure glisse ou se décentre : courroie qui siffle, vibrations, repères de calage qui ne s’alignent plus."
+		},
+		"belt": {
+			"does": "Une seule longue courroie striée qui transmet la rotation du vilebrequin à l’alternateur, à la pompe à eau et au compresseur de clim.",
+			"where": "Elle fait le tour des poulies à l’avant du moteur.",
+			"fails": "Se craquelle et siffle avec l’âge. Si elle casse, la batterie ne se recharge plus et (ici) la pompe à eau s’arrête, si bien que le moteur surchauffe en quelques minutes."
+		},
+		"belt_tensioner": {
+			"does": "Un bras à ressort muni d’une poulie qui appuie sur la courroie pour la garder tendue à mesure qu’elle s’allonge et s’use.",
+			"where": "Une poulie lisse sur un bras à ressort, qui appuie sur le dos de la courroie.",
+			"fails": "Un ressort affaibli laisse la courroie patiner et siffler ; un roulement de poulie usé chuinte ou ronfle."
+		},
+		"idler_pulley": {
+			"does": "Une poulie folle qui guide le trajet de la courroie et stabilise une longue portion de celle-ci.",
+			"where": "Une petite poulie lisse qui touche le dos de la courroie sur son brin supérieur.",
+			"fails": "Son roulement s’assèche et chuinte ou ronfle."
+		},
+		"alternator": {
+			"does": "Une génératrice entraînée par la courroie. Elle alimente tout l’équipement électrique quand le moteur tourne et recharge la batterie.",
+			"where": "Le tambour en aluminium à l’avant, côté admission, avec une bande de bobinages en cuivre autour de son milieu.",
+			"fails": "Voyant de batterie allumé, éclairage qui faiblit, puis batterie à plat."
+		},
+		"ac_compressor": {
+			"does": "Fait circuler le fluide frigorigène dans le circuit de climatisation. Un embrayage électromagnétique dans sa poulie ne s’enclenche que lorsqu’il faut refroidir.",
+			"where": "En bas à l’avant du moteur, sous l’alternateur, avec deux raccords de tuyaux de fluide frigorigène.",
+			"fails": "Plus d’air froid ; un compresseur grippé peut déchiqueter la courroie."
+		},
+		"water_pump": {
+			"does": "Pousse le liquide de refroidissement à travers le bloc et la culasse, puis vers le radiateur. Une turbine à l’intérieur est entraînée par la courroie.",
+			"where": "À l’avant du moteur, côté échappement, derrière sa poulie, avec un embout de durite.",
+			"fails": "Son joint d’arbre fuit (du liquide de refroidissement goutte à l’avant) ou son roulement grogne. Si elle s’arrête, le moteur surchauffe."
+		},
+		"thermostat_housing": {
+			"does": "La sortie du liquide de refroidissement de la culasse vers la durite du radiateur ; le thermostat se trouve à l’intérieur.",
+			"where": "Un petit coude en aluminium avec un embout de durite, ici à l’arrière de la culasse.",
+			"fails": "Son joint lâche, ou un boîtier en plastique se fissure, et le liquide de refroidissement fuit."
+		},
+		"thermostat": {
+			"does": "Une soupape actionnée par une pastille de cire. Elle reste fermée à froid pour que le moteur chauffe vite ; vers 90 °C, la cire fond et se dilate, poussant la soupape pour l’ouvrir afin que le liquide de refroidissement aille vers le radiateur.",
+			"where": "À l’intérieur du boîtier de thermostat.",
+			"fails": "Bloqué fermé : le moteur surchauffe. Bloqué ouvert : le moteur ne monte jamais bien en température et le chauffage souffle de l’air tiède."
+		},
+		"coolant_sensor": {
+			"does": "Indique au calculateur moteur et à la jauge du tableau de bord la température du liquide de refroidissement. Un moteur froid reçoit un supplément de carburant.",
+			"where": "Vissée dans le boîtier de thermostat.",
+			"fails": "Des valeurs fausses causent des démarrages difficiles, une forte consommation ou un ventilateur de refroidissement qui ne se déclenche jamais."
+		},
+		"starter": {
+			"does": "Un puissant moteur électrique qui fait tourner le moteur pour le démarrer. Son solénoïde pousse un petit pignon dans la couronne dentée du volant moteur et met le moteur électrique en marche.",
+			"where": "En bas côté admission, à l’arrière du bloc-cylindres, à côté du volant moteur ; le petit cylindre dessus est le solénoïde.",
+			"fails": "Un clic mais le moteur ne tourne pas, ou il tourne lentement même avec une batterie en bon état."
+		},
+		"flywheel": {
+			"does": "Une lourde roue en acier à l’arrière du vilebrequin. Son inertie entraîne le moteur en douceur d’un temps moteur au suivant. Le démarreur le fait tourner par la couronne dentée de sa jante, et l’embrayage appuie contre sa face.",
+			"where": "Le grand disque denté à l’arrière du moteur.",
+			"fails": "Sa surface de friction se glace ou se fissure avec l’usure de l’embrayage ; des dents de couronne abîmées font grincer le démarreur."
+		},
+		"oil_filter": {
+			"does": "Retient les poussières et les particules métalliques pendant que la pompe à huile fait passer toute l’huile à travers lui.",
+			"where": "La cartouche vissée côté admission du bloc-cylindres.",
+			"fails": "Remplacé à chaque vidange. Un filtre colmaté ouvre son clapet de dérivation et laisse passer de l’huile sale."
+		},
+		"dipstick": {
+			"does": "Une tige métallique graduée qui descend jusque dans le carter d’huile, pour vérifier le niveau d’huile.",
+			"where": "La poignée en anneau (souvent jaune) au sommet d’un tube fin.",
+			"fails": "Si elle n’est pas enfoncée à fond, des vapeurs d’huile s’échappent ; un niveau qui ne cesse de baisser signifie que le moteur brûle ou perd de l’huile."
+		},
+		"oil_pressure_switch": {
+			"does": "Allume le voyant rouge de pression d’huile (la burette) si la pression d’huile devient trop basse.",
+			"where": "Vissé dans le bloc-cylindres, près du filtre à huile.",
+			"fails": "Un manocontact défaillant fuit ou donne une fausse alerte. Une vraie alerte signifie qu’il faut couper le moteur immédiatement."
+		},
+		"crank_sensor": {
+			"does": "Lit la position exacte et la vitesse du vilebrequin, pour que le calculateur moteur sache quand déclencher chaque étincelle et chaque injecteur.",
+			"where": "Côté admission du bloc-cylindres, près du volant moteur.",
+			"fails": "Le moteur cale ou ne démarre pas : c’est l’un des rares capteurs sans lesquels un moteur ne peut pas tourner."
+		},
+		"knock_sensor": {
+			"does": "Un capteur semblable à un micro, boulonné au bloc. Il entend le cliquetis (du carburant qui explose au lieu de brûler progressivement) pour que le calculateur moteur puisse retarder l’étincelle.",
+			"where": "Côté admission du bloc-cylindres, entre les deux cylindres du milieu.",
+			"fails": "Le calculateur retarde l’étincelle par sécurité : moins de puissance, plus de consommation."
+		},
+		"cam_sensor": {
+			"does": "Lit la position de l’arbre à cames, ce qui indique au calculateur moteur dans quel temps se trouve chaque cylindre.",
+			"where": "Sur le couvre-culasse, au-dessus de l’extrémité arrière de l’arbre à cames d’échappement.",
+			"fails": "Démarrage lent, fonctionnement irrégulier, un code défaut."
+		},
+		"timing_cover": {
+			"does": "Enferme la chaîne de distribution et garde son huile à l’intérieur. La bague d’étanchéité autour de l’extrémité avant du vilebrequin y est logée.",
+			"where": "Le haut carter en aluminium à l’avant du moteur, derrière la courroie.",
+			"fails": "Son joint ou la bague d’étanchéité du vilebrequin fuit, et l’huile coule le long de l’avant du moteur."
+		},
+		"timing_chain": {
+			"does": "Relie le vilebrequin aux deux arbres à cames pour qu’ils restent exactement synchronisés : les arbres à cames font un tour pour deux tours du vilebrequin. Beaucoup de moteurs utilisent à la place une courroie crantée en caoutchouc.",
+			"where": "Derrière le carter de distribution, faisant le tour de trois pignons.",
+			"fails": "S’allonge avec l’usure et fait un bruit de ferraille au démarrage à froid. Si elle saute des dents ou casse, les soupapes s’ouvrent au mauvais moment et peuvent heurter les pistons."
+		},
+		"cam_sprockets": {
+			"does": "Les roues dentées à l’extrémité avant des arbres à cames, que la chaîne fait tourner. Chacune a deux fois plus de dents que le pignon de vilebrequin, donc les arbres à cames tournent à mi-vitesse.",
+			"where": "Les deux grands pignons en haut de la chaîne.",
+			"fails": "Des dents usées, en forme de crochet, font sauter la chaîne."
+		},
+		"crank_sprocket": {
+			"does": "La petite roue dentée à l’extrémité avant du vilebrequin qui entraîne la chaîne de distribution.",
+			"where": "En bas de la chaîne, deux fois plus petit que les pignons d’arbres à cames.",
+			"fails": "S’use en même temps que la chaîne ; on les remplace ensemble, en kit."
+		},
+		"chain_tensioner": {
+			"does": "Rattrape le mou de la chaîne : un piston, poussé par un ressort et par la pression d’huile, plaque un bras pivotant contre le brin mou de la chaîne.",
+			"where": "Le bras courbe le long du brin de chaîne côté échappement, et le petit corps qui pousse dessus.",
+			"fails": "Un tendeur affaibli laisse la chaîne battre : un bruit de ferraille au démarrage, avant que la pression d’huile ne monte."
+		},
+		"chain_guide": {
+			"does": "Un rail fixe à face en plastique glissante qui stabilise le brin tendu de la chaîne.",
+			"where": "Le long du brin de chaîne côté admission, en face du tendeur.",
+			"fails": "La face en plastique s’use jusqu’à être percée ou se désagrège, et les morceaux finissent dans le carter d’huile."
+		},
+		"camshafts": {
+			"does": "Des arbres portant des cames en forme d’œuf. Quand un arbre à cames tourne, chaque came pousse une soupape pour l’ouvrir, puis la laisse se refermer. Deux arbres à cames au sommet de la culasse font de ce moteur un « double arbre à cames en tête » (DACT).",
+			"where": "Couchés sur le dessus de la culasse, sous le couvre-culasse ; l’un commande les soupapes d’admission, l’autre les soupapes d’échappement.",
+			"fails": "Sans assez d’huile, les cames s’usent : les soupapes s’ouvrent moins, et le moteur fait un tic-tac et perd de la puissance."
+		},
+		"intake_cam": {
+			"does": "Ses huit cames ouvrent les soupapes d’admission et laissent entrer l’air et le carburant dans chaque cylindre pendant que son piston descend.",
+			"where": "L’arbre à cames du côté du collecteur d’admission de la culasse.",
+			"fails": "Sans assez d’huile, les cames s’usent : les soupapes s’ouvrent moins, et le moteur fait un tic-tac et perd de la puissance."
+		},
+		"exhaust_cam": {
+			"does": "Ses huit cames ouvrent les soupapes d’échappement et laissent sortir les gaz brûlés pendant que chaque piston remonte.",
+			"where": "L’arbre à cames du côté du collecteur d’échappement de la culasse.",
+			"fails": "Sans assez d’huile, les cames s’usent : les soupapes s’ouvrent moins, et le moteur fait un tic-tac et perd de la puissance."
+		},
+		"cam_caps": {
+			"does": "Maintiennent chaque arbre à cames serré dans ses paliers de la culasse.",
+			"where": "La rangée de petites arches boulonnées sur chaque arbre à cames.",
+			"fails": "Chacun doit retourner à sa propre place, serré dans l’ordre ; un chapeau interverti ou trop serré peut gripper ou casser un arbre à cames."
+		},
+		"head_gasket": {
+			"does": "Assure l’étanchéité entre le bloc et la culasse : garde les gaz de combustion dans les cylindres, et le liquide de refroidissement et l’huile dans leurs propres conduits.",
+			"where": "La fine plaque entre le bloc et la culasse, avec un anneau en acier autour de chaque cylindre.",
+			"fails": "Un joint « claqué » laisse les gaz, le liquide de refroidissement et l’huile se mélanger : fumée blanche à l’échappement, perte de liquide de refroidissement, huile laiteuse, surchauffe."
+		},
+		"oil_pump": {
+			"does": "Entraînée par l’extrémité avant du vilebrequin, elle aspire l’huile du carter et la refoule sous pression, à travers le filtre, vers chaque palier.",
+			"where": "Autour de l’extrémité avant du vilebrequin, derrière la chaîne de distribution.",
+			"fails": "Pression d’huile basse. Sans huile, les paliers peuvent être détruits en quelques secondes."
+		},
+		"oil_pickup": {
+			"does": "La paille de la pompe à huile : un tube qui descend jusqu’au fond du carter, avec une crépine grillagée qui arrête les gros débris.",
+			"where": "À l’intérieur du carter d’huile.",
+			"fails": "Des boues peuvent boucher la crépine et priver la pompe d’huile."
+		},
+		"head_bolts": {
+			"does": "Dix longues vis qui plaquent la culasse sur le joint et le bloc, chacune avec une force de plusieurs tonnes.",
+			"where": "Elles traversent la culasse de haut en bas, entre les arbres à cames.",
+			"fails": "Elles s’allongent au serrage, donc beaucoup ne servent qu’une fois ; un serrage inégal peut voiler la culasse."
+		},
+		"spark_plugs": {
+			"does": "Produisent l’étincelle qui enflamme le mélange air-carburant : la haute tension de la bobine franchit le petit écartement à la pointe de la bougie, dans la chambre de combustion.",
+			"where": "Une par cylindre, vissée au centre du plafond de la chambre de combustion, au fond d’un puits profond.",
+			"fails": "Des bougies usées ou encrassées provoquent des ratés d’allumage et des démarrages difficiles. Leur couleur montre comment le moteur brûle."
+		},
+		"tappets": {
+			"does": "Des godets placés entre une came et l’extrémité d’une soupape : la came pousse le poussoir, le poussoir pousse la soupape.",
+			"where": "Ils coulissent dans des alésages de la culasse, un au-dessus de chaque soupape.",
+			"fails": "L’usure crée un jeu entre la came et le poussoir : le moteur fait un tic-tac."
+		},
+		"retainers": {
+			"does": "Une petite coupelle bloquée en haut de la queue de soupape, qui retient l’extrémité supérieure du ressort, pour que le ressort puisse refermer la soupape en la tirant.",
+			"where": "Au sommet de chaque ressort de soupape.",
+			"fails": "Si l’une d’elles lâche, la soupape tombe dans le cylindre et détruit le moteur."
+		},
+		"valve_springs": {
+			"does": "Referment d’un coup chaque soupape dès que la came est passée.",
+			"where": "Enroulés autour de chaque queue de soupape, sous son poussoir.",
+			"fails": "Un ressort affaibli ou cassé laisse la soupape s’affoler (se fermer en retard) à haut régime : un raté d’allumage, et la soupape peut heurter le piston."
+		},
+		"intake_valves": {
+			"does": "S’ouvrent pour laisser entrer l’air et le carburant dans le cylindre, puis le ferment hermétiquement pour la compression et la combustion. C’est la paire la plus grande, car aspirer les gaz est plus difficile que les expulser.",
+			"where": "Deux par cylindre, du côté admission de chaque chambre de combustion.",
+			"fails": "De la calamine sur la soupape ou sur son siège l’empêche d’être étanche : perte de compression."
+		},
+		"exhaust_valves": {
+			"does": "S’ouvrent pour laisser sortir les gaz brûlés. C’est la paire la plus petite, et elles chauffent au rouge, c’est pourquoi elles sont en acier réfractaire.",
+			"where": "Deux par cylindre, du côté échappement de chaque chambre de combustion.",
+			"fails": "Une soupape « brûlée » n’est plus étanche : un cylindre mort, avec une compression faible."
+		},
+		"pistons": {
+			"does": "Coulissent de haut en bas dans les cylindres. Les gaz de combustion poussent chacun vers le bas avec une force de plusieurs tonnes : cette poussée est la puissance du moteur.",
+			"where": "Les pièces en aluminium à l’intérieur des cylindres ; les cavités de leur tête laissent de la place aux soupapes.",
+			"fails": "Une surchauffe ou le cliquetis peuvent les fissurer ou les faire fondre. Des pistons usés cognent à froid (« claquement de piston »)."
+		},
+		"piston_rings": {
+			"does": "Des anneaux élastiques fendus logés dans des gorges autour du piston. Les deux du haut assurent l’étanchéité aux gaz au-dessus du piston ; celui du bas racle l’huile sur la paroi du cylindre.",
+			"where": "Trois segments près du haut de chaque piston.",
+			"fails": "Des segments usés laissent passer les gaz (perte de compression) et brûler de l’huile (fumée bleue)."
+		},
+		"comp_rings": {
+			"does": "Les deux segments du haut : ils retiennent les gaz de combustion au-dessus du piston et évacuent la chaleur du piston vers la paroi du cylindre.",
+			"where": "Les deux segments étroits les plus proches du haut de chaque piston.",
+			"fails": "Des segments usés laissent les gaz passer dans le carter : perte de compression et de puissance."
+		},
+		"oil_rings": {
+			"does": "Le segment du bas : il racle l’excès d’huile sur la paroi du cylindre et le renvoie au carter par des trous dans le piston, derrière lui.",
+			"where": "Le segment le plus large et le plus bas de chaque piston.",
+			"fails": "Usé ou collé, il laisse l’huile monter dans la chambre de combustion, où elle brûle : fumée bleue et niveau d’huile qui baisse."
+		},
+		"piston_pins": {
+			"does": "Un axe creux en acier qui articule le piston sur le haut de sa bielle.",
+			"where": "En travers de chaque piston, dans des trous de ses flancs juste sous les segments.",
+			"fails": "L’usure produit un léger cognement double."
+		},
+		"rods": {
+			"does": "Relient chaque piston au vilebrequin, transformant le mouvement de va-et-vient du piston en rotation du vilebrequin.",
+			"where": "Sous chaque piston : le pied de bielle tient l’axe de piston, et la tête de bielle, coupée en deux avec un chapeau boulonné, entoure un maneton.",
+			"fails": "« Sortir une bielle » : une bielle casse ou son coussinet lâche, et la bielle peut percer le bloc."
+		},
+		"rod_caps": {
+			"does": "La moitié inférieure de la tête de bielle, boulonnée autour du maneton.",
+			"where": "Sous chaque maneton, tenu par deux vis.",
+			"fails": "Chaque chapeau est usiné avec sa propre bielle et doit être remonté sur elle, dans le même sens, sinon le coussinet peut lâcher."
+		},
+		"rod_bearings": {
+			"does": "De minces demi-coquilles en métal tendre entre la bielle et le maneton. Quand le moteur tourne, le maneton flotte sur un film d’huile sous pression et ne les touche pas.",
+			"where": "Par moitiés, à l’intérieur de la tête de chaque bielle.",
+			"fails": "Sans assez d’huile, ils s’usent et cognent (« cognement de bielle »), puis tournent dans la bielle et détruisent le maneton."
+		},
+		"crankshaft": {
+			"does": "Transforme le mouvement de va-et-vient des pistons en rotation. Chaque bielle pousse sur un maneton excentré (une manivelle) ; des contrepoids placés à l’opposé l’équilibrent.",
+			"where": "Le long du bas du bloc-cylindres, dans cinq paliers de vilebrequin. Son extrémité avant porte le pignon de distribution et la poulie de courroie, son extrémité arrière le volant moteur.",
+			"fails": "Sans assez d’huile, ses portées s’usent et se rayent ; rarement, il se fissure."
+		},
+		"main_bearings": {
+			"does": "Des demi-coquilles en métal antifriction tendre dans lesquelles tourne le vilebrequin, flottant sur de l’huile sous pression.",
+			"where": "Cinq paires : les moitiés supérieures dans le bloc, les moitiés inférieures dans les chapeaux de paliers.",
+			"fails": "Des paliers usés provoquent une pression d’huile basse et un cognement sourd en charge."
+		},
+		"main_caps": {
+			"does": "Cinq arches en fonte boulonnées par en dessous dans le bloc, qui maintiennent le vilebrequin dans ses paliers.",
+			"where": "Sous le vilebrequin, cachés par le carter d’huile.",
+			"fails": "Chacun est usiné en place avec le bloc et doit retourner à la même position, dans le même sens, sinon le vilebrequin se bloque."
+		}
+	}
+}

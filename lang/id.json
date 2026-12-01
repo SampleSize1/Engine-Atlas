@@ -1,0 +1,918 @@
+{
+	"ui": {
+		"canvas_aria": "Mesin mobil 3D. Seret untuk memutar, gulir atau cubit untuk zoom, klik satu komponen untuk memilihnya.",
+		"rail_aria": "Sistem mesin",
+		"loading_name": "Mesin",
+		"sub": "Pelajari setiap komponen mesin",
+		"review_hint": "Klik komponen mana saja untuk melihat namanya.",
+		"voice_title": "Perintah suara (V), hanya bahasa Inggris. Sebut satu sistem atau tampilan, misalnya “cooling”, “take it apart”, “run the engine”, atau “whole engine”.",
+		"explode": "Bongkar",
+		"explode_aria": "Seberapa jauh mesin dibongkar",
+		"ex_0": "Terpasang",
+		"ex_1": "Tutup lepas",
+		"ex_2": "Kepala lepas",
+		"ex_3": "Bongkar total",
+		"ex_0_title": "Seluruh mesin, seperti terpasang di mobil",
+		"ex_1_title": "Tutup, manifold, dan komponen yang dibaut diangkat",
+		"ex_2_title": "Kepala silinder dan rantai timing juga dilepas dari blok",
+		"ex_3_title": "Setiap komponen terpisah: piston dikeluarkan, poros engkol diturunkan, katup dicabut dari kepala silinder",
+		"look_front": "Depan",
+		"look_rear": "Belakang",
+		"look_intake": "Isap",
+		"look_exhaust": "Buang",
+		"look_bottom": "Bawah",
+		"look_front_title": "Bagian depan mesin: sabuk dan, di balik tutupnya, rantai timing",
+		"look_rear_title": "Bagian belakang: ujung roda gila",
+		"look_intake_title": "Sisi isap: throttle body, manifold isap, dan injektor",
+		"look_exhaust_title": "Sisi buang: manifold buang dan konverter katalitik",
+		"run_speed": "Kecepatan",
+		"run_slow": "Lambat",
+		"run_medium": "Sedang",
+		"run_fast": "Cepat",
+		"run_btn": "Jalankan mesin",
+		"run_stop": "Berhenti",
+		"run_title": "Jalankan mesin dalam gerak lambat dan lihat empat langkahnya (G). Rumah-rumah mesin berubah jadi kaca supaya komponen yang bergerak terlihat.",
+		"run_study_only": "Mesin berjalan di mode Jelajahi. Pindah ke Jelajahi untuk melihatnya.",
+		"run_eyebrow": "Berjalan · siklus empat langkah",
+		"run_name": "Isap · Kompresi · Usaha · Buang",
+		"run_meta": "Urutan pengapian 1–3–4–2 · poros engkol berputar dua kali per siklus, noken as sekali · G atau Esc untuk berhenti",
+		"stroke_intake": "Isap",
+		"stroke_compression": "Kompresi",
+		"stroke_power": "Usaha",
+		"stroke_exhaust": "Buang",
+		"stroke_intake_text": "piston turun dan katup isap yang terbuka memasukkan kabut udara dan bensin (biru).",
+		"stroke_compression_text": "keempat katup tertutup; piston naik dan memampatkan campuran hingga sepersepuluh volumenya (ungu).",
+		"stroke_power_text": "percikan busi menyalakannya; gas yang terbakar mendorong piston turun (oranye). Hanya langkah ini yang menghasilkan tenaga.",
+		"stroke_exhaust_text": "katup buang terbuka dan piston yang naik mendorong gas sisa pembakaran keluar (abu-abu). Lalu semuanya mulai lagi.",
+		"xray_title": "Tembus pandang semuanya dan klik komponen di baliknya (X)",
+		"peel_title": "Klik satu komponen untuk menyembunyikannya dan melihat apa yang ada di baliknya. Shift-klik juga sama.",
+		"reset_title": "Bingkai ulang mesin, atau komponen yang sedang ditampilkan (R)",
+		"view_hint_narrow": "Zoom menampilkan satu sistem; kuis tetap berjalan. Bongkar membuka mesin. Sinar-X memungkinkanmu mengetuk komponen menembus apa pun di depannya.",
+		"bones": "Komponen",
+		"set_names": "44 utama",
+		"set_all": "Semua 61",
+		"set_hint_names": "44 komponen yang pernah didengar setiap pengemudi, dari tutup klep sampai poros engkol. Salah satu dari satu set sudah dihitung: klik piston mana saja untuk “Piston”.",
+		"set_hint_all": "Semua 61 komponen, sampai bantalan, tutup setang piston, pemandu rantai, dan sensor.",
+		"find_bone": "Cari komponen",
+		"search_ph": "mis. piston, alternator, noken as",
+		"credit": "Model 3D: dibuat dengan kode untuk alat ini, {cc}. Dibuat oleh @samplesize_1.",
+		"what_all": "Pindah ke semua 61",
+		"what_names": "Pindah ke 44 utama",
+		"thats_the_reveal": "Itu {name}. Klik komponen yang menyala.",
+		"show_hidden": {
+			"other": "Tampilkan {n} komponen tersembunyi"
+		},
+		"zoom_key_title": "Tombol {k}. Menampilkan sistem ini dengan jelas dan memudarkan sisanya.",
+		"not_in_quiz": "{area}: sistem itu tidak termasuk dalam kuis ini.",
+		"zoom_electrical": "Kelistrikan",
+		"zoom_bottom": "Bawah",
+		"zoom_top": "Atas",
+		"zoom_air": "Udara & BBM",
+		"zoom_exhaust": "Gas buang",
+		"zoom_lube": "Pelumasan",
+		"zoom_cooling": "Pendinginan",
+		"zoom_belt": "Sabuk",
+		"voice_listening": "Mendengarkan… sebut “cooling”, “bottom end”, “take it apart”, “run the engine”, “whole engine”",
+		"study_meta": "{i} dari {n} · ← → untuk berpindah (mesin terbuka saat kamu masuk lebih dalam), klik komponen mana saja, Esc untuk menghapus pilihan",
+		"peek_meta": "Tidak ada di set ini: ubah Komponen ke semua 61 agar ditanyakan · ← → kembali ke daftar",
+		"no_bones": "Tidak ada komponen di pilihan ini",
+		"reveal_eyebrow": "Ini dia. Klik komponen yang menyala",
+		"rail_title": "Pelajari satu sistem setiap kali",
+		"whole_body": "Mesin",
+		"hint_study": "Telusuri komponen dengan tombol panah, dari luar ke dalam: mesin terbongkar saat kamu masuk lebih dalam. Klik komponen mana saja untuk melihat namanya, atau tekan Jalankan mesin untuk melihatnya bekerja. Tanpa skor.",
+		"hint_practice": "Temukan setiap komponen. Yang salah muncul lagi beberapa soal kemudian sampai kamu benar. Mesin terbuka sejauh yang dibutuhkan tiap komponen; pakai Bongkar atau Sinar-X untuk menjangkau sisanya.",
+		"hint_test": "Setiap komponen sekali, dengan waktu, tanpa bantuan. Skor terbaikmu disimpan di browser ini.",
+		"hints_hint_on": "Nama disertai nama umum lainnya dan petunjuk, seperti “Karter oli (bak oli)” atau “Puli poros engkol (peredam getaran)”.",
+		"hints_hint_off": "Hanya nama, seperti “Karter oli” dan “Puli poros engkol”.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> sebelumnya / berikutnya · <kbd>G</kbd> jalankan mesin",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> zoom ke satu sistem · <kbd>[</kbd> <kbd>]</kbd> bongkar / pasang · <kbd>Esc</kbd> hapus pilihan, lalu zoom keluar · <kbd>V</kbd> suara · <kbd>H</kbd> petunjuk · <kbd>X</kbd> sinar-X · <kbd>C</kbd> tampilan bersih · <kbd>R</kbd> atur ulang tampilan",
+		"toast_hints_off": "Petunjuk mati: hanya nama",
+		"peel_on": "Mode sembunyi aktif: mengeklik komponen akan menyembunyikannya.",
+		"note_does": "Fungsi:",
+		"note_where": "Letak:",
+		"note_fails": "Kalau rusak:"
+	},
+	"units": {
+		"valve_cover": [
+			"Tutup klep (tutup kepala silinder)",
+			"Tutup klep"
+		],
+		"oil_cap": [
+			"Tutup pengisian oli (tempat oli dituang)",
+			"Tutup pengisian oli"
+		],
+		"ignition_coils": [
+			"Koil pengapian (koil)",
+			"Koil pengapian"
+		],
+		"oil_pan": [
+			"Karter oli (bak oli)",
+			"Karter oli"
+		],
+		"drain_plug": [
+			"Baut pembuangan oli (baut tap oli)",
+			"Baut pembuangan oli"
+		],
+		"throttle_body": [
+			"Throttle body (katup udara yang digerakkan pedal gas)",
+			"Throttle body"
+		],
+		"intake_manifold": [
+			"Manifold isap (intake manifold)",
+			"Manifold isap"
+		],
+		"fuel_rail": [
+			"Rel bahan bakar (menyalurkan bensin ke injektor)",
+			"Rel bahan bakar"
+		],
+		"injectors": [
+			"Injektor (injektor bahan bakar)",
+			"Injektor"
+		],
+		"exhaust_manifold": [
+			"Manifold buang (header)",
+			"Manifold buang"
+		],
+		"cat": [
+			"Konverter katalitik (katalis)",
+			"Konverter katalitik"
+		],
+		"o2_sensor": [
+			"Sensor oksigen (sensor O2, sensor lambda)",
+			"Sensor oksigen"
+		],
+		"crank_pulley": [
+			"Puli poros engkol (peredam getaran)",
+			"Puli poros engkol"
+		],
+		"belt": [
+			"Sabuk penggerak (fan belt, V-belt)",
+			"Sabuk penggerak"
+		],
+		"belt_tensioner": [
+			"Tensioner sabuk (menjaga sabuk tetap kencang)",
+			"Tensioner sabuk"
+		],
+		"idler_pulley": [
+			"Puli idler (mengarahkan sabuk)",
+			"Puli idler"
+		],
+		"alternator": [
+			"Alternator (menghasilkan listrik)",
+			"Alternator"
+		],
+		"ac_compressor": [
+			"Kompresor AC (pompa AC)",
+			"Kompresor AC"
+		],
+		"water_pump": [
+			"Pompa air (pompa cairan pendingin)",
+			"Pompa air"
+		],
+		"thermostat_housing": [
+			"Rumah termostat (saluran keluar cairan pendingin)",
+			"Rumah termostat"
+		],
+		"coolant_sensor": [
+			"Sensor suhu cairan pendingin",
+			"Sensor suhu cairan pendingin"
+		],
+		"starter": [
+			"Motor starter (dinamo starter)",
+			"Motor starter"
+		],
+		"flywheel": [
+			"Roda gila (flywheel)",
+			"Roda gila"
+		],
+		"oil_filter": [
+			"Filter oli",
+			"Filter oli"
+		],
+		"dipstick": [
+			"Tongkat ukur oli (dipstick)",
+			"Tongkat ukur oli"
+		],
+		"oil_pressure_switch": [
+			"Sakelar tekanan oli (sensor tekanan oli)",
+			"Sakelar tekanan oli"
+		],
+		"crank_sensor": [
+			"Sensor posisi poros engkol (sensor kruk as)",
+			"Sensor posisi poros engkol"
+		],
+		"knock_sensor": [
+			"Sensor ketukan (mendengar knocking)",
+			"Sensor ketukan"
+		],
+		"cam_sensor": [
+			"Sensor posisi noken as (sensor cam)",
+			"Sensor posisi noken as"
+		],
+		"timing_cover": [
+			"Tutup timing (tutup depan)",
+			"Tutup timing"
+		],
+		"head": [
+			"Kepala silinder (cylinder head)",
+			"Kepala silinder"
+		],
+		"block": [
+			"Blok silinder (blok mesin)",
+			"Blok silinder"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Rantai timing",
+			"Rantai timing"
+		],
+		"cam_sprockets": [
+			"Gir noken as (sprocket noken as)",
+			"Gir noken as"
+		],
+		"crank_sprocket": [
+			"Gir poros engkol (sprocket kruk as)",
+			"Gir poros engkol"
+		],
+		"chain_tensioner": [
+			"Tensioner rantai timing",
+			"Tensioner rantai timing"
+		],
+		"chain_guide": [
+			"Pemandu rantai timing",
+			"Pemandu rantai timing"
+		],
+		"intake_cam": [
+			"Noken as isap (membuka katup isap)",
+			"Noken as isap"
+		],
+		"exhaust_cam": [
+			"Noken as buang (membuka katup buang)",
+			"Noken as buang"
+		],
+		"cam_caps": [
+			"Tutup bantalan noken as (cam cap)",
+			"Tutup bantalan noken as"
+		],
+		"head_gasket": [
+			"Gasket kepala silinder",
+			"Gasket kepala silinder"
+		],
+		"oil_pump": [
+			"Pompa oli",
+			"Pompa oli"
+		],
+		"oil_pickup": [
+			"Pipa isap oli (mulut isap dan saringan)",
+			"Pipa isap oli"
+		],
+		"head_bolts": [
+			"Baut kepala silinder",
+			"Baut kepala silinder"
+		],
+		"spark_plugs": [
+			"Busi",
+			"Busi"
+		],
+		"tappets": [
+			"Tappet (lifter mangkuk, cam follower)",
+			"Tappet"
+		],
+		"retainers": [
+			"Retainer pegas katup",
+			"Retainer pegas katup"
+		],
+		"valve_springs": [
+			"Pegas katup",
+			"Pegas katup"
+		],
+		"intake_valves": [
+			"Katup isap (klep in)",
+			"Katup isap"
+		],
+		"exhaust_valves": [
+			"Katup buang",
+			"Katup buang"
+		],
+		"pistons": [
+			"Piston",
+			"Piston"
+		],
+		"comp_rings": [
+			"Ring kompresi (dua ring piston teratas)",
+			"Ring kompresi"
+		],
+		"oil_rings": [
+			"Ring oli (ring piston paling bawah)",
+			"Ring oli"
+		],
+		"piston_pins": [
+			"Pin piston (pen piston)",
+			"Pin piston"
+		],
+		"rods": [
+			"Setang piston (connecting rod)",
+			"Setang piston"
+		],
+		"rod_caps": [
+			"Tutup setang piston (tutup big-end)",
+			"Tutup setang piston"
+		],
+		"rod_bearings": [
+			"Bantalan setang piston (metal jalan)",
+			"Bantalan setang piston"
+		],
+		"crankshaft": [
+			"Poros engkol (kruk as)",
+			"Poros engkol"
+		],
+		"main_bearings": [
+			"Bantalan utama (metal duduk)",
+			"Bantalan utama"
+		],
+		"main_caps": [
+			"Tutup bantalan utama (main cap)",
+			"Tutup bantalan utama"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Tutup klep (tutup kepala silinder)",
+			"Tutup klep"
+		],
+		"oil_cap": [
+			"Tutup pengisian oli (tempat oli dituang)",
+			"Tutup pengisian oli"
+		],
+		"ignition_coils": [
+			"Koil pengapian (koil)",
+			"Koil pengapian"
+		],
+		"oil_pan": [
+			"Karter oli (bak oli)",
+			"Karter oli"
+		],
+		"drain_plug": [
+			"Baut pembuangan oli (baut tap oli)",
+			"Baut pembuangan oli"
+		],
+		"throttle_body": [
+			"Throttle body (katup udara yang digerakkan pedal gas)",
+			"Throttle body"
+		],
+		"intake_manifold": [
+			"Manifold isap (intake manifold)",
+			"Manifold isap"
+		],
+		"fuel_rail": [
+			"Rel bahan bakar (menyalurkan bensin ke injektor)",
+			"Rel bahan bakar"
+		],
+		"injectors": [
+			"Injektor (injektor bahan bakar)",
+			"Injektor"
+		],
+		"exhaust_manifold": [
+			"Manifold buang (header)",
+			"Manifold buang"
+		],
+		"cat": [
+			"Konverter katalitik (katalis)",
+			"Konverter katalitik"
+		],
+		"o2_sensor": [
+			"Sensor oksigen (sensor O2, sensor lambda)",
+			"Sensor oksigen"
+		],
+		"crank_pulley": [
+			"Puli poros engkol (peredam getaran)",
+			"Puli poros engkol"
+		],
+		"belt": [
+			"Sabuk penggerak (fan belt, V-belt)",
+			"Sabuk penggerak"
+		],
+		"belt_tensioner": [
+			"Tensioner sabuk (menjaga sabuk tetap kencang)",
+			"Tensioner sabuk"
+		],
+		"idler_pulley": [
+			"Puli idler (mengarahkan sabuk)",
+			"Puli idler"
+		],
+		"alternator": [
+			"Alternator (menghasilkan listrik)",
+			"Alternator"
+		],
+		"ac_compressor": [
+			"Kompresor AC (pompa AC)",
+			"Kompresor AC"
+		],
+		"water_pump": [
+			"Pompa air (pompa cairan pendingin)",
+			"Pompa air"
+		],
+		"thermostat_housing": [
+			"Rumah termostat (saluran keluar cairan pendingin)",
+			"Rumah termostat"
+		],
+		"coolant_sensor": [
+			"Sensor suhu cairan pendingin",
+			"Sensor suhu cairan pendingin"
+		],
+		"starter": [
+			"Motor starter (dinamo starter)",
+			"Motor starter"
+		],
+		"flywheel": [
+			"Roda gila (flywheel)",
+			"Roda gila"
+		],
+		"oil_filter": [
+			"Filter oli",
+			"Filter oli"
+		],
+		"dipstick": [
+			"Tongkat ukur oli (dipstick)",
+			"Tongkat ukur oli"
+		],
+		"oil_pressure_switch": [
+			"Sakelar tekanan oli (sensor tekanan oli)",
+			"Sakelar tekanan oli"
+		],
+		"crank_sensor": [
+			"Sensor posisi poros engkol (sensor kruk as)",
+			"Sensor posisi poros engkol"
+		],
+		"knock_sensor": [
+			"Sensor ketukan (mendengar knocking)",
+			"Sensor ketukan"
+		],
+		"cam_sensor": [
+			"Sensor posisi noken as (sensor cam)",
+			"Sensor posisi noken as"
+		],
+		"timing_cover": [
+			"Tutup timing (tutup depan)",
+			"Tutup timing"
+		],
+		"head": [
+			"Kepala silinder (cylinder head)",
+			"Kepala silinder"
+		],
+		"block": [
+			"Blok silinder (blok mesin)",
+			"Blok silinder"
+		],
+		"thermostat": [
+			"Termostat",
+			"Termostat"
+		],
+		"timing_chain": [
+			"Rantai timing",
+			"Rantai timing"
+		],
+		"cam_sprockets": [
+			"Gir noken as (sprocket noken as)",
+			"Gir noken as"
+		],
+		"crank_sprocket": [
+			"Gir poros engkol (sprocket kruk as)",
+			"Gir poros engkol"
+		],
+		"chain_tensioner": [
+			"Tensioner rantai timing",
+			"Tensioner rantai timing"
+		],
+		"chain_guide": [
+			"Pemandu rantai timing",
+			"Pemandu rantai timing"
+		],
+		"camshafts": [
+			"Noken as (camshaft)",
+			"Noken as"
+		],
+		"cam_caps": [
+			"Tutup bantalan noken as (cam cap)",
+			"Tutup bantalan noken as"
+		],
+		"head_gasket": [
+			"Gasket kepala silinder",
+			"Gasket kepala silinder"
+		],
+		"oil_pump": [
+			"Pompa oli",
+			"Pompa oli"
+		],
+		"oil_pickup": [
+			"Pipa isap oli (mulut isap dan saringan)",
+			"Pipa isap oli"
+		],
+		"head_bolts": [
+			"Baut kepala silinder",
+			"Baut kepala silinder"
+		],
+		"spark_plugs": [
+			"Busi",
+			"Busi"
+		],
+		"tappets": [
+			"Tappet (lifter mangkuk, cam follower)",
+			"Tappet"
+		],
+		"retainers": [
+			"Retainer pegas katup",
+			"Retainer pegas katup"
+		],
+		"valve_springs": [
+			"Pegas katup",
+			"Pegas katup"
+		],
+		"intake_valves": [
+			"Katup isap (klep in)",
+			"Katup isap"
+		],
+		"exhaust_valves": [
+			"Katup buang",
+			"Katup buang"
+		],
+		"pistons": [
+			"Piston",
+			"Piston"
+		],
+		"piston_rings": [
+			"Ring piston",
+			"Ring piston"
+		],
+		"piston_pins": [
+			"Pin piston (pen piston)",
+			"Pin piston"
+		],
+		"rods": [
+			"Setang piston (connecting rod)",
+			"Setang piston"
+		],
+		"rod_bearings": [
+			"Bantalan setang piston (metal jalan)",
+			"Bantalan setang piston"
+		],
+		"crankshaft": [
+			"Poros engkol (kruk as)",
+			"Poros engkol"
+		],
+		"main_bearings": [
+			"Bantalan utama (metal duduk)",
+			"Bantalan utama"
+		],
+		"main_caps": [
+			"Tutup bantalan utama (main cap)",
+			"Tutup bantalan utama"
+		]
+	},
+	"regions": {
+		"bottom": "Mesin bagian bawah",
+		"top": "Mesin bagian atas",
+		"air": "Udara dan bahan bakar",
+		"exhaust": "Gas buang",
+		"electrical": "Pengapian dan kelistrikan",
+		"lube": "Pelumasan",
+		"cooling": "Pendinginan",
+		"belt": "Penggerak sabuk"
+	},
+	"subs": {
+		"b_block": "Blok dan poros engkol",
+		"b_pistons": "Piston dan setang",
+		"t_head": "Kepala dan tutup",
+		"t_valves": "Noken as dan katup",
+		"t_timing": "Penggerak timing",
+		"air_all": "Udara dan bahan bakar",
+		"exhaust_all": "Gas buang",
+		"e_ignition": "Pengapian",
+		"e_power": "Starter dan pengisian",
+		"e_sensors": "Sensor",
+		"lube_all": "Pelumasan",
+		"cooling_all": "Pendinginan",
+		"belt_all": "Penggerak sabuk"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Menutup rapat bagian atas kepala silinder agar oli yang terciprat ke noken as tetap di dalam. Gasket karet mengelilingi tepinya.",
+			"where": "Tutup di bagian paling atas mesin; koil pengapian dan tutup pengisian oli terpasang di atasnya.",
+			"fails": "Gasketnya mengeras seiring usia dan membocorkan oli ke sisi mesin: salah satu kebocoran oli yang paling umum, dan murah diperbaiki."
+		},
+		"oil_cap": {
+			"does": "Menutup lubang tempat oli baru dituang.",
+			"where": "Di atas tutup klep, biasanya ditandai simbol kaleng oli atau kode kekentalan oli.",
+			"fails": "Jika longgar atau tidak terpasang, oli menyembur ke seluruh mesin. Endapan seperti mayones di bawahnya bisa berarti mobil sering dipakai untuk perjalanan pendek, atau cairan pendingin masuk ke oli."
+		},
+		"ignition_coils": {
+			"does": "Menaikkan tegangan 12 volt dari aki menjadi puluhan ribu volt yang dibutuhkan percikan api. Di mesin ini, setiap busi punya koilnya sendiri yang terpasang tepat di atasnya (coil-on-plug).",
+			"where": "Deretan empat koil di atas tutup klep, masing-masing dengan konektor listrik.",
+			"fails": "Koil yang rusak membuat satu silinder tidak melakukan pembakaran: misfire. Mesin bergetar, kehilangan tenaga, dan lampu check engine berkedip."
+		},
+		"head": {
+			"does": "Menutup bagian atas silinder dan membentuk atap setiap ruang bakar. Menjadi tempat katup, noken as, dan busi, dengan saluran untuk udara masuk, gas buang keluar, cairan pendingin, dan oli.",
+			"where": "Coran aluminium besar di antara blok dan tutup klep.",
+			"fails": "Overheat bisa membuatnya melengkung atau retak, dan kepala silinder yang melengkung bisa membuat gasket kepala silinder jebol."
+		},
+		"block": {
+			"does": "Badan utama mesin. Keempat silindernya memandu piston, poros engkol berputar dalam bantalan di sepanjang bagian bawahnya, dan cairan pendingin mengalir melalui saluran di sekeliling silinder.",
+			"where": "Coran terbesar, di tengah-tengah semuanya; hampir setiap komponen lain dibaut padanya.",
+			"fails": "Jarang rusak. Overheat parah, atau cairan pendingin yang membeku, bisa membuatnya retak; dinding silinder yang aus membuat mesin membakar oli."
+		},
+		"oil_pan": {
+			"does": "Menampung persediaan oli mesin (empat sampai lima liter di mesin ini) dan menutup bagian bawah mesin.",
+			"where": "Bak di bawah blok: bagian terendah mesin.",
+			"fails": "Letaknya rendah, jadi trotoar atau benda di jalan bisa membuatnya penyok; gasket dan baut pembuangannya adalah titik bocor yang umum."
+		},
+		"drain_plug": {
+			"does": "Dibuka setiap ganti oli agar oli lama mengalir keluar.",
+			"where": "Satu baut, rendah di sisi bagian karter oli yang paling dalam.",
+			"fails": "Mengencangkannya terlalu keras merusak ulir karter; memakai ulang ring perapat yang lama bisa membuat oli menetes."
+		},
+		"throttle_body": {
+			"does": "Rumah berisi daun katup (katup kupu-kupu) yang mengatur berapa banyak udara yang diisap mesin. Menginjak pedal gas membukanya; lebih banyak udara, dengan bahan bakar yang sepadan, berarti lebih banyak tenaga.",
+			"where": "Di mulut manifold isap, tempat saluran dari filter udara tersambung.",
+			"fails": "Kerak karbon menumpuk di sekitar daun katup: idle kasar atau tidak stabil. Membersihkannya biasanya mengatasi masalah ini."
+		},
+		"intake_manifold": {
+			"does": "Membagi udara yang masuk secara merata ke keempat silinder: satu tangki (plenum) dengan satu pipa (runner) ke lubang isap setiap silinder.",
+			"where": "Rangkaian empat pipa melengkung di sisi isap kepala silinder.",
+			"fails": "Gasket yang bocor atau manifold yang retak memasukkan udara yang belum diukur komputer (kebocoran vakum): idle kasar dan kode kerusakan campuran miskin."
+		},
+		"fuel_rail": {
+			"does": "Pipa yang menampung bensin bertekanan dan memasok keempat injektor.",
+			"where": "Pipa lurus yang melintang di atas injektor.",
+			"fails": "Jarang rusak sendiri; seal injektor yang bocor di sambungannya dengan rel menimbulkan bau bensin, dan itu berisiko kebakaran."
+		},
+		"injectors": {
+			"does": "Nosel yang dibuka secara elektrik untuk menyemprotkan kabut bensin halus ke udara tepat sebelum katup isap, masing-masing membuka selama beberapa perseribu detik. Mesin ini menyemprot ke lubang isap; banyak mesin yang lebih baru menyemprot langsung ke dalam silinder (injeksi langsung).",
+			"where": "Satu per silinder, di antara rel bahan bakar dan manifold isap.",
+			"fails": "Injektor yang tersumbat atau bocor menyebabkan misfire, mesin berjalan kasar, dan bahan bakar boros."
+		},
+		"exhaust_manifold": {
+			"does": "Mengumpulkan gas sisa pembakaran dari keempat lubang buang dan menyalurkannya ke satu pipa.",
+			"where": "Empat pipa di sisi buang kepala silinder: salah satu bagian terpanas di luar mesin.",
+			"fails": "Siklus panas-dingin membuatnya retak atau membuat gasketnya bocor: bunyi tik-tik yang paling keras saat mesin dingin."
+		},
+		"cat": {
+			"does": "Membersihkan gas buang. Di dalamnya, sarang lebah keramik berlapis platina, paladium, dan rodium mengubah karbon monoksida, bahan bakar yang tidak terbakar, dan nitrogen oksida menjadi karbon dioksida, air, dan nitrogen.",
+			"where": "Tabung di saluran buang tepat setelah manifold.",
+			"fails": "Tersumbat atau berhenti bekerja setelah misfire atau pembakaran oli: tenaga hilang, bau telur busuk, gagal uji emisi. Pencuri juga mencurinya demi logam mulianya."
+		},
+		"o2_sensor": {
+			"does": "Mengukur sisa oksigen dalam gas buang agar komputer mesin bisa menjaga campuran udara-bahan bakar tetap tepat.",
+			"where": "Dipasang dengan ulir di saluran buang tepat sebelum konverter katalitik; kebanyakan mobil punya sensor kedua setelahnya, yang tidak ditampilkan di sini.",
+			"fails": "Sensor yang lamban atau mati membuat bahan bakar lebih boros dan menyalakan lampu check engine."
+		},
+		"crank_pulley": {
+			"does": "Dibaut ke ujung depan poros engkol, puli ini menggerakkan sabuk. Cincin karet di dalamnya meredam getaran puntir poros engkol: karena itulah nama lainnya, “harmonic balancer”.",
+			"where": "Puli besar di bagian bawah depan mesin.",
+			"fails": "Karetnya retak seiring usia dan cincin luarnya bergeser atau goyang: sabuk berdecit, getaran, dan tanda timing yang tidak lagi segaris."
+		},
+		"belt": {
+			"does": "Satu sabuk panjang beralur yang meneruskan putaran poros engkol ke alternator, pompa air, dan kompresor AC.",
+			"where": "Melingkari puli-puli di bagian depan mesin.",
+			"fails": "Retak dan berdecit seiring usia. Jika putus, aki berhenti diisi dan (di mesin ini) pompa air berhenti, sehingga mesin overheat dalam hitungan menit."
+		},
+		"belt_tensioner": {
+			"does": "Lengan berpegas dengan puli yang menekan sabuk agar tetap kencang saat sabuk memanjang dan aus.",
+			"where": "Puli polos pada lengan berpegas, menekan bagian belakang sabuk.",
+			"fails": "Pegas yang lemah membuat sabuk selip dan berdecit; bantalan puli yang aus berdengung atau bergemuruh."
+		},
+		"idler_pulley": {
+			"does": "Puli yang berputar bebas untuk mengarahkan sabuk dan menstabilkan bentangan sabuk yang panjang.",
+			"where": "Puli polos kecil yang menyentuh bagian belakang sabuk di bentangan atasnya.",
+			"fails": "Bantalannya kering lalu berdengung atau bergemuruh."
+		},
+		"alternator": {
+			"does": "Generator yang diputar oleh sabuk. Alternator memasok listrik ke semua perangkat kelistrikan selama mesin hidup dan mengisi ulang aki.",
+			"where": "Tabung aluminium di bagian depan, di sisi isap, dengan pita lilitan tembaga melingkari bagian tengahnya.",
+			"fails": "Lampu peringatan aki menyala, lampu-lampu meredup, lalu aki mati."
+		},
+		"ac_compressor": {
+			"does": "Memompa refrigeran berkeliling di sistem AC. Kopling elektromagnetik di pulinya hanya terhubung saat pendinginan dibutuhkan.",
+			"where": "Di bagian bawah depan mesin, di bawah alternator, dengan dua sambungan pipa refrigeran.",
+			"fails": "Tidak ada udara dingin; kompresor yang macet bisa mencabik sabuk."
+		},
+		"water_pump": {
+			"does": "Mendorong cairan pendingin melalui blok dan kepala silinder lalu keluar ke radiator. Impeler di dalamnya diputar oleh sabuk.",
+			"where": "Di bagian depan mesin, di sisi buang, di balik puli sabuknya, dengan leher selang.",
+			"fails": "Seal porosnya bocor (cairan pendingin menetes di bagian depan) atau bantalannya menggeram. Jika pompa berhenti, mesin overheat."
+		},
+		"thermostat_housing": {
+			"does": "Jalan keluar cairan pendingin dari kepala silinder ke selang radiator; termostat ada di dalamnya.",
+			"where": "Siku aluminium kecil dengan leher selang, di mesin ini di bagian belakang kepala silinder.",
+			"fails": "Gasketnya rusak, atau rumah dari plastik retak, dan cairan pendingin bocor keluar."
+		},
+		"thermostat": {
+			"does": "Katup yang digerakkan butiran lilin. Saat dingin katup tetap tertutup agar mesin cepat panas; pada sekitar 90 °C lilinnya meleleh dan memuai, mendorong katup terbuka sehingga cairan pendingin mengalir ke radiator.",
+			"where": "Di dalam rumah termostat.",
+			"fails": "Macet tertutup: mesin overheat. Macet terbuka: mesin tidak pernah panas sebagaimana mestinya dan pemanas kabin hanya mengembuskan udara sejuk."
+		},
+		"coolant_sensor": {
+			"does": "Memberi tahu komputer mesin dan pengukur suhu di dasbor seberapa panas cairan pendingin. Mesin yang dingin diberi bahan bakar ekstra.",
+			"where": "Dipasang dengan ulir di rumah termostat.",
+			"fails": "Pembacaan yang salah menyebabkan mesin susah hidup, bahan bakar boros, atau kipas pendingin yang tidak pernah menyala."
+		},
+		"starter": {
+			"does": "Motor listrik bertenaga besar yang memutar mesin untuk menghidupkannya. Solenoidnya mendorong gigi kecil ke ring gear roda gila dan menyalakan motor.",
+			"where": "Di bagian bawah sisi isap, di ujung belakang blok, di samping roda gila; tabung kecil di atasnya adalah solenoid.",
+			"fails": "Terdengar bunyi klik tetapi mesin tidak berputar, atau mesin berputar pelan meskipun akinya bagus."
+		},
+		"flywheel": {
+			"does": "Roda baja berat di ujung belakang poros engkol. Momentumnya membawa mesin berputar mulus di antara langkah usaha. Motor starter memutarnya lewat ring gear di tepinya, dan kopling menekan permukaannya.",
+			"where": "Piringan besar bergigi di bagian belakang mesin.",
+			"fails": "Permukaan geseknya menjadi licin mengilap atau retak seiring keausan kopling; gigi ring gear yang rusak membuat motor starter berbunyi menggerus."
+		},
+		"oil_filter": {
+			"does": "Menangkap pasir halus dan partikel logam saat pompa oli mendorong seluruh oli melewatinya.",
+			"where": "Tabung yang dipasang dengan ulir di sisi isap blok.",
+			"fails": "Diganti setiap ganti oli. Filter yang tersumbat membuka katup bypass-nya dan membiarkan oli kotor lewat."
+		},
+		"dipstick": {
+			"does": "Bilah logam bertanda yang menjulur ke dalam karter oli, untuk memeriksa level oli.",
+			"where": "Gagang berbentuk lingkaran (sering berwarna kuning) di ujung atas pipa kecil.",
+			"fails": "Jika tidak didorong masuk sepenuhnya, kabut oli keluar; level yang terus turun berarti mesin membakar atau membocorkan oli."
+		},
+		"oil_pressure_switch": {
+			"does": "Menyalakan lampu peringatan merah bergambar kaleng oli jika tekanan oli turun terlalu rendah.",
+			"where": "Dipasang dengan ulir di blok, dekat filter oli.",
+			"fails": "Sakelar yang rusak membocorkan oli atau memberi peringatan palsu. Peringatan yang sebenarnya berarti mesin harus segera dimatikan."
+		},
+		"crank_sensor": {
+			"does": "Membaca posisi dan kecepatan poros engkol secara tepat, agar komputer mesin tahu kapan memicu setiap percikan api dan setiap injektor.",
+			"where": "Di sisi isap blok, dekat roda gila.",
+			"fails": "Mesin mati mendadak atau tidak mau hidup: ini salah satu dari sedikit sensor yang mutlak dibutuhkan mesin untuk berjalan."
+		},
+		"knock_sensor": {
+			"does": "Sensor mirip mikrofon yang dibaut ke blok. Sensor ini mendengar knocking (bahan bakar meledak alih-alih terbakar dengan mulus) agar komputer mesin bisa memundurkan waktu pengapian.",
+			"where": "Di sisi isap blok, di antara dua silinder tengah.",
+			"fails": "Komputer memundurkan waktu pengapian demi keamanan: tenaga berkurang, bahan bakar lebih boros."
+		},
+		"cam_sensor": {
+			"does": "Membaca posisi noken as, yang memberi tahu komputer mesin langkah apa yang sedang dijalani setiap silinder.",
+			"where": "Di tutup klep, di atas ujung belakang noken as buang.",
+			"fails": "Mesin lambat hidup, berjalan kasar, kode kerusakan."
+		},
+		"timing_cover": {
+			"does": "Menyelubungi rantai timing dan menjaga olinya tetap di dalam. Seal di sekeliling ujung depan poros engkol terpasang padanya.",
+			"where": "Tutup aluminium tinggi di bagian depan mesin, di balik sabuk.",
+			"fails": "Gasketnya atau seal poros engkol membocorkan oli yang mengalir turun di bagian depan mesin."
+		},
+		"timing_chain": {
+			"does": "Menghubungkan poros engkol dengan kedua noken as agar putarannya tetap persis selaras: noken as berputar sekali untuk setiap dua putaran poros engkol. Banyak mesin memakai sabuk karet bergigi sebagai gantinya.",
+			"where": "Di balik tutup timing, melingkari tiga gir.",
+			"fails": "Memanjang karena aus dan berderak saat mesin dihidupkan dalam keadaan dingin. Jika melompati gigi atau putus, katup membuka pada waktu yang salah dan bisa menghantam piston."
+		},
+		"cam_sprockets": {
+			"does": "Roda bergigi di ujung depan noken as yang diputar oleh rantai. Masing-masing punya gigi dua kali lebih banyak daripada gir poros engkol, sehingga noken as berputar dengan setengah kecepatan.",
+			"where": "Dua gir besar di bagian atas rantai.",
+			"fails": "Gigi yang aus dan bengkok seperti kait membuat rantai melompat."
+		},
+		"crank_sprocket": {
+			"does": "Roda bergigi kecil di ujung depan poros engkol yang menggerakkan rantai timing.",
+			"where": "Di bagian bawah rantai, ukurannya setengah dari gir noken as.",
+			"fails": "Aus bersama rantai; diganti satu set."
+		},
+		"chain_tensioner": {
+			"does": "Mengambil kekenduran rantai: sebuah plunger, yang didorong pegas dan tekanan oli, menekan lengan berporos ke sisi rantai yang kendur.",
+			"where": "Lengan melengkung di sepanjang bentangan rantai sisi buang, dan badan kecil yang mendorongnya.",
+			"fails": "Tensioner yang lemah membuat rantai mengepak: bunyi berderak saat mesin baru dihidupkan, sebelum tekanan oli terbentuk."
+		},
+		"chain_guide": {
+			"does": "Rel tetap dengan permukaan plastik yang licin, yang menstabilkan bentangan rantai yang tegang.",
+			"where": "Di sepanjang bentangan rantai sisi isap, berseberangan dengan tensioner.",
+			"fails": "Permukaan plastiknya aus sampai tembus atau hancur, dan pecahannya berakhir di karter oli."
+		},
+		"camshafts": {
+			"does": "Poros dengan tonjolan berbentuk telur. Saat noken as berputar, setiap tonjolan mendorong katup hingga terbuka lalu membiarkannya menutup lagi. Dua noken as di atas kepala silinder menjadikan mesin ini mesin “double overhead cam” (DOHC).",
+			"where": "Terbaring di sepanjang bagian atas kepala silinder di bawah tutup klep; satu menggerakkan katup isap, satu lagi katup buang.",
+			"fails": "Tanpa oli yang cukup, tonjolannya aus: katup membuka lebih sedikit, mesin berbunyi tik-tik, dan tenaganya berkurang."
+		},
+		"intake_cam": {
+			"does": "Delapan tonjolannya membuka katup isap, memasukkan udara dan bahan bakar ke setiap silinder saat pistonnya turun.",
+			"where": "Noken as di sisi manifold isap pada kepala silinder.",
+			"fails": "Tanpa oli yang cukup, tonjolannya aus: katup membuka lebih sedikit, mesin berbunyi tik-tik, dan tenaganya berkurang."
+		},
+		"exhaust_cam": {
+			"does": "Delapan tonjolannya membuka katup buang, mengeluarkan gas sisa pembakaran saat setiap piston naik.",
+			"where": "Noken as di sisi manifold buang pada kepala silinder.",
+			"fails": "Tanpa oli yang cukup, tonjolannya aus: katup membuka lebih sedikit, mesin berbunyi tik-tik, dan tenaganya berkurang."
+		},
+		"cam_caps": {
+			"does": "Menjepit setiap noken as ke dalam bantalannya di kepala silinder.",
+			"where": "Deretan lengkungan kecil yang dibaut di atas setiap noken as.",
+			"fails": "Masing-masing harus dipasang kembali di tempatnya sendiri dan dikencangkan secara berurutan; tutup yang tertukar atau terlalu kencang bisa membuat noken as macet atau patah."
+		},
+		"head_gasket": {
+			"does": "Merapatkan sambungan antara blok dan kepala silinder: menjaga gas yang terbakar tetap di dalam silinder, serta cairan pendingin dan oli di salurannya masing-masing.",
+			"where": "Lembaran tipis di antara blok dan kepala silinder, dengan cincin baja di sekeliling setiap silinder.",
+			"fails": "Gasket yang “jebol” membuat gas, cairan pendingin, dan oli bercampur: asap putih dari knalpot, cairan pendingin berkurang, oli seperti susu, overheat."
+		},
+		"oil_pump": {
+			"does": "Digerakkan oleh ujung depan poros engkol, pompa ini mengisap oli dari karter dan mendorongnya dengan tekanan melalui filter ke setiap bantalan.",
+			"where": "Di sekeliling ujung depan poros engkol, di balik rantai timing.",
+			"fails": "Tekanan oli rendah. Tanpa oli, bantalan bisa rusak dalam hitungan detik."
+		},
+		"oil_pickup": {
+			"does": "Sedotan minum pompa oli: pipa yang menjulur sampai dasar karter, dengan saringan kasa untuk menahan kotoran besar.",
+			"where": "Di dalam karter oli.",
+			"fails": "Endapan bisa menyumbat saringan dan membuat pompa kekurangan oli."
+		},
+		"head_bolts": {
+			"does": "Sepuluh baut panjang yang menjepit kepala silinder ke gasket dan blok, masing-masing dengan gaya beberapa ton.",
+			"where": "Menembus kepala silinder ke bawah, di antara noken as.",
+			"fails": "Baut ini memanjang saat dikencangkan, jadi banyak yang hanya sekali pakai; pengencangan yang tidak merata bisa membuat kepala silinder melengkung."
+		},
+		"spark_plugs": {
+			"does": "Menghasilkan percikan api yang menyalakan campuran udara-bahan bakar: tegangan tinggi dari koil melompati celah kecil di ujung busi, di dalam ruang bakar.",
+			"where": "Satu per silinder, dipasang dengan ulir di tengah atap ruang bakar, di dasar lubang yang dalam.",
+			"fails": "Busi yang aus atau kotor menyebabkan misfire dan mesin susah hidup. Warnanya menunjukkan bagaimana mesin melakukan pembakaran."
+		},
+		"tappets": {
+			"does": "Mangkuk yang duduk di antara tonjolan noken as dan ujung katup: tonjolan mendorong tappet, tappet mendorong katup.",
+			"where": "Meluncur di dalam lubang di kepala silinder, satu di atas setiap katup.",
+			"fails": "Keausan membuka celah antara tonjolan noken as dan tappet: mesin berbunyi tik-tik."
+		},
+		"retainers": {
+			"does": "Tutup kecil yang terkunci di ujung atas batang katup dan menahan ujung atas pegas, sehingga pegas bisa menarik katup hingga tertutup.",
+			"where": "Di atas setiap pegas katup.",
+			"fails": "Jika satu terlepas, katup jatuh ke dalam silinder dan menghancurkan mesin."
+		},
+		"valve_springs": {
+			"does": "Menutup kembali setiap katup dengan cepat begitu tonjolan noken as lewat.",
+			"where": "Melilit setiap batang katup, di bawah tappet-nya.",
+			"fails": "Pegas yang lemah atau patah membuat katup mengambang (menutup terlambat) pada putaran mesin tinggi: misfire, dan katup bisa menghantam piston."
+		},
+		"intake_valves": {
+			"does": "Membuka untuk memasukkan udara dan bahan bakar ke silinder, lalu menutupnya rapat untuk kompresi dan pembakaran. Katup isap adalah pasangan yang lebih besar, karena menarik gas masuk lebih sulit daripada mendorongnya keluar.",
+			"where": "Dua per silinder, di sisi isap setiap ruang bakar.",
+			"fails": "Kerak karbon pada katup atau dudukannya membuat katup tidak rapat: kompresi hilang."
+		},
+		"exhaust_valves": {
+			"does": "Membuka untuk mengeluarkan gas sisa pembakaran. Katup buang adalah pasangan yang lebih kecil, dan suhunya mencapai merah membara, jadi dibuat dari baja tahan panas.",
+			"where": "Dua per silinder, di sisi buang setiap ruang bakar.",
+			"fails": "Katup yang “terbakar” tidak lagi rapat: silinder mati dengan kompresi rendah."
+		},
+		"pistons": {
+			"does": "Meluncur naik turun di dalam silinder. Gas yang terbakar mendorong setiap piston ke bawah dengan gaya beberapa ton: dorongan itulah tenaga mesin.",
+			"where": "Komponen aluminium di dalam silinder; cekungan di permukaan atasnya memberi ruang bagi katup.",
+			"fails": "Overheat atau knocking bisa membuatnya retak atau meleleh. Piston yang aus berderak saat mesin dingin (“piston slap”)."
+		},
+		"piston_rings": {
+			"does": "Ring terbelah yang lentur di dalam alur di sekeliling piston. Dua yang teratas merapatkan gas di atas piston; yang paling bawah mengikis oli dari dinding silinder.",
+			"where": "Tiga ring di dekat bagian atas setiap piston.",
+			"fails": "Ring yang aus membuat gas lolos (kompresi hilang) dan oli ikut terbakar (asap biru)."
+		},
+		"comp_rings": {
+			"does": "Dua ring teratas: merapatkan gas yang terbakar di atas piston dan menyalurkan panas piston ke dinding silinder.",
+			"where": "Dua ring sempit yang paling dekat dengan bagian atas setiap piston.",
+			"fails": "Ring yang aus membuat gas lolos ke ruang engkol: kompresi dan tenaga hilang."
+		},
+		"oil_rings": {
+			"does": "Ring paling bawah: mengikis kelebihan oli dari dinding silinder dan mengembalikannya ke karter lewat lubang-lubang di piston di belakangnya.",
+			"where": "Ring terlebar dan terbawah pada setiap piston.",
+			"fails": "Jika aus atau macet, oli naik ke ruang bakar dan ikut terbakar: asap biru dan level oli yang terus turun."
+		},
+		"piston_pins": {
+			"does": "Pin baja berongga yang mengengselkan piston ke ujung atas setang pistonnya.",
+			"where": "Melintang di setiap piston, menembus lubang di kedua sisinya tepat di bawah ring.",
+			"fails": "Keausan menimbulkan ketukan ganda yang ringan."
+		},
+		"rods": {
+			"does": "Menghubungkan setiap piston ke poros engkol, mengubah gerak naik-turun piston menjadi putaran poros engkol.",
+			"where": "Di bawah setiap piston: ujung kecilnya memegang pin piston, dan ujung besarnya, yang terbelah dengan tutup berbaut, melingkari pena engkol.",
+			"fails": "“Setang piston jebol”: setang patah atau bantalannya rusak, dan setang bisa menembus blok."
+		},
+		"rod_caps": {
+			"does": "Separuh bawah ujung besar setang piston, dibaut di sekeliling pena engkol.",
+			"where": "Di bawah setiap pena engkol, ditahan dua baut.",
+			"fails": "Setiap tutup dikerjakan presisi bersama setangnya sendiri dan harus dipasang kembali padanya, dengan arah yang sama, atau bantalannya bisa rusak."
+		},
+		"rod_bearings": {
+			"does": "Cangkang tipis dari logam lunak di antara setang dan pena engkol. Selama mesin berjalan, pena mengambang di atas lapisan tipis oli bertekanan dan tidak menyentuhnya.",
+			"where": "Berupa dua belahan di dalam ujung besar setiap setang piston.",
+			"fails": "Tanpa oli yang cukup, bantalan ini aus dan berketuk (“rod knock”), lalu ikut berputar di dalam setang dan merusak pena engkol."
+		},
+		"crankshaft": {
+			"does": "Mengubah gerak naik-turun piston menjadi putaran. Setiap setang piston mendorong pena engkol yang letaknya di luar sumbu (lengan engkol, crank throw); pemberat penyeimbang di seberangnya menyeimbangkannya.",
+			"where": "Di sepanjang bagian bawah blok, dalam lima bantalan utama. Ujung depannya membawa gir timing dan puli sabuk, ujung belakangnya roda gila.",
+			"fails": "Tanpa oli yang cukup, jurnalnya aus dan tergores; dalam kasus yang jarang, poros ini retak."
+		},
+		"main_bearings": {
+			"does": "Cangkang dari logam bantalan yang lunak, tempat poros engkol berputar sambil mengambang di atas oli bertekanan.",
+			"where": "Lima pasang: belahan atas di blok, belahan bawah di tutup bantalan utama.",
+			"fails": "Bantalan yang aus menyebabkan tekanan oli rendah dan ketukan berat saat mesin terbebani."
+		},
+		"main_caps": {
+			"does": "Lima lengkungan besi yang dibaut ke atas ke dalam blok dan menahan poros engkol di bantalannya.",
+			"where": "Di bawah poros engkol, tertutup karter oli.",
+			"fails": "Masing-masing dikerjakan presisi di tempatnya bersama blok dan harus kembali ke posisi yang sama, dengan arah yang sama, atau poros engkol akan seret."
+		}
+	}
+}

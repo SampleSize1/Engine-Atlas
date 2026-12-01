@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "Motor de coche en 3D. Arrastra para girar, desplázate o pellizca para hacer zoom, haz clic en una pieza para seleccionarla.",
+		"rail_aria": "Sistemas del motor",
+		"loading_name": "Motor",
+		"sub": "Aprende cada pieza de un motor",
+		"review_hint": "Haz clic en cualquier pieza para ver su nombre.",
+		"voice_title": "Comandos de voz (V), solo en inglés. Di un sistema o una vista, como «cooling», «take it apart», «run the engine» o «whole engine».",
+		"explode": "Desmontar",
+		"explode_aria": "Cuánto está desmontado el motor",
+		"ex_0": "Montado",
+		"ex_1": "Sin tapas",
+		"ex_2": "Sin culata",
+		"ex_3": "Todo desmontado",
+		"ex_0_title": "El motor entero, tal como va en el coche",
+		"ex_1_title": "Tapas, colectores y piezas atornilladas retiradas",
+		"ex_2_title": "Además, la culata y la cadena de distribución fuera del bloque",
+		"ex_3_title": "Cada pieza por separado: pistones fuera, cigüeñal abajo, válvulas fuera de la culata",
+		"look_front": "Delante",
+		"look_rear": "Detrás",
+		"look_intake": "Admisión",
+		"look_exhaust": "Escape",
+		"look_bottom": "Abajo",
+		"look_front_title": "La parte delantera del motor: la correa y, tras su tapa, la cadena de distribución",
+		"look_rear_title": "La parte trasera: el lado del volante motor",
+		"look_intake_title": "El lado de admisión: cuerpo de mariposa, colector de admisión e inyectores",
+		"look_exhaust_title": "El lado de escape: colector de escape y catalizador",
+		"run_speed": "Velocidad",
+		"run_slow": "Lenta",
+		"run_medium": "Media",
+		"run_fast": "Rápida",
+		"run_btn": "Arrancar motor",
+		"run_stop": "Parar",
+		"run_title": "Haz funcionar el motor a cámara lenta y mira los cuatro tiempos (G). Las carcasas se vuelven de cristal para que se vean las piezas que se mueven.",
+		"run_study_only": "El motor funciona en Explorar. Cambia a Explorar para verlo.",
+		"run_eyebrow": "En marcha · el ciclo de cuatro tiempos",
+		"run_name": "Admisión · Compresión · Explosión · Escape",
+		"run_meta": "Orden de encendido 1–3–4–2 · el cigüeñal da dos vueltas por ciclo, los árboles de levas una · G o Esc para parar",
+		"stroke_intake": "Admisión",
+		"stroke_compression": "Compresión",
+		"stroke_power": "Explosión",
+		"stroke_exhaust": "Escape",
+		"stroke_intake_text": "el pistón baja y las válvulas de admisión abiertas dejan entrar una niebla de aire y gasolina (azul).",
+		"stroke_compression_text": "las cuatro válvulas se cierran; el pistón sube y comprime la mezcla a una décima parte de su volumen (violeta).",
+		"stroke_power_text": "la chispa la enciende; el gas que arde empuja el pistón hacia abajo (naranja). Es el único tiempo que da fuerza.",
+		"stroke_exhaust_text": "las válvulas de escape se abren y el pistón, al subir, expulsa el gas quemado (gris). Luego vuelve a empezar.",
+		"xray_title": "Ver a través de todo y hacer clic en la pieza de debajo (X)",
+		"peel_title": "Haz clic en una pieza para ocultarla y ver lo que hay detrás. Mayús + clic hace lo mismo.",
+		"reset_title": "Volver a encuadrar el motor o la pieza que se muestra (R)",
+		"view_hint_narrow": "El zoom muestra un sistema; el cuestionario sigue. Desmontar abre el motor. Con Rayos X tocas una pieza a través de lo que tenga delante.",
+		"bones": "Piezas",
+		"set_names": "Principales 44",
+		"set_all": "Las 61",
+		"set_hint_names": "Las 44 piezas de las que todo conductor ha oído hablar, de la tapa de balancines al cigüeñal. Cualquier pieza de un juego cuenta: haz clic en cualquier pistón para «Pistones».",
+		"set_hint_all": "Las 61 piezas, hasta los casquillos, las tapas de biela, la guía de la cadena y los sensores.",
+		"find_bone": "Buscar una pieza",
+		"search_ph": "p. ej. pistón, alternador, leva",
+		"credit": "Modelo 3D: hecho con código para esta herramienta, {cc}. Creado por @samplesize_1.",
+		"what_all": "Cambiando a las 61",
+		"what_names": "Cambiando a las 44 principales",
+		"thats_the_reveal": "Eso es: {name}. Haz clic en la pieza que brilla.",
+		"show_hidden": {
+			"one": "Mostrar {n} pieza oculta",
+			"other": "Mostrar {n} piezas ocultas"
+		},
+		"zoom_key_title": "Tecla {k}. Muestra este sistema opaco y atenúa el resto.",
+		"not_in_quiz": "{area}: ese sistema no forma parte de este cuestionario.",
+		"zoom_electrical": "Eléctrico",
+		"zoom_bottom": "Parte baja",
+		"zoom_top": "Parte alta",
+		"zoom_air": "Admisión",
+		"zoom_exhaust": "Escape",
+		"zoom_lube": "Lubricación",
+		"zoom_cooling": "Refrigeración",
+		"zoom_belt": "Correa",
+		"voice_listening": "Escuchando… di «cooling», «bottom end», «take it apart», «run the engine», «whole engine»",
+		"study_meta": "{i} de {n} · ← → para avanzar (el motor se abre a medida que profundizas), haz clic en una pieza, Esc para quitar",
+		"peek_meta": "No está en este juego: cambia Piezas a las 61 para que te pregunte por ella · ← → volver a la lista",
+		"no_bones": "No hay piezas en esta selección",
+		"reveal_eyebrow": "Aquí está. Haz clic en la pieza que brilla",
+		"rail_title": "Estudia un sistema cada vez",
+		"whole_body": "Motor entero",
+		"hint_study": "Recorre las piezas con las flechas, de fuera hacia dentro: el motor se desmonta a medida que profundizas. Haz clic en una pieza para ver su nombre, o pulsa Arrancar motor para verlo funcionar. Sin puntuación.",
+		"hint_practice": "Encuentra cada pieza. Los fallos vuelven unas preguntas después hasta que los aciertes. El motor se abre lo que necesite cada pieza; usa Desmontar o Rayos X para llegar al resto.",
+		"hint_test": "Cada pieza una vez, cronometrado, sin ayuda. Tu mejor puntuación se guarda en este navegador.",
+		"hints_hint_on": "Los nombres llevan sus otros nombres habituales y una pista, como «Cárter de aceite (cárter)» o «Polea del cigüeñal (amortiguador de vibraciones)».",
+		"hints_hint_off": "Solo nombres, como «Cárter de aceite» y «Polea del cigüeñal».",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> anterior / siguiente · <kbd>G</kbd> arrancar el motor",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> zoom a un sistema · <kbd>[</kbd> <kbd>]</kbd> desmontar / montar · <kbd>Esc</kbd> quitar la selección, luego alejar · <kbd>V</kbd> voz · <kbd>H</kbd> pistas · <kbd>X</kbd> rayos X · <kbd>C</kbd> vista limpia · <kbd>R</kbd> restablecer vista",
+		"toast_hints_off": "Pistas desactivadas: solo nombres",
+		"peel_on": "Ocultar activado: al hacer clic en una pieza, se oculta.",
+		"note_does": "Qué hace:",
+		"note_where": "Dónde está:",
+		"note_fails": "Cuando falla:"
+	},
+	"units": {
+		"valve_cover": [
+			"Tapa de balancines (tapa de válvulas, tapa de culata)",
+			"Tapa de balancines"
+		],
+		"oil_cap": [
+			"Tapón de llenado de aceite (por donde se echa el aceite)",
+			"Tapón de llenado de aceite"
+		],
+		"ignition_coils": [
+			"Bobinas de encendido (bobinas lápiz)",
+			"Bobinas de encendido"
+		],
+		"oil_pan": [
+			"Cárter de aceite (cárter)",
+			"Cárter de aceite"
+		],
+		"drain_plug": [
+			"Tapón de vaciado de aceite (tapón del cárter)",
+			"Tapón de vaciado de aceite"
+		],
+		"throttle_body": [
+			"Cuerpo de mariposa (la válvula de aire que mueve el acelerador)",
+			"Cuerpo de mariposa"
+		],
+		"intake_manifold": [
+			"Colector de admisión",
+			"Colector de admisión"
+		],
+		"fuel_rail": [
+			"Rampa de inyección (alimenta los inyectores)",
+			"Rampa de inyección"
+		],
+		"injectors": [
+			"Inyectores de combustible",
+			"Inyectores"
+		],
+		"exhaust_manifold": [
+			"Colector de escape (múltiple de escape)",
+			"Colector de escape"
+		],
+		"cat": [
+			"Catalizador (convertidor catalítico)",
+			"Catalizador"
+		],
+		"o2_sensor": [
+			"Sonda lambda (sensor de oxígeno)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Polea del cigüeñal (amortiguador de vibraciones)",
+			"Polea del cigüeñal"
+		],
+		"belt": [
+			"Correa de accesorios (correa poly-V, correa auxiliar)",
+			"Correa de accesorios"
+		],
+		"belt_tensioner": [
+			"Tensor de correa (mantiene la correa tensa)",
+			"Tensor de correa"
+		],
+		"idler_pulley": [
+			"Polea loca (guía la correa)",
+			"Polea loca"
+		],
+		"alternator": [
+			"Alternador (produce la electricidad)",
+			"Alternador"
+		],
+		"ac_compressor": [
+			"Compresor del aire acondicionado (bomba del A/A)",
+			"Compresor del aire acondicionado"
+		],
+		"water_pump": [
+			"Bomba de agua (bomba de refrigerante)",
+			"Bomba de agua"
+		],
+		"thermostat_housing": [
+			"Caja del termostato (salida del refrigerante)",
+			"Caja del termostato"
+		],
+		"coolant_sensor": [
+			"Sensor de temperatura del refrigerante",
+			"Sensor de temperatura del refrigerante"
+		],
+		"starter": [
+			"Motor de arranque (arranque)",
+			"Motor de arranque"
+		],
+		"flywheel": [
+			"Volante motor (volante de inercia)",
+			"Volante motor"
+		],
+		"oil_filter": [
+			"Filtro de aceite",
+			"Filtro de aceite"
+		],
+		"dipstick": [
+			"Varilla de aceite (varilla medidora)",
+			"Varilla de aceite"
+		],
+		"oil_pressure_switch": [
+			"Manocontacto de aceite (sensor de presión de aceite)",
+			"Manocontacto de aceite"
+		],
+		"crank_sensor": [
+			"Sensor de posición del cigüeñal (sensor del cigüeñal)",
+			"Sensor de posición del cigüeñal"
+		],
+		"knock_sensor": [
+			"Sensor de picado (detecta el cascabeleo)",
+			"Sensor de picado"
+		],
+		"cam_sensor": [
+			"Sensor de posición del árbol de levas (sensor de levas)",
+			"Sensor de posición del árbol de levas"
+		],
+		"timing_cover": [
+			"Tapa de distribución (tapa delantera)",
+			"Tapa de distribución"
+		],
+		"head": [
+			"Culata (la cabeza del motor)",
+			"Culata"
+		],
+		"block": [
+			"Bloque motor (bloque de cilindros)",
+			"Bloque motor"
+		],
+		"thermostat": [
+			"Termostato",
+			"Termostato"
+		],
+		"timing_chain": [
+			"Cadena de distribución",
+			"Cadena de distribución"
+		],
+		"cam_sprockets": [
+			"Piñones de los árboles de levas (engranajes de levas)",
+			"Piñones de los árboles de levas"
+		],
+		"crank_sprocket": [
+			"Piñón del cigüeñal (engranaje del cigüeñal)",
+			"Piñón del cigüeñal"
+		],
+		"chain_tensioner": [
+			"Tensor de la cadena de distribución",
+			"Tensor de la cadena de distribución"
+		],
+		"chain_guide": [
+			"Guía de la cadena de distribución (patín)",
+			"Guía de la cadena de distribución"
+		],
+		"intake_cam": [
+			"Árbol de levas de admisión (abre las válvulas de admisión)",
+			"Árbol de levas de admisión"
+		],
+		"exhaust_cam": [
+			"Árbol de levas de escape (abre las válvulas de escape)",
+			"Árbol de levas de escape"
+		],
+		"cam_caps": [
+			"Sombreretes de los árboles de levas (tapas de levas)",
+			"Sombreretes de los árboles de levas"
+		],
+		"head_gasket": [
+			"Junta de culata",
+			"Junta de culata"
+		],
+		"oil_pump": [
+			"Bomba de aceite",
+			"Bomba de aceite"
+		],
+		"oil_pickup": [
+			"Tubo de aspiración de aceite (chupador y colador)",
+			"Tubo de aspiración de aceite"
+		],
+		"head_bolts": [
+			"Tornillos de culata",
+			"Tornillos de culata"
+		],
+		"spark_plugs": [
+			"Bujías",
+			"Bujías"
+		],
+		"tappets": [
+			"Taqués (empujadores de vaso)",
+			"Taqués"
+		],
+		"retainers": [
+			"Platillos de muelle de válvula",
+			"Platillos de muelle de válvula"
+		],
+		"valve_springs": [
+			"Muelles de válvula (resortes de válvula)",
+			"Muelles de válvula"
+		],
+		"intake_valves": [
+			"Válvulas de admisión",
+			"Válvulas de admisión"
+		],
+		"exhaust_valves": [
+			"Válvulas de escape",
+			"Válvulas de escape"
+		],
+		"pistons": [
+			"Pistones",
+			"Pistones"
+		],
+		"comp_rings": [
+			"Segmentos de compresión (los dos segmentos de arriba)",
+			"Segmentos de compresión"
+		],
+		"oil_rings": [
+			"Segmento rascador de aceite (el segmento de abajo)",
+			"Segmentos rascadores"
+		],
+		"piston_pins": [
+			"Bulones (pasadores del pistón)",
+			"Bulones"
+		],
+		"rods": [
+			"Bielas",
+			"Bielas"
+		],
+		"rod_caps": [
+			"Tapas de biela (sombreretes de biela)",
+			"Tapas de biela"
+		],
+		"rod_bearings": [
+			"Cojinetes de biela (casquillos de biela)",
+			"Cojinetes de biela"
+		],
+		"crankshaft": [
+			"Cigüeñal",
+			"Cigüeñal"
+		],
+		"main_bearings": [
+			"Cojinetes de bancada (casquillos del cigüeñal)",
+			"Cojinetes de bancada"
+		],
+		"main_caps": [
+			"Sombreretes de bancada (tapas de bancada)",
+			"Sombreretes de bancada"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Tapa de balancines (tapa de válvulas, tapa de culata)",
+			"Tapa de balancines"
+		],
+		"oil_cap": [
+			"Tapón de llenado de aceite (por donde se echa el aceite)",
+			"Tapón de llenado de aceite"
+		],
+		"ignition_coils": [
+			"Bobinas de encendido (bobinas lápiz)",
+			"Bobinas de encendido"
+		],
+		"oil_pan": [
+			"Cárter de aceite (cárter)",
+			"Cárter de aceite"
+		],
+		"drain_plug": [
+			"Tapón de vaciado de aceite (tapón del cárter)",
+			"Tapón de vaciado de aceite"
+		],
+		"throttle_body": [
+			"Cuerpo de mariposa (la válvula de aire que mueve el acelerador)",
+			"Cuerpo de mariposa"
+		],
+		"intake_manifold": [
+			"Colector de admisión",
+			"Colector de admisión"
+		],
+		"fuel_rail": [
+			"Rampa de inyección (alimenta los inyectores)",
+			"Rampa de inyección"
+		],
+		"injectors": [
+			"Inyectores de combustible",
+			"Inyectores"
+		],
+		"exhaust_manifold": [
+			"Colector de escape (múltiple de escape)",
+			"Colector de escape"
+		],
+		"cat": [
+			"Catalizador (convertidor catalítico)",
+			"Catalizador"
+		],
+		"o2_sensor": [
+			"Sonda lambda (sensor de oxígeno)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Polea del cigüeñal (amortiguador de vibraciones)",
+			"Polea del cigüeñal"
+		],
+		"belt": [
+			"Correa de accesorios (correa poly-V, correa auxiliar)",
+			"Correa de accesorios"
+		],
+		"belt_tensioner": [
+			"Tensor de correa (mantiene la correa tensa)",
+			"Tensor de correa"
+		],
+		"idler_pulley": [
+			"Polea loca (guía la correa)",
+			"Polea loca"
+		],
+		"alternator": [
+			"Alternador (produce la electricidad)",
+			"Alternador"
+		],
+		"ac_compressor": [
+			"Compresor del aire acondicionado (bomba del A/A)",
+			"Compresor del aire acondicionado"
+		],
+		"water_pump": [
+			"Bomba de agua (bomba de refrigerante)",
+			"Bomba de agua"
+		],
+		"thermostat_housing": [
+			"Caja del termostato (salida del refrigerante)",
+			"Caja del termostato"
+		],
+		"coolant_sensor": [
+			"Sensor de temperatura del refrigerante",
+			"Sensor de temperatura del refrigerante"
+		],
+		"starter": [
+			"Motor de arranque (arranque)",
+			"Motor de arranque"
+		],
+		"flywheel": [
+			"Volante motor (volante de inercia)",
+			"Volante motor"
+		],
+		"oil_filter": [
+			"Filtro de aceite",
+			"Filtro de aceite"
+		],
+		"dipstick": [
+			"Varilla de aceite (varilla medidora)",
+			"Varilla de aceite"
+		],
+		"oil_pressure_switch": [
+			"Manocontacto de aceite (sensor de presión de aceite)",
+			"Manocontacto de aceite"
+		],
+		"crank_sensor": [
+			"Sensor de posición del cigüeñal (sensor del cigüeñal)",
+			"Sensor de posición del cigüeñal"
+		],
+		"knock_sensor": [
+			"Sensor de picado (detecta el cascabeleo)",
+			"Sensor de picado"
+		],
+		"cam_sensor": [
+			"Sensor de posición del árbol de levas (sensor de levas)",
+			"Sensor de posición del árbol de levas"
+		],
+		"timing_cover": [
+			"Tapa de distribución (tapa delantera)",
+			"Tapa de distribución"
+		],
+		"head": [
+			"Culata (la cabeza del motor)",
+			"Culata"
+		],
+		"block": [
+			"Bloque motor (bloque de cilindros)",
+			"Bloque motor"
+		],
+		"thermostat": [
+			"Termostato",
+			"Termostato"
+		],
+		"timing_chain": [
+			"Cadena de distribución",
+			"Cadena de distribución"
+		],
+		"cam_sprockets": [
+			"Piñones de los árboles de levas (engranajes de levas)",
+			"Piñones de los árboles de levas"
+		],
+		"crank_sprocket": [
+			"Piñón del cigüeñal (engranaje del cigüeñal)",
+			"Piñón del cigüeñal"
+		],
+		"chain_tensioner": [
+			"Tensor de la cadena de distribución",
+			"Tensor de la cadena de distribución"
+		],
+		"chain_guide": [
+			"Guía de la cadena de distribución (patín)",
+			"Guía de la cadena de distribución"
+		],
+		"camshafts": [
+			"Árboles de levas (levas)",
+			"Árboles de levas"
+		],
+		"cam_caps": [
+			"Sombreretes de los árboles de levas (tapas de levas)",
+			"Sombreretes de los árboles de levas"
+		],
+		"head_gasket": [
+			"Junta de culata",
+			"Junta de culata"
+		],
+		"oil_pump": [
+			"Bomba de aceite",
+			"Bomba de aceite"
+		],
+		"oil_pickup": [
+			"Tubo de aspiración de aceite (chupador y colador)",
+			"Tubo de aspiración de aceite"
+		],
+		"head_bolts": [
+			"Tornillos de culata",
+			"Tornillos de culata"
+		],
+		"spark_plugs": [
+			"Bujías",
+			"Bujías"
+		],
+		"tappets": [
+			"Taqués (empujadores de vaso)",
+			"Taqués"
+		],
+		"retainers": [
+			"Platillos de muelle de válvula",
+			"Platillos de muelle de válvula"
+		],
+		"valve_springs": [
+			"Muelles de válvula (resortes de válvula)",
+			"Muelles de válvula"
+		],
+		"intake_valves": [
+			"Válvulas de admisión",
+			"Válvulas de admisión"
+		],
+		"exhaust_valves": [
+			"Válvulas de escape",
+			"Válvulas de escape"
+		],
+		"pistons": [
+			"Pistones",
+			"Pistones"
+		],
+		"piston_rings": [
+			"Segmentos (aros de pistón)",
+			"Segmentos"
+		],
+		"piston_pins": [
+			"Bulones (pasadores del pistón)",
+			"Bulones"
+		],
+		"rods": [
+			"Bielas",
+			"Bielas"
+		],
+		"rod_bearings": [
+			"Cojinetes de biela (casquillos de biela)",
+			"Cojinetes de biela"
+		],
+		"crankshaft": [
+			"Cigüeñal",
+			"Cigüeñal"
+		],
+		"main_bearings": [
+			"Cojinetes de bancada (casquillos del cigüeñal)",
+			"Cojinetes de bancada"
+		],
+		"main_caps": [
+			"Sombreretes de bancada (tapas de bancada)",
+			"Sombreretes de bancada"
+		]
+	},
+	"regions": {
+		"bottom": "Parte baja",
+		"top": "Parte alta",
+		"air": "Aire y combustible",
+		"exhaust": "Escape",
+		"electrical": "Encendido y electricidad",
+		"lube": "Lubricación",
+		"cooling": "Refrigeración",
+		"belt": "Correa de accesorios"
+	},
+	"subs": {
+		"b_block": "Bloque y cigüeñal",
+		"b_pistons": "Pistones y bielas",
+		"t_head": "Culata y tapas",
+		"t_valves": "Levas y válvulas",
+		"t_timing": "Distribución",
+		"air_all": "Aire y combustible",
+		"exhaust_all": "Escape",
+		"e_ignition": "Encendido",
+		"e_power": "Arranque y carga",
+		"e_sensors": "Sensores",
+		"lube_all": "Lubricación",
+		"cooling_all": "Refrigeración",
+		"belt_all": "Correa de accesorios"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Cierra herméticamente la parte de arriba de la culata para que no se escape el aceite que salpica sobre los árboles de levas. Una junta de goma recorre todo su borde.",
+			"where": "La tapa en lo más alto del motor; sobre ella van las bobinas de encendido y el tapón de llenado de aceite.",
+			"fails": "Su junta se endurece con los años y deja caer aceite por el costado del motor: una de las fugas de aceite más comunes, y barata de arreglar."
+		},
+		"oil_cap": {
+			"does": "Cierra el orificio por donde se echa el aceite nuevo.",
+			"where": "Encima de la tapa de balancines, normalmente marcado con el símbolo de una aceitera o el grado del aceite.",
+			"fails": "Si está flojo o falta, el aceite salpica por todo el motor. Un lodo con aspecto de mayonesa debajo puede indicar muchos trayectos cortos, o que entra refrigerante en el aceite."
+		},
+		"ignition_coils": {
+			"does": "Elevan los 12 voltios de la batería a las decenas de miles de voltios que necesita una chispa. Aquí cada bujía tiene su propia bobina montada encima (bobina lápiz).",
+			"where": "Una fila de cuatro sobre la tapa de balancines, cada una con su conector eléctrico.",
+			"fails": "Una bobina averiada deja un cilindro sin encender: un fallo de encendido. El motor vibra, pierde potencia y el testigo de avería del motor parpadea."
+		},
+		"head": {
+			"does": "Cierra la parte superior de los cilindros y forma el techo de cada cámara de combustión. Aloja las válvulas, los árboles de levas y las bujías, con conductos para la entrada de aire, la salida de gases, el refrigerante y el aceite.",
+			"where": "La gran pieza de fundición de aluminio entre el bloque y la tapa de balancines.",
+			"fails": "Un sobrecalentamiento puede deformarla o agrietarla, y una culata deformada puede quemar la junta de culata."
+		},
+		"block": {
+			"does": "El cuerpo principal del motor. Sus cuatro cilindros guían los pistones, el cigüeñal gira en cojinetes a lo largo de su parte inferior y el refrigerante circula por conductos alrededor de los cilindros.",
+			"where": "La pieza de fundición más grande, en el centro de todo; casi todas las demás piezas van atornilladas a ella.",
+			"fails": "Rara vez falla. Un sobrecalentamiento grave, o un refrigerante que se congela, puede agrietarlo; las paredes de los cilindros desgastadas hacen que el motor queme aceite."
+		},
+		"oil_pan": {
+			"does": "Contiene la reserva de aceite del motor (aquí, de cuatro a cinco litros) y cierra el motor por abajo.",
+			"where": "La bandeja bajo el bloque: la parte más baja del motor.",
+			"fails": "Va muy bajo, así que un bordillo o un objeto en la carretera pueden abollarlo; su junta y el tapón de vaciado son puntos habituales de fugas."
+		},
+		"drain_plug": {
+			"does": "Se desenrosca en cada cambio de aceite para que salga el aceite usado.",
+			"where": "Un único tornillo en la parte baja del costado de la zona más honda del cárter.",
+			"fails": "Apretarlo demasiado pasa la rosca del cárter; reutilizar la arandela de estanqueidad vieja puede dejar un goteo."
+		},
+		"throttle_body": {
+			"does": "Una carcasa con una válvula de disco (la mariposa) que regula cuánto aire aspira el motor. Al pisar el acelerador se abre; más aire, con el combustible correspondiente, significa más potencia.",
+			"where": "A la entrada del colector de admisión, donde llega el conducto que viene del filtro de aire.",
+			"fails": "Se acumula carbonilla alrededor de la mariposa: ralentí irregular o inestable. Una limpieza suele solucionarlo."
+		},
+		"intake_manifold": {
+			"does": "Reparte el aire que entra a partes iguales entre los cuatro cilindros: un depósito (el plénum) con un tubo (un ramal) hacia los conductos de admisión de cada cilindro.",
+			"where": "El conjunto de cuatro tubos curvos en el lado de admisión de la culata.",
+			"fails": "Una junta que fuga o un colector agrietado deja entrar aire que la centralita no ha medido (una toma de aire): ralentí irregular y un código de avería de mezcla pobre."
+		},
+		"fuel_rail": {
+			"does": "Un tubo que mantiene la gasolina a presión y alimenta los cuatro inyectores.",
+			"where": "El tubo recto que pasa por encima de los inyectores.",
+			"fails": "Rara vez falla por sí misma; las juntas de los inyectores que fugan donde se unen a la rampa dan olor a gasolina, lo que supone riesgo de incendio."
+		},
+		"injectors": {
+			"does": "Toberas de apertura eléctrica que pulverizan una fina niebla de gasolina en el aire justo antes de las válvulas de admisión; cada una se abre durante unas pocas milésimas de segundo. Este motor inyecta en los conductos de admisión; muchos motores más modernos inyectan directamente en el cilindro (inyección directa).",
+			"where": "Uno por cilindro, entre la rampa de inyección y el colector de admisión.",
+			"fails": "Los inyectores obstruidos o que gotean provocan fallos de encendido, funcionamiento irregular y un consumo elevado."
+		},
+		"exhaust_manifold": {
+			"does": "Recoge los gases quemados de los cuatro conductos de escape y los lleva a un solo tubo.",
+			"where": "Los cuatro tubos en el lado de escape de la culata: una de las partes más calientes del exterior del motor.",
+			"fails": "Los ciclos de calor lo agrietan o queman su junta: un tictac que se oye más fuerte con el motor frío."
+		},
+		"cat": {
+			"does": "Limpia los gases de escape. Dentro, un panal cerámico recubierto de platino, paladio y rodio convierte el monóxido de carbono, el combustible sin quemar y los óxidos de nitrógeno en dióxido de carbono, agua y nitrógeno.",
+			"where": "El bote del escape situado justo después del colector.",
+			"fails": "Se obstruye o deja de funcionar tras fallos de encendido o consumo de aceite: pérdida de potencia, olor a huevos podridos, una prueba de emisiones suspendida. Además, los ladrones lo roban por sus metales preciosos."
+		},
+		"o2_sensor": {
+			"does": "Mide el oxígeno que queda en los gases de escape para que la centralita del motor mantenga la mezcla de aire y combustible correcta.",
+			"where": "Enroscada en el escape justo antes del catalizador; la mayoría de los coches llevan una segunda después, que aquí no se muestra.",
+			"fails": "Una sonda lenta o muerta aumenta el consumo y enciende el testigo de avería del motor."
+		},
+		"crank_pulley": {
+			"does": "Atornillada al extremo delantero del cigüeñal, mueve la correa. Un anillo de goma en su interior amortigua la vibración torsional del cigüeñal: de ahí su otro nombre, «amortiguador de vibraciones».",
+			"where": "La polea grande en la parte baja del frontal del motor.",
+			"fails": "La goma se agrieta con los años y el aro exterior patina o se descentra: chirrido de la correa, vibraciones, marcas de calado que ya no coinciden."
+		},
+		"belt": {
+			"does": "Una única correa larga y estriada que transmite el giro del cigüeñal al alternador, a la bomba de agua y al compresor del aire acondicionado.",
+			"where": "Rodea las poleas del frontal del motor.",
+			"fails": "Se agrieta y chirría con los años. Si se rompe, la batería deja de cargarse y (en este motor) la bomba de agua se para, así que el motor se sobrecalienta en cuestión de minutos."
+		},
+		"belt_tensioner": {
+			"does": "Un brazo con muelle y una polea que presiona la correa para mantenerla tensa a medida que se estira y se desgasta.",
+			"where": "Una polea lisa en un brazo con muelle, que presiona la cara trasera de la correa.",
+			"fails": "Un muelle débil deja que la correa patine y chirríe; un rodamiento de la polea desgastado silba o hace un ruido sordo."
+		},
+		"idler_pulley": {
+			"does": "Una polea que gira libre, guía el recorrido de la correa y estabiliza un tramo largo de ella.",
+			"where": "Una polea lisa y pequeña que toca la cara trasera de la correa en su tramo superior.",
+			"fails": "Su rodamiento se queda sin grasa y silba o hace un ruido sordo."
+		},
+		"alternator": {
+			"does": "Un generador movido por la correa. Alimenta todo lo eléctrico mientras el motor está en marcha y recarga la batería.",
+			"where": "El tambor de aluminio en la parte delantera, en el lado de admisión, con una franja de bobinado de cobre alrededor del centro.",
+			"fails": "Testigo de batería encendido, luces que pierden intensidad y, al final, la batería descargada."
+		},
+		"ac_compressor": {
+			"does": "Hace circular el refrigerante por el sistema de aire acondicionado. Un embrague electromagnético en su polea solo se acopla cuando hace falta enfriar.",
+			"where": "En la parte baja del frontal del motor, debajo del alternador, con dos conexiones para los tubos del refrigerante.",
+			"fails": "No sale aire frío; un compresor gripado puede destrozar la correa."
+		},
+		"water_pump": {
+			"does": "Empuja el refrigerante a través del bloque y la culata y hacia el radiador. Por dentro, la correa hace girar un rodete.",
+			"where": "En el frontal del motor, en el lado de escape, detrás de su polea, con una boca para manguito.",
+			"fails": "Fuga su retén del eje (gotea refrigerante por delante) o ruge su rodamiento. Si se para, el motor se sobrecalienta."
+		},
+		"thermostat_housing": {
+			"does": "La salida del refrigerante desde la culata hacia el manguito del radiador; dentro va el termostato.",
+			"where": "Un pequeño codo de aluminio con una boca para manguito, en este motor en la parte trasera de la culata.",
+			"fails": "Falla su junta, o se agrieta una caja de plástico, y se escapa el refrigerante."
+		},
+		"thermostat": {
+			"does": "Una válvula accionada por una pastilla de cera. Permanece cerrada en frío para que el motor se caliente rápido; a unos 90 °C la cera se funde y se dilata, abre la válvula empujándola y el refrigerante pasa al radiador.",
+			"where": "Dentro de la caja del termostato.",
+			"fails": "Atascado cerrado: el motor se sobrecalienta. Atascado abierto: el motor nunca llega a coger bien la temperatura y la calefacción echa aire fresco."
+		},
+		"coolant_sensor": {
+			"does": "Indica a la centralita del motor y al indicador del salpicadero lo caliente que está el refrigerante. Un motor frío recibe combustible extra.",
+			"where": "Enroscado en la caja del termostato.",
+			"fails": "Las lecturas erróneas provocan arranques difíciles, un consumo alto o un electroventilador que nunca se pone en marcha."
+		},
+		"starter": {
+			"does": "Un potente motor eléctrico que hace girar el motor para arrancarlo. Su solenoide empuja un pequeño piñón contra la corona dentada del volante y conecta el motor eléctrico.",
+			"where": "En la parte baja del lado de admisión, en la zona trasera del bloque, junto al volante; el pequeño cilindro de encima es el solenoide.",
+			"fails": "Se oye un clic pero el motor no gira, o gira despacio incluso con una batería en buen estado."
+		},
+		"flywheel": {
+			"does": "Una pesada rueda de acero en la parte trasera del cigüeñal. Su inercia lleva al motor con suavidad de un tiempo de explosión al siguiente. El motor de arranque lo hace girar mediante la corona dentada de su borde, y el embrague se apoya contra su cara.",
+			"where": "El gran disco dentado en la parte trasera del motor.",
+			"fails": "Su superficie de fricción se cristaliza o se agrieta con el desgaste del embrague; los dientes de la corona dañados hacen que el motor de arranque rasque."
+		},
+		"oil_filter": {
+			"does": "Retiene la suciedad y las partículas metálicas mientras la bomba de aceite hace pasar todo el aceite a través de él.",
+			"where": "El cartucho enroscado en el lado de admisión del bloque.",
+			"fails": "Se cambia en cada cambio de aceite. Un filtro obstruido abre su válvula de derivación y deja pasar aceite sucio."
+		},
+		"dipstick": {
+			"does": "Una tira metálica con marcas que llega hasta el cárter, para comprobar el nivel de aceite.",
+			"where": "El asa en forma de anilla (a menudo amarilla) en lo alto de un tubo delgado.",
+			"fails": "Si no está metida hasta el fondo, se escapan vapores de aceite; un nivel que no para de bajar significa que el motor quema aceite o tiene una fuga."
+		},
+		"oil_pressure_switch": {
+			"does": "Enciende el testigo rojo de la aceitera si la presión de aceite baja demasiado.",
+			"where": "Enroscado en el bloque, cerca del filtro de aceite.",
+			"fails": "Un manocontacto averiado pierde aceite o da un aviso falso. Un aviso real significa que hay que parar el motor de inmediato."
+		},
+		"crank_sensor": {
+			"does": "Lee la posición exacta y la velocidad del cigüeñal, para que la centralita del motor sepa cuándo disparar cada chispa y cada inyector.",
+			"where": "En el lado de admisión del bloque, cerca del volante.",
+			"fails": "El motor se cala o no arranca: es uno de los pocos sensores sin los que un motor no puede funcionar."
+		},
+		"knock_sensor": {
+			"does": "Un sensor parecido a un micrófono, atornillado al bloque. Oye el picado (combustible que explota en lugar de quemarse de forma progresiva) para que la centralita del motor pueda retrasar la chispa.",
+			"where": "En el lado de admisión del bloque, entre los dos cilindros centrales.",
+			"fails": "La centralita retrasa la chispa por seguridad: menos potencia y más consumo."
+		},
+		"cam_sensor": {
+			"does": "Lee la posición del árbol de levas, lo que indica a la centralita del motor en qué tiempo está cada cilindro.",
+			"where": "Sobre la tapa de balancines, encima del extremo trasero del árbol de levas de escape.",
+			"fails": "Arranque lento, funcionamiento irregular, un código de avería."
+		},
+		"timing_cover": {
+			"does": "Encierra la cadena de distribución y mantiene dentro su aceite. En ella va el retén que rodea el extremo delantero del cigüeñal.",
+			"where": "La tapa alta de aluminio en el frontal del motor, detrás de la correa.",
+			"fails": "Su junta o el retén del cigüeñal pierden aceite, que cae por el frontal del motor."
+		},
+		"timing_chain": {
+			"does": "Une el cigüeñal con los dos árboles de levas para que vayan exactamente sincronizados: los árboles de levas dan una vuelta por cada dos vueltas del cigüeñal. Muchos motores usan en su lugar una correa dentada de goma.",
+			"where": "Detrás de la tapa de distribución, rodeando tres piñones.",
+			"fails": "Se estira con el desgaste y hace ruido de traqueteo en los arranques en frío. Si salta dientes o se rompe, las válvulas se abren a destiempo y pueden chocar con los pistones."
+		},
+		"cam_sprockets": {
+			"does": "Las ruedas dentadas de los extremos delanteros de los árboles de levas, a las que mueve la cadena. Cada una tiene el doble de dientes que el piñón del cigüeñal, así que los árboles de levas giran a la mitad de velocidad.",
+			"where": "Los dos piñones grandes en la parte de arriba de la cadena.",
+			"fails": "Los dientes gastados, en forma de gancho, hacen que la cadena salte."
+		},
+		"crank_sprocket": {
+			"does": "La pequeña rueda dentada del extremo delantero del cigüeñal que mueve la cadena de distribución.",
+			"where": "En la parte de abajo de la cadena, de la mitad de tamaño que los piñones de los árboles de levas.",
+			"fails": "Se desgasta junto con la cadena; se cambian como un conjunto."
+		},
+		"chain_tensioner": {
+			"does": "Recoge la holgura de la cadena: un émbolo, empujado por un muelle y por la presión del aceite, aprieta un brazo basculante contra el tramo flojo de la cadena.",
+			"where": "El brazo curvo a lo largo del tramo de la cadena del lado de escape, y el pequeño cuerpo que lo empuja.",
+			"fails": "Un tensor débil deja que la cadena golpee: un traqueteo al arrancar, antes de que suba la presión del aceite."
+		},
+		"chain_guide": {
+			"does": "Un raíl fijo con una cara de plástico deslizante que estabiliza el tramo tenso de la cadena.",
+			"where": "A lo largo del tramo de la cadena del lado de admisión, frente al tensor.",
+			"fails": "La cara de plástico se desgasta hasta atravesarse o se rompe en trozos, que acaban en el cárter."
+		},
+		"camshafts": {
+			"does": "Ejes con levas en forma de huevo. Al girar un árbol de levas, cada leva empuja una válvula para abrirla y luego la deja cerrarse. Los dos árboles de levas sobre la culata hacen de este un motor de «doble árbol de levas en cabeza» (DOHC).",
+			"where": "A lo largo de la parte superior de la culata, bajo la tapa de balancines; uno acciona las válvulas de admisión y el otro las de escape.",
+			"fails": "Sin suficiente aceite, las levas se desgastan: las válvulas se abren menos, y el motor hace tictac y pierde potencia."
+		},
+		"intake_cam": {
+			"does": "Sus ocho levas abren las válvulas de admisión y dejan entrar aire y combustible en cada cilindro mientras su pistón baja.",
+			"where": "El árbol de levas del lado del colector de admisión de la culata.",
+			"fails": "Sin suficiente aceite, las levas se desgastan: las válvulas se abren menos, y el motor hace tictac y pierde potencia."
+		},
+		"exhaust_cam": {
+			"does": "Sus ocho levas abren las válvulas de escape y dejan salir los gases quemados mientras sube cada pistón.",
+			"where": "El árbol de levas del lado del colector de escape de la culata.",
+			"fails": "Sin suficiente aceite, las levas se desgastan: las válvulas se abren menos, y el motor hace tictac y pierde potencia."
+		},
+		"cam_caps": {
+			"does": "Sujetan cada árbol de levas contra sus apoyos en la culata.",
+			"where": "La fila de pequeños arcos atornillados sobre cada árbol de levas.",
+			"fails": "Cada uno debe volver a su sitio y apretarse en orden; un sombrerete cambiado de sitio o apretado en exceso puede gripar o partir un árbol de levas."
+		},
+		"head_gasket": {
+			"does": "Sella la unión entre el bloque y la culata: mantiene los gases de la combustión dentro de los cilindros, y el refrigerante y el aceite en sus propios conductos.",
+			"where": "La lámina fina entre el bloque y la culata, con un aro de acero alrededor de cada cilindro.",
+			"fails": "Una junta «quemada» deja que se mezclen los gases, el refrigerante y el aceite: humo blanco por el escape, pérdida de refrigerante, aceite lechoso, sobrecalentamiento."
+		},
+		"oil_pump": {
+			"does": "Accionada por el extremo delantero del cigüeñal, aspira el aceite del cárter y lo impulsa a presión, a través del filtro, hasta cada cojinete.",
+			"where": "Alrededor del extremo delantero del cigüeñal, detrás de la cadena de distribución.",
+			"fails": "Baja presión de aceite. Sin aceite, los cojinetes pueden quedar destrozados en segundos."
+		},
+		"oil_pickup": {
+			"does": "La pajita de la bomba de aceite: un tubo que llega hasta el fondo del cárter, con un colador de malla que impide el paso de la suciedad gruesa.",
+			"where": "Dentro del cárter de aceite.",
+			"fails": "Los lodos pueden tapar el colador y dejar a la bomba sin aceite."
+		},
+		"head_bolts": {
+			"does": "Diez tornillos largos que aprietan la culata contra la junta y el bloque, cada uno con una fuerza de varias toneladas.",
+			"where": "Atraviesan la culata de arriba abajo, entre los árboles de levas.",
+			"fails": "Se estiran al apretarlos, por eso muchos son de un solo uso; un apriete desigual puede deformar la culata."
+		},
+		"spark_plugs": {
+			"does": "Producen la chispa que enciende la mezcla de aire y combustible: la alta tensión de la bobina salta la pequeña separación entre electrodos en la punta de la bujía, dentro de la cámara de combustión.",
+			"where": "Una por cilindro, enroscada en el centro del techo de la cámara de combustión, al fondo de un pozo profundo.",
+			"fails": "Las bujías desgastadas o sucias provocan fallos de encendido y arranques difíciles. Su color muestra cómo está quemando el motor."
+		},
+		"tappets": {
+			"does": "Vasos situados entre una leva y el extremo de una válvula: la leva empuja el taqué y el taqué empuja la válvula.",
+			"where": "Deslizándose en alojamientos de la culata, uno sobre cada válvula.",
+			"fails": "El desgaste abre una holgura entre la leva y el taqué: el motor hace tictac."
+		},
+		"retainers": {
+			"does": "Un pequeño platillo fijado a la parte superior del vástago de la válvula que sujeta el extremo superior del muelle, para que el muelle pueda cerrar la válvula tirando de ella.",
+			"where": "Encima de cada muelle de válvula.",
+			"fails": "Si uno se suelta, la válvula cae dentro del cilindro y destroza el motor."
+		},
+		"valve_springs": {
+			"does": "Cierran de golpe cada válvula en cuanto la leva ha pasado.",
+			"where": "Enrollados alrededor del vástago de cada válvula, bajo su taqué.",
+			"fails": "Un muelle débil o roto deja que la válvula flote (cierre tarde) a altas revoluciones: un fallo de encendido, y la válvula puede chocar con el pistón."
+		},
+		"intake_valves": {
+			"does": "Se abren para dejar entrar aire y combustible en el cilindro y luego lo cierran herméticamente para la compresión y la combustión. Son la pareja más grande, porque aspirar los gases cuesta más que expulsarlos.",
+			"where": "Dos por cilindro, en el lado de admisión de cada cámara de combustión.",
+			"fails": "La carbonilla en la válvula o en su asiento le impide cerrar bien: pérdida de compresión."
+		},
+		"exhaust_valves": {
+			"does": "Se abren para dejar salir los gases quemados. Son la pareja más pequeña y trabajan al rojo vivo, por eso están hechas de acero resistente al calor.",
+			"where": "Dos por cilindro, en el lado de escape de cada cámara de combustión.",
+			"fails": "Una válvula «quemada» ya no cierra bien: un cilindro muerto, con baja compresión."
+		},
+		"pistons": {
+			"does": "Suben y bajan por los cilindros. Los gases de la combustión empujan cada uno hacia abajo con una fuerza de varias toneladas: ese empuje es la potencia del motor.",
+			"where": "Las piezas de aluminio dentro de los cilindros; los rebajes de su cabeza dejan sitio a las válvulas.",
+			"fails": "Un sobrecalentamiento o el picado pueden agrietarlos o fundirlos. Los pistones desgastados golpean en frío («cabeceo del pistón»)."
+		},
+		"piston_rings": {
+			"does": "Aros elásticos abiertos, alojados en ranuras alrededor del pistón. Los dos de arriba sellan los gases por encima del pistón; el de abajo rasca el aceite de la pared del cilindro.",
+			"where": "Tres segmentos cerca de la parte superior de cada pistón.",
+			"fails": "Los segmentos desgastados dejan que los gases pasen (pérdida de compresión) y que se queme aceite (humo azul)."
+		},
+		"comp_rings": {
+			"does": "Los dos segmentos de arriba: sellan los gases de la combustión por encima del pistón y transmiten el calor del pistón a la pared del cilindro.",
+			"where": "Los dos segmentos estrechos más cercanos a la parte superior de cada pistón.",
+			"fails": "Los segmentos desgastados dejan pasar los gases hacia el cárter: pérdida de compresión y de potencia."
+		},
+		"oil_rings": {
+			"does": "El segmento de abajo: rasca el aceite sobrante de la pared del cilindro y lo devuelve al cárter a través de unos orificios en el pistón, detrás de él.",
+			"where": "El segmento más ancho y más bajo de cada pistón.",
+			"fails": "Desgastado o pegado, deja que el aceite suba a la cámara de combustión y se queme: humo azul y un nivel de aceite que baja."
+		},
+		"piston_pins": {
+			"does": "Un pasador hueco de acero que articula el pistón con la parte superior de su biela.",
+			"where": "Atravesando cada pistón, por orificios en sus costados justo debajo de los segmentos.",
+			"fails": "El desgaste produce un golpeteo doble y ligero."
+		},
+		"rods": {
+			"does": "Unen cada pistón con el cigüeñal y convierten el movimiento de subida y bajada del pistón en el giro del cigüeñal.",
+			"where": "Debajo de cada pistón: el pie de biela sujeta el bulón, y la cabeza de biela, partida y con una tapa atornillada, rodea una muñequilla del cigüeñal.",
+			"fails": "«Sacar una biela»: una biela se rompe o falla su cojinete, y la biela puede atravesar el bloque."
+		},
+		"rod_caps": {
+			"does": "La mitad inferior de la cabeza de biela, atornillada alrededor de la muñequilla.",
+			"where": "Debajo de cada muñequilla, sujeta por dos tornillos.",
+			"fails": "Cada tapa se mecaniza con su propia biela y debe volver a montarse en ella, en el mismo sentido, o el cojinete puede fallar."
+		},
+		"rod_bearings": {
+			"does": "Finos casquillos de metal blando entre la biela y la muñequilla. Con el motor en marcha, la muñequilla flota sobre una película de aceite a presión y no los toca.",
+			"where": "En dos mitades dentro de la cabeza de cada biela.",
+			"fails": "Sin suficiente aceite se desgastan y golpean («golpeteo de biela»); después giran dentro de la biela y destrozan la muñequilla."
+		},
+		"crankshaft": {
+			"does": "Convierte el movimiento de subida y bajada de los pistones en giro. Cada biela empuja una muñequilla descentrada (un codo); los contrapesos del lado opuesto lo equilibran.",
+			"where": "A lo largo de la parte inferior del bloque, en cinco cojinetes de bancada. Su extremo delantero lleva el piñón de distribución y la polea de la correa; el trasero, el volante.",
+			"fails": "Sin suficiente aceite, sus muñones se desgastan y se rayan; rara vez se agrieta."
+		},
+		"main_bearings": {
+			"does": "Casquillos de metal antifricción blando en los que gira el cigüeñal, flotando sobre aceite a presión.",
+			"where": "Cinco pares: las mitades superiores en el bloque y las inferiores en los sombreretes de bancada.",
+			"fails": "Los cojinetes desgastados provocan baja presión de aceite y un golpeteo sordo bajo carga."
+		},
+		"main_caps": {
+			"does": "Cinco arcos de hierro que se atornillan al bloque desde abajo y sujetan el cigüeñal en sus cojinetes.",
+			"where": "Debajo del cigüeñal, tapados por el cárter de aceite.",
+			"fails": "Cada uno se mecaniza montado en el bloque y debe volver a la misma posición y en el mismo sentido, o el cigüeñal se agarrota."
+		}
+	}
+}

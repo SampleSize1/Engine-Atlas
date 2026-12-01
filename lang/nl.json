@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "Automotor in 3D. Sleep om te draaien, scrol of knijp om te zoomen, klik op een onderdeel om het te kiezen.",
+		"rail_aria": "Motorsystemen",
+		"loading_name": "Motor",
+		"sub": "Leer elk onderdeel van een motor",
+		"review_hint": "Klik op een onderdeel om de naam te zien.",
+		"voice_title": "Spraakopdrachten (V), alleen in het Engels. Zeg een systeem of een aanzicht, zoals ‘cooling’, ‘take it apart’, ‘run the engine’ of ‘whole engine’.",
+		"explode": "Uit elkaar",
+		"explode_aria": "Hoe ver de motor uit elkaar is",
+		"ex_0": "In elkaar",
+		"ex_1": "Kappen eraf",
+		"ex_2": "Kop eraf",
+		"ex_3": "Helemaal uit elkaar",
+		"ex_0_title": "De hele motor, zoals hij in de auto zit",
+		"ex_1_title": "De kappen, spruitstukken en aangebouwde onderdelen eraf",
+		"ex_2_title": "Ook de cilinderkop en de distributieketting van het blok",
+		"ex_3_title": "Elk onderdeel los: zuigers eruit, krukas omlaag, kleppen uit de kop",
+		"look_front": "Voorkant",
+		"look_rear": "Achterkant",
+		"look_intake": "Inlaat",
+		"look_exhaust": "Uitlaat",
+		"look_bottom": "Onderkant",
+		"look_front_title": "De voorkant van de motor: de riem en, achter het deksel, de distributieketting",
+		"look_rear_title": "De achterkant: de kant van het vliegwiel",
+		"look_intake_title": "De inlaatkant: gasklephuis, inlaatspruitstuk en injectoren",
+		"look_exhaust_title": "De uitlaatkant: uitlaatspruitstuk en katalysator",
+		"run_speed": "Snelheid",
+		"run_slow": "Langzaam",
+		"run_medium": "Gemiddeld",
+		"run_fast": "Snel",
+		"run_btn": "Motor laten draaien",
+		"run_stop": "Stop",
+		"run_title": "Laat de motor in slow motion draaien en bekijk de vier slagen (G). De behuizingen worden glas, zodat de bewegende delen te zien zijn.",
+		"run_study_only": "De motor draait in Verkennen. Ga naar Verkennen om ernaar te kijken.",
+		"run_eyebrow": "Draaiend · de viertaktcyclus",
+		"run_name": "Inlaat · Compressie · Arbeid · Uitlaat",
+		"run_meta": "Ontstekingsvolgorde 1–3–4–2 · de krukas draait twee keer per cyclus, de nokkenassen één keer · G of Esc om te stoppen",
+		"stroke_intake": "Inlaat",
+		"stroke_compression": "Compressie",
+		"stroke_power": "Arbeid",
+		"stroke_exhaust": "Uitlaat",
+		"stroke_intake_text": "de zuiger gaat omlaag en de open inlaatkleppen laten een nevel van lucht en benzine binnen (blauw).",
+		"stroke_compression_text": "alle vier de kleppen zijn dicht; de zuiger komt omhoog en perst het mengsel samen tot een tiende van zijn volume (paars).",
+		"stroke_power_text": "de vonk ontsteekt het; het brandende gas duwt de zuiger omlaag (oranje). Dit is de enige slag die kracht levert.",
+		"stroke_exhaust_text": "de uitlaatkleppen gaan open en de stijgende zuiger duwt het verbrande gas naar buiten (grijs). Dan begint het opnieuw.",
+		"xray_title": "Door alles heen kijken en op het onderdeel eronder klikken (X)",
+		"peel_title": "Klik op een onderdeel om het te verbergen en te zien wat erachter zit. Shift-klik doet hetzelfde.",
+		"reset_title": "De motor of het getoonde onderdeel opnieuw in beeld brengen (R)",
+		"view_hint_narrow": "Zoom toont één systeem; de quiz gaat door. Uit elkaar opent de motor. Met röntgen tik je een onderdeel aan door alles ervoor heen.",
+		"bones": "Onderdelen",
+		"set_names": "Belangrijkste 44",
+		"set_all": "Alle 61",
+		"set_hint_names": "De 44 onderdelen waar elke automobilist van heeft gehoord, van het kleppendeksel tot de krukas. Elk exemplaar telt: klik op een willekeurige zuiger voor ‘Zuigers’.",
+		"set_hint_all": "Alle 61 onderdelen, tot en met de lagerschalen, drijfstangkappen, kettinggeleider en sensoren.",
+		"find_bone": "Onderdeel zoeken",
+		"search_ph": "bijv. zuiger, dynamo, nok",
+		"credit": "3D-model: in code gebouwd voor deze tool, {cc}. Gemaakt door @samplesize_1.",
+		"what_all": "Naar alle 61",
+		"what_names": "Naar de belangrijkste 44",
+		"thats_the_reveal": "Dat is: {name}. Klik op het oplichtende onderdeel.",
+		"show_hidden": {
+			"one": "{n} verborgen onderdeel tonen",
+			"other": "{n} verborgen onderdelen tonen"
+		},
+		"zoom_key_title": "Toets {k}. Toont dit systeem dicht en vervaagt de rest.",
+		"not_in_quiz": "{area}: dat systeem hoort niet bij deze quiz.",
+		"zoom_electrical": "Elektrisch",
+		"zoom_bottom": "Onderblok",
+		"zoom_top": "Bovenkant",
+		"zoom_air": "Inlaat",
+		"zoom_exhaust": "Uitlaat",
+		"zoom_lube": "Smering",
+		"zoom_cooling": "Koeling",
+		"zoom_belt": "Riemen",
+		"voice_listening": "Ik luister… zeg ‘cooling’, ‘bottom end’, ‘take it apart’, ‘run the engine’, ‘whole engine’",
+		"study_meta": "{i} van {n} · ← → om verder te gaan (de motor gaat open naarmate je dieper gaat), klik op een onderdeel, Esc om te wissen",
+		"peek_meta": "Niet in deze set: zet Onderdelen op alle 61 om erover overhoord te worden · ← → terug naar de lijst",
+		"no_bones": "Geen onderdelen in deze selectie",
+		"reveal_eyebrow": "Hier is het. Klik op het oplichtende onderdeel",
+		"rail_title": "Leer één systeem tegelijk",
+		"whole_body": "Hele motor",
+		"hint_study": "Loop met de pijltjes door de onderdelen, van buiten naar binnen: de motor gaat uit elkaar naarmate je dieper gaat. Klik op een onderdeel om het te benoemen, of druk op Motor laten draaien om hem aan het werk te zien. Geen score.",
+		"hint_practice": "Vind elk onderdeel. Fouten komen een paar vragen later terug tot je ze goed hebt. De motor gaat zo ver open als elk onderdeel nodig heeft; gebruik Uit elkaar of röntgen om bij de rest te komen.",
+		"hint_test": "Elk onderdeel één keer, op tijd, zonder hulp. Je beste score wordt in deze browser bewaard.",
+		"hints_hint_on": "Namen dragen hun andere gangbare namen en een hint, zoals ‘Oliecarter (oliepan)’ of ‘Krukaspoelie (trillingsdemper)’.",
+		"hints_hint_off": "Alleen namen, zoals ‘Oliecarter’ en ‘Krukaspoelie’.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> vorige / volgende · <kbd>G</kbd> motor laten draaien",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> inzoomen op een systeem · <kbd>[</kbd> <kbd>]</kbd> uit elkaar / in elkaar · <kbd>Esc</kbd> selectie wissen, dan uitzoomen · <kbd>V</kbd> spraak · <kbd>H</kbd> hints · <kbd>X</kbd> röntgen · <kbd>C</kbd> vrij zicht · <kbd>R</kbd> weergave herstellen",
+		"toast_hints_off": "Hints uit: alleen namen",
+		"peel_on": "Verbergmodus aan: klikken op een onderdeel verbergt het.",
+		"note_does": "Wat het doet:",
+		"note_where": "Waar:",
+		"note_fails": "Als het kapotgaat:"
+	},
+	"units": {
+		"valve_cover": [
+			"Kleppendeksel (nokkenasdeksel, tuimelaardeksel)",
+			"Kleppendeksel"
+		],
+		"oil_cap": [
+			"Olievuldop (hier giet je de olie in)",
+			"Olievuldop"
+		],
+		"ignition_coils": [
+			"Bobines (bobinestaven)",
+			"Bobines"
+		],
+		"oil_pan": [
+			"Oliecarter (oliepan)",
+			"Oliecarter"
+		],
+		"drain_plug": [
+			"Olieaftapplug (carterplug)",
+			"Olieaftapplug"
+		],
+		"throttle_body": [
+			"Gasklephuis (de luchtklep die het gaspedaal bedient)",
+			"Gasklephuis"
+		],
+		"intake_manifold": [
+			"Inlaatspruitstuk",
+			"Inlaatspruitstuk"
+		],
+		"fuel_rail": [
+			"Brandstofrail (voedt de injectoren)",
+			"Brandstofrail"
+		],
+		"injectors": [
+			"Injectoren (verstuivers)",
+			"Injectoren"
+		],
+		"exhaust_manifold": [
+			"Uitlaatspruitstuk (uitlaatbocht)",
+			"Uitlaatspruitstuk"
+		],
+		"cat": [
+			"Katalysator (kat)",
+			"Katalysator"
+		],
+		"o2_sensor": [
+			"Lambdasonde (zuurstofsensor)",
+			"Lambdasonde"
+		],
+		"crank_pulley": [
+			"Krukaspoelie (trillingsdemper)",
+			"Krukaspoelie"
+		],
+		"belt": [
+			"Multiriem (poly-V-riem, aandrijfriem)",
+			"Multiriem"
+		],
+		"belt_tensioner": [
+			"Riemspanner (houdt de riem strak)",
+			"Riemspanner"
+		],
+		"idler_pulley": [
+			"Geleiderol (leidt de riem)",
+			"Geleiderol"
+		],
+		"alternator": [
+			"Dynamo (wisselstroomdynamo; maakt de stroom)",
+			"Dynamo"
+		],
+		"ac_compressor": [
+			"Aircocompressor (pomp van de airco)",
+			"Aircocompressor"
+		],
+		"water_pump": [
+			"Waterpomp (koelvloeistofpomp)",
+			"Waterpomp"
+		],
+		"thermostat_housing": [
+			"Thermostaathuis (uitlaat van de koelvloeistof)",
+			"Thermostaathuis"
+		],
+		"coolant_sensor": [
+			"Koelvloeistoftemperatuursensor",
+			"Koelvloeistoftemperatuursensor"
+		],
+		"starter": [
+			"Startmotor (starter)",
+			"Startmotor"
+		],
+		"flywheel": [
+			"Vliegwiel",
+			"Vliegwiel"
+		],
+		"oil_filter": [
+			"Oliefilter",
+			"Oliefilter"
+		],
+		"dipstick": [
+			"Peilstok (oliepeilstok)",
+			"Peilstok"
+		],
+		"oil_pressure_switch": [
+			"Oliedrukschakelaar (oliedruksensor)",
+			"Oliedrukschakelaar"
+		],
+		"crank_sensor": [
+			"Krukaspositiesensor (krukassensor)",
+			"Krukaspositiesensor"
+		],
+		"knock_sensor": [
+			"Klopsensor (luistert naar pingelen)",
+			"Klopsensor"
+		],
+		"cam_sensor": [
+			"Nokkenaspositiesensor (nokkenassensor)",
+			"Nokkenaspositiesensor"
+		],
+		"timing_cover": [
+			"Distributiedeksel (voorste deksel)",
+			"Distributiedeksel"
+		],
+		"head": [
+			"Cilinderkop (de kop)",
+			"Cilinderkop"
+		],
+		"block": [
+			"Motorblok (cilinderblok)",
+			"Motorblok"
+		],
+		"thermostat": [
+			"Thermostaat",
+			"Thermostaat"
+		],
+		"timing_chain": [
+			"Distributieketting",
+			"Distributieketting"
+		],
+		"cam_sprockets": [
+			"Nokkenastandwielen (nokkenaskettingwielen)",
+			"Nokkenastandwielen"
+		],
+		"crank_sprocket": [
+			"Krukastandwiel (krukaskettingwiel)",
+			"Krukastandwiel"
+		],
+		"chain_tensioner": [
+			"Kettingspanner",
+			"Kettingspanner"
+		],
+		"chain_guide": [
+			"Kettinggeleider (glijrail)",
+			"Kettinggeleider"
+		],
+		"intake_cam": [
+			"Inlaatnokkenas (opent de inlaatkleppen)",
+			"Inlaatnokkenas"
+		],
+		"exhaust_cam": [
+			"Uitlaatnokkenas (opent de uitlaatkleppen)",
+			"Uitlaatnokkenas"
+		],
+		"cam_caps": [
+			"Nokkenaslagerkappen",
+			"Nokkenaslagerkappen"
+		],
+		"head_gasket": [
+			"Koppakking",
+			"Koppakking"
+		],
+		"oil_pump": [
+			"Oliepomp",
+			"Oliepomp"
+		],
+		"oil_pickup": [
+			"Oliezuigbuis (aanzuigbuis met zeef)",
+			"Oliezuigbuis"
+		],
+		"head_bolts": [
+			"Cilinderkopbouten",
+			"Cilinderkopbouten"
+		],
+		"spark_plugs": [
+			"Bougies",
+			"Bougies"
+		],
+		"tappets": [
+			"Klepstoters (kopstoters, nokvolgers)",
+			"Klepstoters"
+		],
+		"retainers": [
+			"Klepveerschotels",
+			"Klepveerschotels"
+		],
+		"valve_springs": [
+			"Klepveren",
+			"Klepveren"
+		],
+		"intake_valves": [
+			"Inlaatkleppen",
+			"Inlaatkleppen"
+		],
+		"exhaust_valves": [
+			"Uitlaatkleppen",
+			"Uitlaatkleppen"
+		],
+		"pistons": [
+			"Zuigers",
+			"Zuigers"
+		],
+		"comp_rings": [
+			"Compressieveren (de bovenste twee zuigerveren)",
+			"Compressieveren"
+		],
+		"oil_rings": [
+			"Olieschraapveer (de onderste zuigerveer)",
+			"Olieschraapveren"
+		],
+		"piston_pins": [
+			"Zuigerpennen",
+			"Zuigerpennen"
+		],
+		"rods": [
+			"Drijfstangen (drijfstangen, ‘pleuels’)",
+			"Drijfstangen"
+		],
+		"rod_caps": [
+			"Drijfstangkappen (kappen van de grote kop)",
+			"Drijfstangkappen"
+		],
+		"rod_bearings": [
+			"Drijfstanglagers (lagerschalen van de grote kop)",
+			"Drijfstanglagers"
+		],
+		"crankshaft": [
+			"Krukas",
+			"Krukas"
+		],
+		"main_bearings": [
+			"Hoofdlagers (lagerschalen van de krukas)",
+			"Hoofdlagers"
+		],
+		"main_caps": [
+			"Hoofdlagerkappen",
+			"Hoofdlagerkappen"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Kleppendeksel (nokkenasdeksel, tuimelaardeksel)",
+			"Kleppendeksel"
+		],
+		"oil_cap": [
+			"Olievuldop (hier giet je de olie in)",
+			"Olievuldop"
+		],
+		"ignition_coils": [
+			"Bobines (bobinestaven)",
+			"Bobines"
+		],
+		"oil_pan": [
+			"Oliecarter (oliepan)",
+			"Oliecarter"
+		],
+		"drain_plug": [
+			"Olieaftapplug (carterplug)",
+			"Olieaftapplug"
+		],
+		"throttle_body": [
+			"Gasklephuis (de luchtklep die het gaspedaal bedient)",
+			"Gasklephuis"
+		],
+		"intake_manifold": [
+			"Inlaatspruitstuk",
+			"Inlaatspruitstuk"
+		],
+		"fuel_rail": [
+			"Brandstofrail (voedt de injectoren)",
+			"Brandstofrail"
+		],
+		"injectors": [
+			"Injectoren (verstuivers)",
+			"Injectoren"
+		],
+		"exhaust_manifold": [
+			"Uitlaatspruitstuk (uitlaatbocht)",
+			"Uitlaatspruitstuk"
+		],
+		"cat": [
+			"Katalysator (kat)",
+			"Katalysator"
+		],
+		"o2_sensor": [
+			"Lambdasonde (zuurstofsensor)",
+			"Lambdasonde"
+		],
+		"crank_pulley": [
+			"Krukaspoelie (trillingsdemper)",
+			"Krukaspoelie"
+		],
+		"belt": [
+			"Multiriem (poly-V-riem, aandrijfriem)",
+			"Multiriem"
+		],
+		"belt_tensioner": [
+			"Riemspanner (houdt de riem strak)",
+			"Riemspanner"
+		],
+		"idler_pulley": [
+			"Geleiderol (leidt de riem)",
+			"Geleiderol"
+		],
+		"alternator": [
+			"Dynamo (wisselstroomdynamo; maakt de stroom)",
+			"Dynamo"
+		],
+		"ac_compressor": [
+			"Aircocompressor (pomp van de airco)",
+			"Aircocompressor"
+		],
+		"water_pump": [
+			"Waterpomp (koelvloeistofpomp)",
+			"Waterpomp"
+		],
+		"thermostat_housing": [
+			"Thermostaathuis (uitlaat van de koelvloeistof)",
+			"Thermostaathuis"
+		],
+		"coolant_sensor": [
+			"Koelvloeistoftemperatuursensor",
+			"Koelvloeistoftemperatuursensor"
+		],
+		"starter": [
+			"Startmotor (starter)",
+			"Startmotor"
+		],
+		"flywheel": [
+			"Vliegwiel",
+			"Vliegwiel"
+		],
+		"oil_filter": [
+			"Oliefilter",
+			"Oliefilter"
+		],
+		"dipstick": [
+			"Peilstok (oliepeilstok)",
+			"Peilstok"
+		],
+		"oil_pressure_switch": [
+			"Oliedrukschakelaar (oliedruksensor)",
+			"Oliedrukschakelaar"
+		],
+		"crank_sensor": [
+			"Krukaspositiesensor (krukassensor)",
+			"Krukaspositiesensor"
+		],
+		"knock_sensor": [
+			"Klopsensor (luistert naar pingelen)",
+			"Klopsensor"
+		],
+		"cam_sensor": [
+			"Nokkenaspositiesensor (nokkenassensor)",
+			"Nokkenaspositiesensor"
+		],
+		"timing_cover": [
+			"Distributiedeksel (voorste deksel)",
+			"Distributiedeksel"
+		],
+		"head": [
+			"Cilinderkop (de kop)",
+			"Cilinderkop"
+		],
+		"block": [
+			"Motorblok (cilinderblok)",
+			"Motorblok"
+		],
+		"thermostat": [
+			"Thermostaat",
+			"Thermostaat"
+		],
+		"timing_chain": [
+			"Distributieketting",
+			"Distributieketting"
+		],
+		"cam_sprockets": [
+			"Nokkenastandwielen (nokkenaskettingwielen)",
+			"Nokkenastandwielen"
+		],
+		"crank_sprocket": [
+			"Krukastandwiel (krukaskettingwiel)",
+			"Krukastandwiel"
+		],
+		"chain_tensioner": [
+			"Kettingspanner",
+			"Kettingspanner"
+		],
+		"chain_guide": [
+			"Kettinggeleider (glijrail)",
+			"Kettinggeleider"
+		],
+		"camshafts": [
+			"Nokkenassen (nokken)",
+			"Nokkenassen"
+		],
+		"cam_caps": [
+			"Nokkenaslagerkappen",
+			"Nokkenaslagerkappen"
+		],
+		"head_gasket": [
+			"Koppakking",
+			"Koppakking"
+		],
+		"oil_pump": [
+			"Oliepomp",
+			"Oliepomp"
+		],
+		"oil_pickup": [
+			"Oliezuigbuis (aanzuigbuis met zeef)",
+			"Oliezuigbuis"
+		],
+		"head_bolts": [
+			"Cilinderkopbouten",
+			"Cilinderkopbouten"
+		],
+		"spark_plugs": [
+			"Bougies",
+			"Bougies"
+		],
+		"tappets": [
+			"Klepstoters (kopstoters, nokvolgers)",
+			"Klepstoters"
+		],
+		"retainers": [
+			"Klepveerschotels",
+			"Klepveerschotels"
+		],
+		"valve_springs": [
+			"Klepveren",
+			"Klepveren"
+		],
+		"intake_valves": [
+			"Inlaatkleppen",
+			"Inlaatkleppen"
+		],
+		"exhaust_valves": [
+			"Uitlaatkleppen",
+			"Uitlaatkleppen"
+		],
+		"pistons": [
+			"Zuigers",
+			"Zuigers"
+		],
+		"piston_rings": [
+			"Zuigerveren",
+			"Zuigerveren"
+		],
+		"piston_pins": [
+			"Zuigerpennen",
+			"Zuigerpennen"
+		],
+		"rods": [
+			"Drijfstangen (drijfstangen, ‘pleuels’)",
+			"Drijfstangen"
+		],
+		"rod_bearings": [
+			"Drijfstanglagers (lagerschalen van de grote kop)",
+			"Drijfstanglagers"
+		],
+		"crankshaft": [
+			"Krukas",
+			"Krukas"
+		],
+		"main_bearings": [
+			"Hoofdlagers (lagerschalen van de krukas)",
+			"Hoofdlagers"
+		],
+		"main_caps": [
+			"Hoofdlagerkappen",
+			"Hoofdlagerkappen"
+		]
+	},
+	"regions": {
+		"bottom": "Onderblok",
+		"top": "Bovenkant",
+		"air": "Lucht en brandstof",
+		"exhaust": "Uitlaat",
+		"electrical": "Ontsteking en elektriciteit",
+		"lube": "Smering",
+		"cooling": "Koeling",
+		"belt": "Riemaandrijving"
+	},
+	"subs": {
+		"b_block": "Blok en krukas",
+		"b_pistons": "Zuigers en drijfstangen",
+		"t_head": "Kop en deksels",
+		"t_valves": "Nokken en kleppen",
+		"t_timing": "Distributie",
+		"air_all": "Lucht en brandstof",
+		"exhaust_all": "Uitlaat",
+		"e_ignition": "Ontsteking",
+		"e_power": "Starten en laden",
+		"e_sensors": "Sensoren",
+		"lube_all": "Smering",
+		"cooling_all": "Koeling",
+		"belt_all": "Riemaandrijving"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Sluit de bovenkant van de cilinderkop af, zodat de olie die over de nokkenassen spat binnen blijft. Langs de rand loopt een rubberen pakking.",
+			"where": "Het deksel helemaal boven op de motor; de bobines en de olievuldop zitten erop.",
+			"fails": "De pakking wordt met de jaren hard en laat olie langs de zijkant van de motor lopen: een van de meest voorkomende olielekken, en goedkoop te verhelpen."
+		},
+		"oil_cap": {
+			"does": "Sluit de opening af waar verse olie in wordt gegoten.",
+			"where": "Boven op het kleppendeksel, meestal gemarkeerd met een oliekannetje of de oliesoort.",
+			"fails": "Zit hij los of ontbreekt hij, dan spuit er olie over de motor. Mayonaise-achtige drab eronder kan wijzen op veel korte ritten, of op koelvloeistof die in de olie komt."
+		},
+		"ignition_coils": {
+			"does": "Zetten de 12 volt van de accu om in de tienduizenden volts die een vonk nodig heeft. Hier heeft elke bougie een eigen bobine die er direct op zit (bobinestaaf).",
+			"where": "Een rij van vier op het kleppendeksel, elk met een elektrische stekker.",
+			"fails": "Een kapotte bobine laat één cilinder niet ontsteken: een ontstekingsfout. De motor schudt, verliest vermogen en het motorstoringslampje knippert."
+		},
+		"head": {
+			"does": "Sluit de bovenkant van de cilinders af en vormt het dak van elke verbrandingskamer. Draagt de kleppen, nokkenassen en bougies, met kanalen voor de lucht naar binnen, de uitlaatgassen naar buiten, de koelvloeistof en de olie.",
+			"where": "Het grote aluminium gietstuk tussen het motorblok en het kleppendeksel.",
+			"fails": "Oververhitting kan hem kromtrekken of laten scheuren, en een kromgetrokken kop kan de koppakking laten doorslaan."
+		},
+		"block": {
+			"does": "Het hoofdlichaam van de motor. De vier cilinders geleiden de zuigers, de krukas draait in lagers langs de onderkant en koelvloeistof stroomt door kanalen rond de cilinders.",
+			"where": "Het grootste gietstuk, midden in alles; bijna elk ander onderdeel is eraan vastgeschroefd.",
+			"fails": "Gaat zelden kapot. Ernstige oververhitting, of koelvloeistof die bevriest, kan het laten scheuren; versleten cilinderwanden laten de motor olie verbranden."
+		},
+		"oil_pan": {
+			"does": "Bevat de olievoorraad van de motor (hier vier tot vijf liter) en sluit de onderkant van de motor af.",
+			"where": "De bak onder het motorblok: het laagste deel van de motor.",
+			"fails": "Hij zit laag, dus een stoeprand of rommel op de weg kan hem deuken; de pakking en de aftapplug zijn veelvoorkomende lekplekken."
+		},
+		"drain_plug": {
+			"does": "Wordt bij elke olieverversing losgedraaid om de oude olie eruit te laten lopen.",
+			"where": "Eén bout laag op de zijkant van het diepe deel van het oliecarter.",
+			"fails": "Te vast aandraaien trekt de schroefdraad in het carter kapot; het oude afdichtringetje opnieuw gebruiken kan een druppellek geven."
+		},
+		"throttle_body": {
+			"does": "Een huis met een klep (de vlinderklep) die bepaalt hoeveel lucht de motor aanzuigt. Gas geven opent hem; meer lucht, met de bijpassende brandstof, betekent meer vermogen.",
+			"where": "Bij de ingang van het inlaatspruitstuk, waar de leiding van het luchtfilter aansluit.",
+			"fails": "Rond de klep hoopt zich koolaanslag op: onrustig of wisselend stationair toerental. Schoonmaken verhelpt het meestal."
+		},
+		"intake_manifold": {
+			"does": "Verdeelt de aangezogen lucht gelijk over de vier cilinders: één verdeelkamer (het plenum) met een buis (een inlaatpijp) naar de inlaatpoorten van elke cilinder.",
+			"where": "Het stel van vier gebogen buizen aan de inlaatkant van de cilinderkop.",
+			"fails": "Een lekkende pakking of een gescheurd spruitstuk laat lucht binnen die de motorcomputer niet heeft gemeten (valse lucht): onrustig stationair toerental en een foutcode voor een te arm mengsel."
+		},
+		"fuel_rail": {
+			"does": "Een buis die benzine onder druk houdt en alle vier injectoren voedt.",
+			"where": "De rechte buis dwars over de bovenkant van de injectoren.",
+			"fails": "Gaat zelf zelden kapot; lekkende afdichtingen van de injectoren, waar ze op de rail aansluiten, geven een benzinelucht, en dat is brandgevaarlijk."
+		},
+		"injectors": {
+			"does": "Elektrisch geopende sproeiers die een fijne nevel benzine in de lucht spuiten, vlak voor de inlaatkleppen; elke injector gaat een paar duizendsten van een seconde open. Deze motor spuit in de inlaatpoorten in; veel nieuwere motoren spuiten rechtstreeks in de cilinder (directe inspuiting).",
+			"where": "Eén per cilinder, tussen de brandstofrail en het inlaatspruitstuk.",
+			"fails": "Verstopte of lekkende injectoren veroorzaken ontstekingsfouten, onregelmatig lopen en een hoog brandstofverbruik."
+		},
+		"exhaust_manifold": {
+			"does": "Verzamelt het verbrande gas uit de vier uitlaatpoorten en leidt het naar één pijp.",
+			"where": "De vier pijpen aan de uitlaatkant van de cilinderkop: een van de heetste delen aan de buitenkant van de motor.",
+			"fails": "Door het steeds opwarmen en afkoelen scheurt het of slaat de pakking door: een tikkend geluid dat het hardst is als de motor koud is."
+		},
+		"cat": {
+			"does": "Reinigt de uitlaatgassen. Binnenin zet een keramische honingraat, bedekt met platina, palladium en rodium, koolmonoxide, onverbrande brandstof en stikstofoxiden om in kooldioxide, water en stikstof.",
+			"where": "De bus in de uitlaat, direct na het spruitstuk.",
+			"fails": "Raakt verstopt of werkt niet meer na ontstekingsfouten of olieverbranding: vermogensverlies, een geur van rotte eieren, afkeuring bij de uitlaatgastest. Dieven stelen hem ook om de edelmetalen."
+		},
+		"o2_sensor": {
+			"does": "Meet de zuurstof die in de uitlaatgassen over is, zodat de motorcomputer het lucht-brandstofmengsel goed kan houden.",
+			"where": "In de uitlaat geschroefd, vlak voor de katalysator; de meeste auto’s hebben er nog een erachter, die hier niet is afgebeeld.",
+			"fails": "Een trage of kapotte sonde verhoogt het verbruik en laat het motorstoringslampje branden."
+		},
+		"crank_pulley": {
+			"does": "Vastgeschroefd aan de voorkant van de krukas drijft hij de riem aan. Een rubberen ring erin dempt de torsietrillingen van de krukas: vandaar zijn andere naam, ‘trillingsdemper’.",
+			"where": "De grote poelie onderaan de voorkant van de motor.",
+			"fails": "Het rubber scheurt met de jaren en de buitenring slipt of slingert: piepende riem, trillingen, afstelmerktekens die niet meer kloppen."
+		},
+		"belt": {
+			"does": "Eén lange geribbelde riem die de draaiing van de krukas overbrengt op de dynamo, de waterpomp en de aircocompressor.",
+			"where": "Loopt in een lus om de poelies aan de voorkant van de motor.",
+			"fails": "Scheurt en piept met de jaren. Knapt hij, dan laadt de accu niet meer en stopt (hier) de waterpomp, zodat de motor binnen enkele minuten oververhit raakt."
+		},
+		"belt_tensioner": {
+			"does": "Een verende arm met een poelie die op de riem drukt om hem strak te houden terwijl hij uitrekt en slijt.",
+			"where": "Een gladde poelie op een geveerde arm, die op de achterkant van de riem drukt.",
+			"fails": "Een slappe veer laat de riem slippen en piepen; een versleten poelielager jankt of rommelt."
+		},
+		"idler_pulley": {
+			"does": "Een vrij draaiende poelie die de riem langs zijn route leidt en een lang stuk ervan stabiel houdt.",
+			"where": "Een kleine gladde poelie die de achterkant van de riem raakt, op het bovenste stuk.",
+			"fails": "Het lager droogt uit en jankt of rommelt."
+		},
+		"alternator": {
+			"does": "Een generator die door de riem wordt aangedreven. Hij voedt alles wat elektrisch is zolang de motor draait en laadt de accu weer op.",
+			"where": "De aluminium trommel aan de voorkant, aan de inlaatkant, met een band koperen wikkelingen rond het midden.",
+			"fails": "Acculampje aan, verlichting die zwakker wordt, daarna een lege accu."
+		},
+		"ac_compressor": {
+			"does": "Pompt het koudemiddel rond door de airco. Een elektromagnetische koppeling in de poelie schakelt alleen in als er gekoeld moet worden.",
+			"where": "Laag aan de voorkant van de motor, onder de dynamo, met twee aansluitingen voor koudemiddelleidingen.",
+			"fails": "Geen koude lucht; een vastgelopen compressor kan de riem aan flarden trekken."
+		},
+		"water_pump": {
+			"does": "Duwt koelvloeistof door het blok en de kop en naar de radiateur. Binnenin wordt een schoepenwiel door de riem rondgedraaid.",
+			"where": "Aan de voorkant van de motor, aan de uitlaatkant, achter zijn poelie, met een slangaansluiting.",
+			"fails": "De asafdichting lekt (koelvloeistof druppelt aan de voorkant) of het lager bromt. Stopt hij, dan raakt de motor oververhit."
+		},
+		"thermostat_housing": {
+			"does": "De uitgang van de koelvloeistof uit de kop naar de radiateurslang; de thermostaat zit erin.",
+			"where": "Een kleine aluminium bocht met een slangaansluiting, hier aan de achterkant van de kop.",
+			"fails": "De pakking begeeft het, of een kunststof huis scheurt, en de koelvloeistof lekt weg."
+		},
+		"thermostat": {
+			"does": "Een klep die wordt bediend door een wasbolletje. Koud blijft hij dicht, zodat de motor snel opwarmt; bij ongeveer 90 °C smelt de was en zet uit, waardoor de klep openduwt en koelvloeistof naar de radiateur stroomt.",
+			"where": "In het thermostaathuis.",
+			"fails": "Blijft hij dicht hangen, dan raakt de motor oververhit. Blijft hij open hangen, dan wordt de motor nooit goed warm en blaast de kachel koel."
+		},
+		"coolant_sensor": {
+			"does": "Vertelt de motorcomputer en de temperatuurmeter op het dashboard hoe heet de koelvloeistof is. Een koude motor krijgt extra brandstof.",
+			"where": "In het thermostaathuis geschroefd.",
+			"fails": "Verkeerde waarden geven slecht starten, een hoog verbruik of een koelventilator die nooit aanslaat."
+		},
+		"starter": {
+			"does": "Een sterke elektromotor die de motor ronddraait om hem te starten. De magneetschakelaar duwt een klein tandwiel in de tandkrans van het vliegwiel en zet de elektromotor aan.",
+			"where": "Laag aan de inlaatkant, achteraan het blok, naast het vliegwiel; de kleine cilinder erbovenop is de magneetschakelaar.",
+			"fails": "Een klik, maar de motor draait niet, of hij draait langzaam, ook met een goede accu."
+		},
+		"flywheel": {
+			"does": "Een zwaar stalen wiel aan de achterkant van de krukas. Zijn vaart draagt de motor soepel van de ene arbeidsslag naar de volgende. De startmotor draait het rond via de tandkrans op de rand, en de koppeling drukt tegen het vlak.",
+			"where": "De grote getande schijf aan de achterkant van de motor.",
+			"fails": "Het wrijvingsvlak verglaast of scheurt door slijtage van de koppeling; beschadigde tanden van de tandkrans laten de startmotor knarsen."
+		},
+		"oil_filter": {
+			"does": "Vangt vuil en metaaldeeltjes op terwijl de oliepomp alle olie erdoorheen duwt.",
+			"where": "De bus die aan de inlaatkant op het blok is geschroefd.",
+			"fails": "Wordt bij elke olieverversing vervangen. Een verstopt filter opent zijn bypassklep en laat vuile olie door."
+		},
+		"dipstick": {
+			"does": "Een metalen strip met markeringen die tot in het oliecarter reikt, om het oliepeil te controleren.",
+			"where": "De ringvormige greep (vaak geel) boven op een dun buisje.",
+			"fails": "Zit hij er niet helemaal in, dan ontsnapt er olienevel; een peil dat steeds daalt, betekent dat de motor olie verbrandt of lekt."
+		},
+		"oil_pressure_switch": {
+			"does": "Laat het rode oliedruklampje (het oliekannetje) branden als de oliedruk te laag wordt.",
+			"where": "In het blok geschroefd, bij het oliefilter.",
+			"fails": "Een kapotte schakelaar lekt olie of geeft een valse waarschuwing. Een echte waarschuwing betekent dat de motor direct moet worden afgezet."
+		},
+		"crank_sensor": {
+			"does": "Leest de precieze stand en het toerental van de krukas, zodat de motorcomputer weet wanneer hij elke vonk en elke injector moet aansturen.",
+			"where": "Aan de inlaatkant van het blok, bij het vliegwiel.",
+			"fails": "De motor slaat af of start niet: het is een van de weinige sensoren waar een motor niet zonder kan lopen."
+		},
+		"knock_sensor": {
+			"does": "Een microfoonachtige sensor, op het blok geschroefd. Hij hoort pingelen (brandstof die explodeert in plaats van gelijkmatig te verbranden), zodat de motorcomputer de vonk later kan laten komen.",
+			"where": "Aan de inlaatkant van het blok, tussen de twee middelste cilinders.",
+			"fails": "De motorcomputer laat de vonk voor de zekerheid later komen: minder vermogen, hoger verbruik."
+		},
+		"cam_sensor": {
+			"does": "Leest de stand van de nokkenas, waaruit de motorcomputer afleidt in welke slag elke cilinder zit.",
+			"where": "Op het kleppendeksel, boven het achterste uiteinde van de uitlaatnokkenas.",
+			"fails": "Traag starten, onregelmatig lopen, een foutcode."
+		},
+		"timing_cover": {
+			"does": "Omsluit de distributieketting en houdt de olie ervan binnen. De keerring rond de voorkant van de krukas zit erin.",
+			"where": "Het hoge aluminium deksel aan de voorkant van de motor, achter de riem.",
+			"fails": "De pakking of de keerring van de krukas lekt, en olie loopt langs de voorkant van de motor naar beneden."
+		},
+		"timing_chain": {
+			"does": "Verbindt de krukas met de twee nokkenassen, zodat ze precies gelijk blijven lopen: de nokkenassen draaien één keer rond op elke twee omwentelingen van de krukas. Veel motoren gebruiken in plaats daarvan een rubberen getande riem.",
+			"where": "Achter het distributiedeksel, in een lus om drie tandwielen.",
+			"fails": "Rekt uit door slijtage en ratelt bij een koude start. Springt hij over tanden of breekt hij, dan openen de kleppen op het verkeerde moment en kunnen ze de zuigers raken."
+		},
+		"cam_sprockets": {
+			"does": "De tandwielen op de voorkant van de nokkenassen, die door de ketting worden rondgedraaid. Elk heeft twee keer zoveel tanden als het krukastandwiel, dus de nokkenassen draaien op halve snelheid.",
+			"where": "De twee grote tandwielen bovenaan de ketting.",
+			"fails": "Versleten, haakvormige tanden laten de ketting overspringen."
+		},
+		"crank_sprocket": {
+			"does": "Het kleine tandwiel op de voorkant van de krukas dat de distributieketting aandrijft.",
+			"where": "Onderaan de ketting, half zo groot als de nokkenastandwielen.",
+			"fails": "Slijt samen met de ketting; ze worden als set vervangen."
+		},
+		"chain_tensioner": {
+			"does": "Neemt de speling uit de ketting: een plunjer, geduwd door een veer en door de oliedruk, drukt een scharnierende arm tegen de slappe kant van de ketting.",
+			"where": "De gebogen arm langs het deel van de ketting aan de uitlaatkant, en het kleine huis dat erop drukt.",
+			"fails": "Een zwakke spanner laat de ketting slaan: geratel bij het starten, voordat de oliedruk is opgebouwd."
+		},
+		"chain_guide": {
+			"does": "Een vaste rail met een glad kunststof loopvlak die de strakke kant van de ketting stabiel houdt.",
+			"where": "Langs het deel van de ketting aan de inlaatkant, tegenover de spanner.",
+			"fails": "Het kunststof loopvlak slijt door of brokkelt af, en de stukken komen in het oliecarter terecht."
+		},
+		"camshafts": {
+			"does": "Assen met eivormige nokken. Als een nokkenas draait, duwt elke nok een klep open en laat hem weer sluiten. Twee nokkenassen boven op de kop maken hiervan een motor met ‘dubbele bovenliggende nokkenas’ (DOHC).",
+			"where": "Ze liggen in de lengte boven op de kop, onder het kleppendeksel; de ene bedient de inlaatkleppen, de andere de uitlaatkleppen.",
+			"fails": "Bij te weinig olie slijten de nokken af: de kleppen gaan minder ver open, en de motor tikt en verliest vermogen."
+		},
+		"intake_cam": {
+			"does": "De acht nokken openen de inlaatkleppen en laten lucht en brandstof in elke cilinder terwijl de zuiger daarvan omlaag gaat.",
+			"where": "De nokkenas aan de kant van het inlaatspruitstuk op de kop.",
+			"fails": "Bij te weinig olie slijten de nokken af: de kleppen gaan minder ver open, en de motor tikt en verliest vermogen."
+		},
+		"exhaust_cam": {
+			"does": "De acht nokken openen de uitlaatkleppen en laten het verbrande gas naar buiten terwijl elke zuiger omhoog komt.",
+			"where": "De nokkenas aan de kant van het uitlaatspruitstuk op de kop.",
+			"fails": "Bij te weinig olie slijten de nokken af: de kleppen gaan minder ver open, en de motor tikt en verliest vermogen."
+		},
+		"cam_caps": {
+			"does": "Klemmen elke nokkenas vast in zijn lagers in de kop.",
+			"where": "De rij kleine boogjes die over elke nokkenas zijn geschroefd.",
+			"fails": "Elke kap moet terug op zijn eigen plek en in volgorde worden aangehaald; een verwisselde of te vast aangehaalde kap kan een nokkenas laten vastlopen of breken."
+		},
+		"head_gasket": {
+			"does": "Dicht de naad tussen blok en kop af: houdt het brandende gas in de cilinders, en de koelvloeistof en olie in hun eigen kanalen.",
+			"where": "De dunne plaat tussen het blok en de kop, met een stalen ring rond elke cilinder.",
+			"fails": "Een ‘doorgeslagen’ koppakking laat gas, koelvloeistof en olie mengen: witte rook uit de uitlaat, verlies van koelvloeistof, melkachtige olie, oververhitting."
+		},
+		"oil_pump": {
+			"does": "Aangedreven door de voorkant van de krukas zuigt hij olie uit het carter en perst die onder druk door het filter naar elk lager.",
+			"where": "Rond de voorkant van de krukas, achter de distributieketting.",
+			"fails": "Lage oliedruk. Zonder olie kunnen lagers binnen enkele seconden kapot zijn."
+		},
+		"oil_pickup": {
+			"does": "Het rietje van de oliepomp: een buis die tot op de bodem van het carter reikt, met een gaaszeef die grof vuil tegenhoudt.",
+			"where": "In het oliecarter.",
+			"fails": "Drab kan de zeef verstoppen, zodat de pomp te weinig olie krijgt."
+		},
+		"head_bolts": {
+			"does": "Tien lange bouten die de kop op de pakking en het blok klemmen, elk met een kracht van enkele tonnen.",
+			"where": "Van boven naar beneden door de kop, tussen de nokkenassen.",
+			"fails": "Ze rekken uit bij het aanhalen, daarom zijn veel ervan voor eenmalig gebruik; ongelijkmatig aanhalen kan de kop kromtrekken."
+		},
+		"spark_plugs": {
+			"does": "Maken de vonk die het lucht-brandstofmengsel ontsteekt: de hoogspanning van de bobine springt over de kleine elektrodenafstand aan de punt van de bougie, in de verbrandingskamer.",
+			"where": "Eén per cilinder, in het midden van het dak van de verbrandingskamer geschroefd, onderin een diepe schacht.",
+			"fails": "Versleten of vervuilde bougies veroorzaken ontstekingsfouten en slecht starten. Hun kleur laat zien hoe de motor verbrandt."
+		},
+		"tappets": {
+			"does": "Kopjes tussen een nok en het uiteinde van een klep: de nok duwt de stoter, de stoter duwt de klep.",
+			"where": "Ze glijden in boringen in de kop, één boven elke klep.",
+			"fails": "Door slijtage ontstaat er speling tussen nok en stoter: de motor tikt."
+		},
+		"retainers": {
+			"does": "Een klein schoteltje dat boven aan de klepsteel vastzit en het bovenste uiteinde van de veer vasthoudt, zodat de veer de klep dicht kan trekken.",
+			"where": "Boven op elke klepveer.",
+			"fails": "Laat er een los, dan valt de klep in de cilinder en vernielt de motor."
+		},
+		"valve_springs": {
+			"does": "Laten elke klep weer dichtklappen zodra de nok voorbij is.",
+			"where": "Om elke klepsteel gewonden, onder de stoter.",
+			"fails": "Een zwakke of gebroken veer laat de klep bij hoge toerentallen zweven (te laat sluiten): een ontstekingsfout, en de klep kan de zuiger raken."
+		},
+		"intake_valves": {
+			"does": "Gaan open om lucht en brandstof in de cilinder te laten, en sluiten hem dan af voor de compressie en de verbranding. Ze zijn het grootste paar, omdat gas aanzuigen moeilijker is dan het naar buiten duwen.",
+			"where": "Twee per cilinder, aan de inlaatkant van elke verbrandingskamer.",
+			"fails": "Koolaanslag op de klep of de klepzitting zorgt dat hij niet meer afdicht: compressieverlies."
+		},
+		"exhaust_valves": {
+			"does": "Gaan open om het verbrande gas naar buiten te laten. Ze zijn het kleinste paar en worden roodgloeiend, daarom zijn ze van hittebestendig staal.",
+			"where": "Twee per cilinder, aan de uitlaatkant van elke verbrandingskamer.",
+			"fails": "Een ‘verbrande’ klep dicht niet meer af: een dode cilinder met lage compressie."
+		},
+		"pistons": {
+			"does": "Glijden op en neer in de cilinders. Brandend gas duwt elke zuiger omlaag met een kracht van enkele tonnen: die duw is het vermogen van de motor.",
+			"where": "De aluminium onderdelen in de cilinders; de uitsparingen in hun bovenkant maken ruimte voor de kleppen.",
+			"fails": "Oververhitting of pingelen kan ze laten scheuren of smelten. Versleten zuigers klapperen als de motor koud is (‘zuigerklappen’)."
+		},
+		"piston_rings": {
+			"does": "Verende, gespleten zuigerveren in groeven rond de zuiger. De bovenste twee dichten het gas boven de zuiger af; de onderste schraapt olie van de cilinderwand.",
+			"where": "Drie veren dicht bij de bovenkant van elke zuiger.",
+			"fails": "Versleten veren laten gas langs blazen (compressieverlies) en olie verbranden (blauwe rook)."
+		},
+		"comp_rings": {
+			"does": "De bovenste twee veren: ze dichten het brandende gas boven de zuiger af en voeren de warmte van de zuiger af naar de cilinderwand.",
+			"where": "De twee smalle veren het dichtst bij de bovenkant van elke zuiger.",
+			"fails": "Versleten veren laten gas langs blazen naar het carter: verlies van compressie en vermogen."
+		},
+		"oil_rings": {
+			"does": "De onderste veer: schraapt overtollige olie van de cilinderwand en voert die terug naar het carter via gaatjes in de zuiger erachter.",
+			"where": "De bredere, onderste veer op elke zuiger.",
+			"fails": "Versleten of vastgekoekt laat hij olie omhoog in de verbrandingskamer, waar die verbrandt: blauwe rook en een dalend oliepeil."
+		},
+		"piston_pins": {
+			"does": "Een holle stalen pen die de zuiger scharnierend verbindt met de bovenkant van zijn drijfstang.",
+			"where": "Dwars door elke zuiger, door gaten in de zijkanten net onder de veren.",
+			"fails": "Slijtage geeft een lichte dubbele klop."
+		},
+		"rods": {
+			"does": "Verbinden elke zuiger met de krukas en zetten de op-en-neergaande beweging van de zuiger om in de draaiing van de krukas.",
+			"where": "Onder elke zuiger: de kleine kop houdt de zuigerpen vast, en de grote kop, gedeeld en met een vastgeschroefde kap, zit om een krukpen.",
+			"fails": "‘Een drijfstang door het blok’: een drijfstang breekt of zijn lager bezwijkt, en de drijfstang kan door het blok slaan."
+		},
+		"rod_caps": {
+			"does": "De onderste helft van de grote kop van de drijfstang, om de krukpen heen vastgeschroefd.",
+			"where": "Onder elke krukpen, vastgehouden door twee bouten.",
+			"fails": "Elke kap is samen met zijn eigen drijfstang bewerkt en moet daar weer op, met dezelfde kant naar voren, anders kan het lager bezwijken."
+		},
+		"rod_bearings": {
+			"does": "Dunne schalen van zacht metaal tussen de drijfstang en de krukpen. Terwijl de motor draait, drijft de pen op een film van olie onder druk en raakt ze niet.",
+			"where": "In helften in de grote kop van elke drijfstang.",
+			"fails": "Bij te weinig olie slijten ze en kloppen ze (‘drijfstanglagerklop’), daarna draaien ze mee in de drijfstang en vernielen ze de krukpen."
+		},
+		"crankshaft": {
+			"does": "Zet de op-en-neergaande beweging van de zuigers om in draaiing. Elke drijfstang duwt op een excentrische krukpen (een kruk); contragewichten aan de overkant balanceren die.",
+			"where": "In de lengte onderin het blok, in vijf hoofdlagers. De voorkant draagt het distributietandwiel en de riempoelie, de achterkant het vliegwiel.",
+			"fails": "Bij te weinig olie slijten de lagertappen en krijgen ze krassen; zelden scheurt hij."
+		},
+		"main_bearings": {
+			"does": "Schalen van zacht lagermetaal waarin de krukas draait, drijvend op olie onder druk.",
+			"where": "Vijf paar: de bovenste helften in het blok, de onderste in de hoofdlagerkappen.",
+			"fails": "Versleten lagers geven een lage oliedruk en een diepe klop onder belasting."
+		},
+		"main_caps": {
+			"does": "Vijf ijzeren bogen die van onderen in het blok worden geschroefd en de krukas in zijn lagers houden.",
+			"where": "Onder de krukas, afgedekt door het oliecarter.",
+			"fails": "Elke kap is ter plekke samen met het blok bewerkt en moet terug op dezelfde plek, met dezelfde kant naar voren, anders loopt de krukas aan."
+		}
+	}
+}

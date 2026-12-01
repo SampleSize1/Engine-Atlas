@@ -1,0 +1,919 @@
+{
+	"ui": {
+		"canvas_aria": "Motor de carro em 3D. Arraste para girar, role ou faça pinça para dar zoom, clique numa peça para selecioná-la.",
+		"rail_aria": "Sistemas do motor",
+		"loading_name": "Motor",
+		"sub": "Aprenda cada peça de um motor",
+		"review_hint": "Clique em qualquer peça para ver o nome dela.",
+		"voice_title": "Comandos de voz (V), só em inglês. Diga um sistema ou uma vista, como “cooling”, “take it apart”, “run the engine” ou “whole engine”.",
+		"explode": "Desmontar",
+		"explode_aria": "Quanto o motor está desmontado",
+		"ex_0": "Montado",
+		"ex_1": "Sem tampas",
+		"ex_2": "Sem cabeçote",
+		"ex_3": "Tudo desmontado",
+		"ex_0_title": "O motor inteiro, como fica no carro",
+		"ex_1_title": "As tampas, coletores e peças parafusadas retiradas",
+		"ex_2_title": "O cabeçote e a corrente de comando também fora do bloco",
+		"ex_3_title": "Cada peça separada: pistões fora, virabrequim embaixo, válvulas fora do cabeçote",
+		"look_front": "Frente",
+		"look_rear": "Traseira",
+		"look_intake": "Admissão",
+		"look_exhaust": "Escape",
+		"look_bottom": "Embaixo",
+		"look_front_title": "A frente do motor: a correia e, atrás da tampa, a corrente de comando",
+		"look_rear_title": "A traseira: o lado do volante do motor",
+		"look_intake_title": "O lado da admissão: corpo de borboleta, coletor de admissão e bicos injetores",
+		"look_exhaust_title": "O lado do escape: coletor de escape e catalisador",
+		"run_speed": "Velocidade",
+		"run_slow": "Lenta",
+		"run_medium": "Média",
+		"run_fast": "Rápida",
+		"run_btn": "Ligar o motor",
+		"run_stop": "Parar",
+		"run_title": "Faça o motor funcionar em câmera lenta e veja os quatro tempos (G). As carcaças viram vidro para mostrar as peças que se movem.",
+		"run_study_only": "O motor funciona em Explorar. Mude para Explorar para vê-lo.",
+		"run_eyebrow": "Funcionando · o ciclo de quatro tempos",
+		"run_name": "Admissão · Compressão · Explosão · Escape",
+		"run_meta": "Ordem de ignição 1–3–4–2 · o virabrequim dá duas voltas por ciclo, os comandos de válvulas uma · G ou Esc para parar",
+		"stroke_intake": "Admissão",
+		"stroke_compression": "Compressão",
+		"stroke_power": "Explosão",
+		"stroke_exhaust": "Escape",
+		"stroke_intake_text": "o pistão desce e as válvulas de admissão abertas deixam entrar uma névoa de ar e gasolina (azul).",
+		"stroke_compression_text": "as quatro válvulas se fecham; o pistão sobe e comprime a mistura a um décimo do volume (violeta).",
+		"stroke_power_text": "a faísca a acende; o gás queimando empurra o pistão para baixo (laranja). É o único tempo que gera força.",
+		"stroke_exhaust_text": "as válvulas de escape se abrem e o pistão, subindo, empurra o gás queimado para fora (cinza). Depois tudo recomeça.",
+		"xray_title": "Ver através de tudo e clicar na peça embaixo (X)",
+		"peel_title": "Clique numa peça para escondê-la e ver o que tem atrás. Shift + clique faz o mesmo.",
+		"reset_title": "Reenquadrar o motor ou a peça mostrada (R)",
+		"view_hint_narrow": "O zoom mostra um sistema; o quiz continua. Desmontar abre o motor. Com o Raio-X você toca uma peça através do que estiver na frente.",
+		"bones": "Peças",
+		"set_names": "Principais 44",
+		"set_all": "Todas as 61",
+		"set_hint_names": "As 44 peças de que todo motorista já ouviu falar, da tampa de válvulas ao virabrequim. Qualquer peça de um conjunto conta: clique em qualquer pistão para “Pistões”.",
+		"set_hint_all": "Todas as 61 peças, até as bronzinas, capas de biela, guia da corrente e sensores.",
+		"find_bone": "Encontrar uma peça",
+		"search_ph": "ex.: pistão, alternador, came",
+		"credit": "Modelo 3D: feito em código para esta ferramenta, {cc}. Criado por @samplesize_1.",
+		"what_all": "Mudando para todas as 61",
+		"what_names": "Mudando para as 44 principais",
+		"thats_the_reveal": "Esta é: {name}. Clique na peça que brilha.",
+		"show_hidden": {
+			"one": "Mostrar {n} peça oculta",
+			"other": "Mostrar {n} peças ocultas"
+		},
+		"zoom_key_title": "Tecla {k}. Mostra este sistema sólido e esmaece o resto.",
+		"not_in_quiz": "{area}: esse sistema não faz parte deste quiz.",
+		"zoom_electrical": "Elétrica",
+		"zoom_bottom": "Bloco",
+		"zoom_top": "Cabeçote",
+		"zoom_air": "Admissão",
+		"zoom_exhaust": "Escape",
+		"zoom_lube": "Lubrificação",
+		"zoom_cooling": "Radiador",
+		"zoom_belt": "Correia",
+		"voice_listening": "Ouvindo… diga “cooling”, “bottom end”, “take it apart”, “run the engine”, “whole engine”",
+		"study_meta": "{i} de {n} · ← → para avançar (o motor se abre conforme você vai mais fundo), clique numa peça, Esc para limpar",
+		"peek_meta": "Não está neste conjunto: mude Peças para todas as 61 para ser perguntado sobre ela · ← → voltar à lista",
+		"no_bones": "Nenhuma peça nesta seleção",
+		"reveal_eyebrow": "Aqui está. Clique na peça que brilha",
+		"rail_title": "Estude um sistema de cada vez",
+		"whole_body": "Motor inteiro",
+		"hint_study": "Percorra as peças com as setas, de fora para dentro: o motor se desmonta conforme você vai mais fundo. Clique numa peça para ver o nome, ou aperte Ligar o motor para vê-lo funcionar. Sem pontuação.",
+		"hint_practice": "Encontre cada peça. Os erros voltam algumas perguntas depois até você acertar. O motor se abre o quanto cada peça precisar; use Desmontar ou o Raio-X para chegar ao resto.",
+		"hint_test": "Cada peça uma vez, cronometrado, sem ajuda. Sua melhor pontuação fica salva neste navegador.",
+		"hints_hint_on": "Os nomes trazem os outros nomes comuns e uma dica, como “Cárter (panela de óleo)” ou “Polia do virabrequim (amortecedor de vibração)”.",
+		"hints_hint_off": "Só nomes, como “Cárter” e “Polia do virabrequim”.",
+		"keys_study": "<kbd>←</kbd> <kbd>→</kbd> anterior / próxima · <kbd>G</kbd> ligar o motor",
+		"keys_common": "<kbd>1</kbd>–<kbd>9</kbd> zoom num sistema · <kbd>[</kbd> <kbd>]</kbd> desmontar / montar · <kbd>Esc</kbd> limpar a seleção, depois afastar · <kbd>V</kbd> voz · <kbd>H</kbd> dicas · <kbd>X</kbd> raio-X · <kbd>C</kbd> visão limpa · <kbd>R</kbd> redefinir a vista",
+		"toast_hints_off": "Dicas desligadas: só nomes",
+		"peel_on": "Ocultar ativado: clicar numa peça a esconde.",
+		"note_does": "O que faz:",
+		"note_where": "Onde fica:",
+		"note_fails": "Quando falha:"
+	},
+	"units": {
+		"valve_cover": [
+			"Tampa de válvulas (tampa do cabeçote)",
+			"Tampa de válvulas"
+		],
+		"oil_cap": [
+			"Tampa do bocal de óleo (por onde se coloca o óleo)",
+			"Tampa do óleo"
+		],
+		"ignition_coils": [
+			"Bobinas de ignição (bobinas individuais)",
+			"Bobinas de ignição"
+		],
+		"oil_pan": [
+			"Cárter (panela de óleo)",
+			"Cárter"
+		],
+		"drain_plug": [
+			"Bujão do cárter (tampão de dreno do óleo)",
+			"Bujão do cárter"
+		],
+		"throttle_body": [
+			"Corpo de borboleta (a válvula de ar que o acelerador comanda)",
+			"Corpo de borboleta"
+		],
+		"intake_manifold": [
+			"Coletor de admissão",
+			"Coletor de admissão"
+		],
+		"fuel_rail": [
+			"Flauta de combustível (alimenta os bicos injetores)",
+			"Flauta de combustível"
+		],
+		"injectors": [
+			"Bicos injetores (injetores de combustível)",
+			"Bicos injetores"
+		],
+		"exhaust_manifold": [
+			"Coletor de escape (coletor de escapamento)",
+			"Coletor de escape"
+		],
+		"cat": [
+			"Catalisador (conversor catalítico)",
+			"Catalisador"
+		],
+		"o2_sensor": [
+			"Sonda lambda (sensor de oxigênio)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Polia do virabrequim (amortecedor de vibração)",
+			"Polia do virabrequim"
+		],
+		"belt": [
+			"Correia do alternador (correia de acessórios, correia poly-V)",
+			"Correia de acessórios"
+		],
+		"belt_tensioner": [
+			"Tensor da correia (mantém a correia esticada)",
+			"Tensor da correia"
+		],
+		"idler_pulley": [
+			"Polia tensora (guia a correia)",
+			"Polia guia"
+		],
+		"alternator": [
+			"Alternador (gera a eletricidade)",
+			"Alternador"
+		],
+		"ac_compressor": [
+			"Compressor do ar-condicionado (bomba do ar)",
+			"Compressor do ar-condicionado"
+		],
+		"water_pump": [
+			"Bomba d’água (bomba do líquido de arrefecimento)",
+			"Bomba d’água"
+		],
+		"thermostat_housing": [
+			"Carcaça da válvula termostática (saída do líquido de arrefecimento)",
+			"Carcaça da termostática"
+		],
+		"coolant_sensor": [
+			"Sensor de temperatura do líquido de arrefecimento",
+			"Sensor de temperatura"
+		],
+		"starter": [
+			"Motor de partida (arranque)",
+			"Motor de partida"
+		],
+		"flywheel": [
+			"Volante do motor",
+			"Volante do motor"
+		],
+		"oil_filter": [
+			"Filtro de óleo",
+			"Filtro de óleo"
+		],
+		"dipstick": [
+			"Vareta de óleo (vareta de nível)",
+			"Vareta de óleo"
+		],
+		"oil_pressure_switch": [
+			"Interruptor de pressão do óleo (sensor de pressão do óleo)",
+			"Interruptor de pressão do óleo"
+		],
+		"crank_sensor": [
+			"Sensor de rotação (sensor de posição do virabrequim)",
+			"Sensor de rotação"
+		],
+		"knock_sensor": [
+			"Sensor de detonação (escuta a batida de pino)",
+			"Sensor de detonação"
+		],
+		"cam_sensor": [
+			"Sensor de fase (sensor de posição do comando)",
+			"Sensor de fase"
+		],
+		"timing_cover": [
+			"Tampa da distribuição (tampa frontal)",
+			"Tampa da distribuição"
+		],
+		"head": [
+			"Cabeçote (a cabeça do motor)",
+			"Cabeçote"
+		],
+		"block": [
+			"Bloco do motor (bloco de cilindros)",
+			"Bloco do motor"
+		],
+		"thermostat": [
+			"Válvula termostática (termostato)",
+			"Válvula termostática"
+		],
+		"timing_chain": [
+			"Corrente de comando (corrente de distribuição)",
+			"Corrente de comando"
+		],
+		"cam_sprockets": [
+			"Engrenagens dos comandos (rodas dentadas do comando)",
+			"Engrenagens dos comandos"
+		],
+		"crank_sprocket": [
+			"Engrenagem do virabrequim (roda dentada do virabrequim)",
+			"Engrenagem do virabrequim"
+		],
+		"chain_tensioner": [
+			"Tensor da corrente de comando",
+			"Tensor da corrente"
+		],
+		"chain_guide": [
+			"Guia da corrente de comando (patim)",
+			"Guia da corrente"
+		],
+		"intake_cam": [
+			"Comando de admissão (abre as válvulas de admissão)",
+			"Comando de admissão"
+		],
+		"exhaust_cam": [
+			"Comando de escape (abre as válvulas de escape)",
+			"Comando de escape"
+		],
+		"cam_caps": [
+			"Capas dos mancais do comando",
+			"Capas do comando"
+		],
+		"head_gasket": [
+			"Junta do cabeçote",
+			"Junta do cabeçote"
+		],
+		"oil_pump": [
+			"Bomba de óleo",
+			"Bomba de óleo"
+		],
+		"oil_pickup": [
+			"Pescador de óleo (tubo de sucção com tela)",
+			"Pescador de óleo"
+		],
+		"head_bolts": [
+			"Parafusos do cabeçote",
+			"Parafusos do cabeçote"
+		],
+		"spark_plugs": [
+			"Velas de ignição",
+			"Velas"
+		],
+		"tappets": [
+			"Tuchos (tuchos de copo)",
+			"Tuchos"
+		],
+		"retainers": [
+			"Pratos das molas de válvula",
+			"Pratos das molas"
+		],
+		"valve_springs": [
+			"Molas de válvula",
+			"Molas de válvula"
+		],
+		"intake_valves": [
+			"Válvulas de admissão",
+			"Válvulas de admissão"
+		],
+		"exhaust_valves": [
+			"Válvulas de escape",
+			"Válvulas de escape"
+		],
+		"pistons": [
+			"Pistões",
+			"Pistões"
+		],
+		"comp_rings": [
+			"Anéis de compressão (os dois anéis de cima)",
+			"Anéis de compressão"
+		],
+		"oil_rings": [
+			"Anel de óleo (o anel de baixo)",
+			"Anéis de óleo"
+		],
+		"piston_pins": [
+			"Pinos do pistão (pino munhão)",
+			"Pinos do pistão"
+		],
+		"rods": [
+			"Bielas",
+			"Bielas"
+		],
+		"rod_caps": [
+			"Capas de biela (capas da cabeça da biela)",
+			"Capas de biela"
+		],
+		"rod_bearings": [
+			"Bronzinas de biela (casquilhos da cabeça da biela)",
+			"Bronzinas de biela"
+		],
+		"crankshaft": [
+			"Virabrequim (girabrequim)",
+			"Virabrequim"
+		],
+		"main_bearings": [
+			"Bronzinas de mancal (casquilhos do virabrequim)",
+			"Bronzinas de mancal"
+		],
+		"main_caps": [
+			"Capas de mancal (capas do virabrequim)",
+			"Capas de mancal"
+		]
+	},
+	"groups": {
+		"valve_cover": [
+			"Tampa de válvulas (tampa do cabeçote)",
+			"Tampa de válvulas"
+		],
+		"oil_cap": [
+			"Tampa do bocal de óleo (por onde se coloca o óleo)",
+			"Tampa do óleo"
+		],
+		"ignition_coils": [
+			"Bobinas de ignição (bobinas individuais)",
+			"Bobinas de ignição"
+		],
+		"oil_pan": [
+			"Cárter (panela de óleo)",
+			"Cárter"
+		],
+		"drain_plug": [
+			"Bujão do cárter (tampão de dreno do óleo)",
+			"Bujão do cárter"
+		],
+		"throttle_body": [
+			"Corpo de borboleta (a válvula de ar que o acelerador comanda)",
+			"Corpo de borboleta"
+		],
+		"intake_manifold": [
+			"Coletor de admissão",
+			"Coletor de admissão"
+		],
+		"fuel_rail": [
+			"Flauta de combustível (alimenta os bicos injetores)",
+			"Flauta de combustível"
+		],
+		"injectors": [
+			"Bicos injetores (injetores de combustível)",
+			"Bicos injetores"
+		],
+		"exhaust_manifold": [
+			"Coletor de escape (coletor de escapamento)",
+			"Coletor de escape"
+		],
+		"cat": [
+			"Catalisador (conversor catalítico)",
+			"Catalisador"
+		],
+		"o2_sensor": [
+			"Sonda lambda (sensor de oxigênio)",
+			"Sonda lambda"
+		],
+		"crank_pulley": [
+			"Polia do virabrequim (amortecedor de vibração)",
+			"Polia do virabrequim"
+		],
+		"belt": [
+			"Correia do alternador (correia de acessórios, correia poly-V)",
+			"Correia de acessórios"
+		],
+		"belt_tensioner": [
+			"Tensor da correia (mantém a correia esticada)",
+			"Tensor da correia"
+		],
+		"idler_pulley": [
+			"Polia tensora (guia a correia)",
+			"Polia guia"
+		],
+		"alternator": [
+			"Alternador (gera a eletricidade)",
+			"Alternador"
+		],
+		"ac_compressor": [
+			"Compressor do ar-condicionado (bomba do ar)",
+			"Compressor do ar-condicionado"
+		],
+		"water_pump": [
+			"Bomba d’água (bomba do líquido de arrefecimento)",
+			"Bomba d’água"
+		],
+		"thermostat_housing": [
+			"Carcaça da válvula termostática (saída do líquido de arrefecimento)",
+			"Carcaça da termostática"
+		],
+		"coolant_sensor": [
+			"Sensor de temperatura do líquido de arrefecimento",
+			"Sensor de temperatura"
+		],
+		"starter": [
+			"Motor de partida (arranque)",
+			"Motor de partida"
+		],
+		"flywheel": [
+			"Volante do motor",
+			"Volante do motor"
+		],
+		"oil_filter": [
+			"Filtro de óleo",
+			"Filtro de óleo"
+		],
+		"dipstick": [
+			"Vareta de óleo (vareta de nível)",
+			"Vareta de óleo"
+		],
+		"oil_pressure_switch": [
+			"Interruptor de pressão do óleo (sensor de pressão do óleo)",
+			"Interruptor de pressão do óleo"
+		],
+		"crank_sensor": [
+			"Sensor de rotação (sensor de posição do virabrequim)",
+			"Sensor de rotação"
+		],
+		"knock_sensor": [
+			"Sensor de detonação (escuta a batida de pino)",
+			"Sensor de detonação"
+		],
+		"cam_sensor": [
+			"Sensor de fase (sensor de posição do comando)",
+			"Sensor de fase"
+		],
+		"timing_cover": [
+			"Tampa da distribuição (tampa frontal)",
+			"Tampa da distribuição"
+		],
+		"head": [
+			"Cabeçote (a cabeça do motor)",
+			"Cabeçote"
+		],
+		"block": [
+			"Bloco do motor (bloco de cilindros)",
+			"Bloco do motor"
+		],
+		"thermostat": [
+			"Válvula termostática (termostato)",
+			"Válvula termostática"
+		],
+		"timing_chain": [
+			"Corrente de comando (corrente de distribuição)",
+			"Corrente de comando"
+		],
+		"cam_sprockets": [
+			"Engrenagens dos comandos (rodas dentadas do comando)",
+			"Engrenagens dos comandos"
+		],
+		"crank_sprocket": [
+			"Engrenagem do virabrequim (roda dentada do virabrequim)",
+			"Engrenagem do virabrequim"
+		],
+		"chain_tensioner": [
+			"Tensor da corrente de comando",
+			"Tensor da corrente"
+		],
+		"chain_guide": [
+			"Guia da corrente de comando (patim)",
+			"Guia da corrente"
+		],
+		"camshafts": [
+			"Comandos de válvulas (eixos de cames)",
+			"Comandos de válvulas"
+		],
+		"cam_caps": [
+			"Capas dos mancais do comando",
+			"Capas do comando"
+		],
+		"head_gasket": [
+			"Junta do cabeçote",
+			"Junta do cabeçote"
+		],
+		"oil_pump": [
+			"Bomba de óleo",
+			"Bomba de óleo"
+		],
+		"oil_pickup": [
+			"Pescador de óleo (tubo de sucção com tela)",
+			"Pescador de óleo"
+		],
+		"head_bolts": [
+			"Parafusos do cabeçote",
+			"Parafusos do cabeçote"
+		],
+		"spark_plugs": [
+			"Velas de ignição",
+			"Velas"
+		],
+		"tappets": [
+			"Tuchos (tuchos de copo)",
+			"Tuchos"
+		],
+		"retainers": [
+			"Pratos das molas de válvula",
+			"Pratos das molas"
+		],
+		"valve_springs": [
+			"Molas de válvula",
+			"Molas de válvula"
+		],
+		"intake_valves": [
+			"Válvulas de admissão",
+			"Válvulas de admissão"
+		],
+		"exhaust_valves": [
+			"Válvulas de escape",
+			"Válvulas de escape"
+		],
+		"pistons": [
+			"Pistões",
+			"Pistões"
+		],
+		"piston_rings": [
+			"Anéis de pistão",
+			"Anéis"
+		],
+		"piston_pins": [
+			"Pinos do pistão (pino munhão)",
+			"Pinos do pistão"
+		],
+		"rods": [
+			"Bielas",
+			"Bielas"
+		],
+		"rod_bearings": [
+			"Bronzinas de biela (casquilhos da cabeça da biela)",
+			"Bronzinas de biela"
+		],
+		"crankshaft": [
+			"Virabrequim (girabrequim)",
+			"Virabrequim"
+		],
+		"main_bearings": [
+			"Bronzinas de mancal (casquilhos do virabrequim)",
+			"Bronzinas de mancal"
+		],
+		"main_caps": [
+			"Capas de mancal (capas do virabrequim)",
+			"Capas de mancal"
+		]
+	},
+	"regions": {
+		"bottom": "Parte de baixo",
+		"top": "Parte de cima",
+		"air": "Ar e combustível",
+		"exhaust": "Escape",
+		"electrical": "Ignição e elétrica",
+		"lube": "Lubrificação",
+		"cooling": "Arrefecimento",
+		"belt": "Correia de acessórios"
+	},
+	"subs": {
+		"b_block": "Bloco e virabrequim",
+		"b_pistons": "Pistões e bielas",
+		"t_head": "Cabeçote e tampas",
+		"t_valves": "Comandos e válvulas",
+		"t_timing": "Distribuição",
+		"air_all": "Ar e combustível",
+		"exhaust_all": "Escape",
+		"e_ignition": "Ignição",
+		"e_power": "Partida e carga",
+		"e_sensors": "Sensores",
+		"lube_all": "Lubrificação",
+		"cooling_all": "Arrefecimento",
+		"belt_all": "Correia de acessórios"
+	},
+	"tips": {},
+	"notes": {
+		"valve_cover": {
+			"does": "Veda a parte de cima do cabeçote para que o óleo que espirra sobre os comandos fique lá dentro. Uma junta de borracha corre por toda a sua borda.",
+			"where": "A tampa bem no alto do motor; as bobinas de ignição e a tampa do óleo ficam sobre ela.",
+			"fails": "A junta endurece com o tempo e deixa o óleo escorrer pela lateral do motor: um dos vazamentos de óleo mais comuns, e barato de consertar."
+		},
+		"oil_cap": {
+			"does": "Fecha o bocal por onde se coloca óleo novo.",
+			"where": "Em cima da tampa de válvulas, geralmente marcada com o símbolo de uma almotolia ou com a viscosidade do óleo.",
+			"fails": "Solta ou ausente, deixa o óleo espirrar pelo motor. Uma borra parecida com maionese embaixo dela pode indicar muitos trajetos curtos, ou líquido de arrefecimento entrando no óleo."
+		},
+		"ignition_coils": {
+			"does": "Elevam os 12 volts da bateria para as dezenas de milhares de volts de que uma faísca precisa. Aqui cada vela tem a sua própria bobina, encaixada em cima dela (bobina individual).",
+			"where": "Uma fileira de quatro sobre a tampa de válvulas, cada uma com seu conector elétrico.",
+			"fails": "Uma bobina com defeito deixa um cilindro sem queimar: uma falha de ignição. O motor trepida, perde força e a luz da injeção pisca."
+		},
+		"head": {
+			"does": "Fecha a parte de cima dos cilindros e forma o teto de cada câmara de combustão. Abriga as válvulas, os comandos e as velas, com dutos para a entrada de ar, a saída dos gases de escape, o líquido de arrefecimento e o óleo.",
+			"where": "A grande peça fundida em alumínio entre o bloco e a tampa de válvulas.",
+			"fails": "Um superaquecimento pode empená-lo ou trincá-lo, e um cabeçote empenado pode queimar a junta do cabeçote."
+		},
+		"block": {
+			"does": "O corpo principal do motor. Seus quatro cilindros guiam os pistões, o virabrequim gira em mancais ao longo da parte de baixo e o líquido de arrefecimento circula por dutos em volta dos cilindros.",
+			"where": "A maior peça fundida, no meio de tudo; quase todas as outras peças são parafusadas nele.",
+			"fails": "Raramente falha. Um superaquecimento grave, ou um líquido de arrefecimento que congela, pode trincá-lo; paredes dos cilindros gastas fazem o motor queimar óleo."
+		},
+		"oil_pan": {
+			"does": "Guarda a reserva de óleo do motor (aqui, de quatro a cinco litros) e fecha o motor por baixo.",
+			"where": "A bandeja embaixo do bloco: a parte mais baixa do motor.",
+			"fails": "Fica baixo, então um meio-fio ou um objeto na pista pode amassá-lo; sua junta e o bujão são pontos comuns de vazamento."
+		},
+		"drain_plug": {
+			"does": "É desrosqueado a cada troca de óleo para deixar o óleo velho escorrer.",
+			"where": "Um único parafuso na parte baixa da lateral da parte mais funda do cárter.",
+			"fails": "Apertar demais espana a rosca do cárter; reaproveitar a arruela de vedação velha pode deixar um gotejamento."
+		},
+		"throttle_body": {
+			"does": "Uma carcaça com uma válvula de disco (a borboleta) que define quanto ar o motor aspira. Pisar no acelerador abre a borboleta; mais ar, com o combustível correspondente, significa mais força.",
+			"where": "Na entrada do coletor de admissão, onde chega o duto que vem do filtro de ar.",
+			"fails": "Acumula carvão em volta da borboleta: marcha lenta irregular ou instável. Uma limpeza geralmente resolve."
+		},
+		"intake_manifold": {
+			"does": "Divide o ar que entra igualmente entre os quatro cilindros: um reservatório (o plenum) com um tubo (um ramal) para os dutos de admissão de cada cilindro.",
+			"where": "O conjunto de quatro tubos curvos no lado da admissão do cabeçote.",
+			"fails": "Uma junta vazando ou um coletor trincado deixa entrar ar que a central eletrônica não mediu (entrada de ar falso): marcha lenta irregular e um código de falha de mistura pobre."
+		},
+		"fuel_rail": {
+			"does": "Um tubo que mantém a gasolina sob pressão e alimenta os quatro bicos injetores.",
+			"where": "O tubo reto que passa por cima dos bicos injetores.",
+			"fails": "Raramente falha sozinha; anéis de vedação dos bicos vazando no encaixe com a flauta causam cheiro de gasolina, o que é risco de incêndio."
+		},
+		"injectors": {
+			"does": "Bicos de abertura elétrica que pulverizam uma névoa fina de gasolina no ar logo antes das válvulas de admissão, cada um abrindo por poucos milésimos de segundo. Este motor injeta nos dutos de admissão; muitos motores mais novos pulverizam direto dentro do cilindro (injeção direta).",
+			"where": "Um por cilindro, entre a flauta de combustível e o coletor de admissão.",
+			"fails": "Bicos entupidos ou vazando causam falhas de ignição, funcionamento irregular e consumo alto de combustível."
+		},
+		"exhaust_manifold": {
+			"does": "Recolhe os gases queimados dos quatro dutos de escape e os conduz para um único tubo.",
+			"where": "Os quatro tubos no lado do escape do cabeçote: uma das partes mais quentes do lado de fora do motor.",
+			"fails": "Os ciclos de aquecimento o trincam ou queimam sua junta: um tique-taque que fica mais alto com o motor frio."
+		},
+		"cat": {
+			"does": "Limpa os gases de escape. Dentro, uma colmeia de cerâmica revestida de platina, paládio e ródio transforma monóxido de carbono, combustível não queimado e óxidos de nitrogênio em dióxido de carbono, água e nitrogênio.",
+			"where": "O recipiente no escapamento logo depois do coletor.",
+			"fails": "Entope ou para de funcionar depois de falhas de ignição ou de queima de óleo: perda de força, cheiro de ovo podre, reprovação na inspeção de emissões. Ladrões também o roubam por causa dos metais preciosos."
+		},
+		"o2_sensor": {
+			"does": "Mede o oxigênio que sobra nos gases de escape para que a central eletrônica mantenha a mistura ar-combustível certa.",
+			"where": "Rosqueada no escapamento logo antes do catalisador; a maioria dos carros tem uma segunda depois dele, que não aparece aqui.",
+			"fails": "Uma sonda lenta ou morta aumenta o consumo e acende a luz da injeção."
+		},
+		"crank_pulley": {
+			"does": "Parafusada na ponta dianteira do virabrequim, ela movimenta a correia. Um anel de borracha dentro dela amortece a vibração torcional do virabrequim: daí seu outro nome, “amortecedor de vibração”.",
+			"where": "A polia grande na parte de baixo da frente do motor.",
+			"fails": "A borracha racha com o tempo e o anel externo patina ou fica oscilando: correia chiando, vibração, marcas de sincronismo que não coincidem mais."
+		},
+		"belt": {
+			"does": "Uma única correia longa e canelada que leva a rotação do virabrequim ao alternador, à bomba d’água e ao compressor do ar-condicionado.",
+			"where": "Contorna as polias na frente do motor.",
+			"fails": "Racha e chia com o tempo. Se arrebentar, a bateria para de carregar e (aqui) a bomba d’água para, então o motor superaquece em poucos minutos."
+		},
+		"belt_tensioner": {
+			"does": "Um braço com mola e uma polia que pressiona a correia para mantê-la esticada à medida que ela se alonga e se desgasta.",
+			"where": "Uma polia lisa num braço com mola, pressionando as costas da correia.",
+			"fails": "Uma mola fraca deixa a correia patinar e chiar; um rolamento da polia gasto assobia ou ronca."
+		},
+		"idler_pulley": {
+			"does": "Uma polia que gira livre, guia o caminho da correia e estabiliza um trecho longo dela.",
+			"where": "Uma polia lisa e pequena que encosta nas costas da correia, no trecho de cima.",
+			"fails": "Seu rolamento resseca e assobia ou ronca."
+		},
+		"alternator": {
+			"does": "Um gerador girado pela correia. Alimenta toda a parte elétrica enquanto o motor funciona e recarrega a bateria.",
+			"where": "O tambor de alumínio na frente, no lado da admissão, com uma faixa de enrolamentos de cobre em volta do meio.",
+			"fails": "Luz da bateria acesa, luzes ficando fracas e, por fim, bateria descarregada."
+		},
+		"ac_compressor": {
+			"does": "Faz o gás refrigerante circular pelo sistema de ar-condicionado. Uma embreagem eletromagnética na polia só acopla quando é preciso resfriar.",
+			"where": "Na parte baixa da frente do motor, abaixo do alternador, com duas conexões para os tubos do gás refrigerante.",
+			"fails": "Sem ar frio; um compressor travado pode destruir a correia."
+		},
+		"water_pump": {
+			"does": "Empurra o líquido de arrefecimento pelo bloco e pelo cabeçote e até o radiador. Um rotor dentro dela é girado pela correia.",
+			"where": "Na frente do motor, no lado do escape, atrás da polia dela, com um bocal para mangueira.",
+			"fails": "O retentor do eixo vaza (pinga líquido de arrefecimento na frente) ou o rolamento ronca. Se ela parar, o motor superaquece."
+		},
+		"thermostat_housing": {
+			"does": "A saída do líquido de arrefecimento do cabeçote para a mangueira do radiador; a válvula termostática fica dentro dela.",
+			"where": "Um pequeno cotovelo de alumínio com um bocal para mangueira, aqui na traseira do cabeçote.",
+			"fails": "A junta falha, ou uma carcaça de plástico trinca, e o líquido de arrefecimento vaza."
+		},
+		"thermostat": {
+			"does": "Uma válvula acionada por uma pastilha de cera. Fica fechada com o motor frio para que ele esquente rápido; a uns 90 °C a cera derrete e se expande, empurrando a válvula para abrir e deixar o líquido de arrefecimento ir para o radiador.",
+			"where": "Dentro da carcaça da válvula termostática.",
+			"fails": "Travada fechada: o motor superaquece. Travada aberta: o motor nunca esquenta direito e o ar quente sai morno."
+		},
+		"coolant_sensor": {
+			"does": "Informa à central eletrônica e ao marcador do painel a temperatura do líquido de arrefecimento. Um motor frio recebe combustível a mais.",
+			"where": "Rosqueado na carcaça da válvula termostática.",
+			"fails": "Leituras erradas causam partida difícil, consumo alto ou uma ventoinha do radiador que nunca liga."
+		},
+		"starter": {
+			"does": "Um motor elétrico potente que gira o motor para dar a partida. Seu automático empurra um pequeno pinhão para a cremalheira do volante e liga o motor elétrico.",
+			"where": "Na parte baixa do lado da admissão, na traseira do bloco, ao lado do volante; o pequeno cilindro em cima é o automático.",
+			"fails": "Um clique, mas o motor não gira, ou gira devagar mesmo com uma bateria boa."
+		},
+		"flywheel": {
+			"does": "Uma roda pesada de aço na traseira do virabrequim. Sua inércia leva o motor de forma suave de um tempo de explosão ao seguinte. O motor de partida o gira pela cremalheira na borda, e a embreagem se apoia contra a sua face.",
+			"where": "O grande disco dentado na traseira do motor.",
+			"fails": "Sua face de atrito fica espelhada ou trinca com o desgaste da embreagem; dentes da cremalheira danificados fazem o motor de partida arranhar."
+		},
+		"oil_filter": {
+			"does": "Retém sujeira e partículas de metal enquanto a bomba de óleo empurra todo o óleo através dele.",
+			"where": "O cartucho rosqueado no lado da admissão do bloco.",
+			"fails": "É trocado a cada troca de óleo. Um filtro entupido abre sua válvula de bypass e deixa passar óleo sujo."
+		},
+		"dipstick": {
+			"does": "Uma haste de metal com marcas que desce até o cárter, para verificar o nível do óleo.",
+			"where": "A alça em argola (muitas vezes amarela) no alto de um tubo fino.",
+			"fails": "Se não estiver encaixada até o fim, escapa névoa de óleo; um nível que não para de baixar significa que o motor está queimando ou vazando óleo."
+		},
+		"oil_pressure_switch": {
+			"does": "Acende a luz vermelha do óleo (a almotolia) se a pressão do óleo cair demais.",
+			"where": "Rosqueado no bloco, perto do filtro de óleo.",
+			"fails": "Um interruptor com defeito vaza óleo ou dá um alerta falso. Um alerta verdadeiro significa que o motor deve ser desligado imediatamente."
+		},
+		"crank_sensor": {
+			"does": "Lê a posição exata e a rotação do virabrequim, para que a central eletrônica saiba quando disparar cada faísca e cada bico injetor.",
+			"where": "No lado da admissão do bloco, perto do volante.",
+			"fails": "O motor morre ou não pega: é um dos poucos sensores sem os quais um motor não funciona."
+		},
+		"knock_sensor": {
+			"does": "Um sensor parecido com um microfone, parafusado no bloco. Ele ouve a detonação (combustível que explode em vez de queimar de forma progressiva) para que a central eletrônica possa atrasar a faísca.",
+			"where": "No lado da admissão do bloco, entre os dois cilindros do meio.",
+			"fails": "A central eletrônica atrasa a faísca por segurança: menos força, consumo maior."
+		},
+		"cam_sensor": {
+			"does": "Lê a posição do comando, o que diz à central eletrônica em que tempo cada cilindro está.",
+			"where": "Na tampa de válvulas, acima da ponta traseira do comando de escape.",
+			"fails": "Partida demorada, funcionamento irregular, um código de falha."
+		},
+		"timing_cover": {
+			"does": "Envolve a corrente de comando e mantém o óleo dela lá dentro. O retentor em volta da ponta dianteira do virabrequim fica nela.",
+			"where": "A tampa alta de alumínio na frente do motor, atrás da correia.",
+			"fails": "A junta ou o retentor do virabrequim vaza, e o óleo escorre pela frente do motor."
+		},
+		"timing_chain": {
+			"does": "Liga o virabrequim aos dois comandos para que fiquem exatamente sincronizados: os comandos dão uma volta a cada duas voltas do virabrequim. Muitos motores usam no lugar uma correia dentada de borracha.",
+			"where": "Atrás da tampa da distribuição, contornando três engrenagens.",
+			"fails": "Estica com o desgaste e chacoalha na partida a frio. Se pular dentes ou arrebentar, as válvulas abrem na hora errada e podem bater nos pistões."
+		},
+		"cam_sprockets": {
+			"does": "As rodas dentadas nas pontas dianteiras dos comandos, giradas pela corrente. Cada uma tem o dobro de dentes da engrenagem do virabrequim, então os comandos giram na metade da velocidade.",
+			"where": "As duas engrenagens grandes no alto da corrente.",
+			"fails": "Dentes gastos, em forma de gancho, deixam a corrente pular."
+		},
+		"crank_sprocket": {
+			"does": "A pequena roda dentada na ponta dianteira do virabrequim que movimenta a corrente de comando.",
+			"where": "Na parte de baixo da corrente, com metade do tamanho das engrenagens dos comandos.",
+			"fails": "Desgasta junto com a corrente; as duas são trocadas como um kit."
+		},
+		"chain_tensioner": {
+			"does": "Elimina a folga da corrente: um êmbolo, empurrado por uma mola e pela pressão do óleo, pressiona um braço articulado contra o lado frouxo da corrente.",
+			"where": "O braço curvo ao longo do trecho da corrente no lado do escape, e o pequeno corpo que empurra o braço.",
+			"fails": "Um tensor fraco deixa a corrente bater: um chacoalhar na partida, antes de a pressão do óleo subir."
+		},
+		"chain_guide": {
+			"does": "Um trilho fixo com uma face de plástico deslizante que estabiliza o lado tenso da corrente.",
+			"where": "Ao longo do trecho da corrente no lado da admissão, em frente ao tensor.",
+			"fails": "A face de plástico se desgasta até furar ou se despedaça, e os pedaços vão parar no cárter."
+		},
+		"camshafts": {
+			"does": "Eixos com ressaltos em forma de ovo. Quando um comando gira, cada ressalto empurra uma válvula para abrir e depois a deixa fechar. Os dois comandos no alto do cabeçote fazem deste um motor com “duplo comando no cabeçote” (DOHC).",
+			"where": "Deitados ao longo do alto do cabeçote, embaixo da tampa de válvulas; um aciona as válvulas de admissão, o outro as de escape.",
+			"fails": "Sem óleo suficiente, os ressaltos se desgastam: as válvulas abrem menos, e o motor faz tique-taque e perde força."
+		},
+		"intake_cam": {
+			"does": "Seus oito ressaltos abrem as válvulas de admissão, deixando entrar ar e combustível em cada cilindro enquanto o pistão dele desce.",
+			"where": "O comando do lado do coletor de admissão no cabeçote.",
+			"fails": "Sem óleo suficiente, os ressaltos se desgastam: as válvulas abrem menos, e o motor faz tique-taque e perde força."
+		},
+		"exhaust_cam": {
+			"does": "Seus oito ressaltos abrem as válvulas de escape, deixando sair os gases queimados enquanto cada pistão sobe.",
+			"where": "O comando do lado do coletor de escape no cabeçote.",
+			"fails": "Sem óleo suficiente, os ressaltos se desgastam: as válvulas abrem menos, e o motor faz tique-taque e perde força."
+		},
+		"cam_caps": {
+			"does": "Prendem cada comando nos seus mancais no cabeçote.",
+			"where": "A fileira de pequenos arcos parafusados sobre cada comando.",
+			"fails": "Cada uma tem de voltar para o seu próprio lugar, apertada na ordem certa; uma capa trocada de lugar ou apertada demais pode travar ou quebrar um comando."
+		},
+		"head_gasket": {
+			"does": "Veda a união entre o bloco e o cabeçote: mantém os gases da combustão nos cilindros, e o líquido de arrefecimento e o óleo nos seus próprios dutos.",
+			"where": "A lâmina fina entre o bloco e o cabeçote, com um anel de aço em volta de cada cilindro.",
+			"fails": "Uma junta “queimada” deixa os gases, o líquido de arrefecimento e o óleo se misturarem: fumaça branca no escapamento, perda de líquido de arrefecimento, óleo leitoso, superaquecimento."
+		},
+		"oil_pump": {
+			"does": "Acionada pela ponta dianteira do virabrequim, ela suga o óleo do cárter e o empurra sob pressão, passando pelo filtro, até cada mancal.",
+			"where": "Em volta da ponta dianteira do virabrequim, atrás da corrente de comando.",
+			"fails": "Pressão do óleo baixa. Sem óleo, os mancais podem se destruir em segundos."
+		},
+		"oil_pickup": {
+			"does": "O canudinho da bomba de óleo: um tubo que desce até o fundo do cárter, com uma tela que barra a sujeira grossa.",
+			"where": "Dentro do cárter.",
+			"fails": "A borra pode entupir a tela e deixar a bomba sem óleo."
+		},
+		"head_bolts": {
+			"does": "Dez parafusos compridos que prendem o cabeçote contra a junta e o bloco, cada um com uma força de várias toneladas.",
+			"where": "Atravessando o cabeçote de cima para baixo, entre os comandos.",
+			"fails": "Eles esticam quando apertados, por isso muitos só podem ser usados uma vez; um aperto desigual pode empenar o cabeçote."
+		},
+		"spark_plugs": {
+			"does": "Produzem a faísca que acende a mistura ar-combustível: a alta tensão da bobina salta a pequena folga entre os eletrodos na ponta da vela, dentro da câmara de combustão.",
+			"where": "Uma por cilindro, rosqueada no centro do teto da câmara de combustão, no fundo de um poço profundo.",
+			"fails": "Velas gastas ou carbonizadas causam falhas de ignição e partida difícil. A cor delas mostra como o motor está queimando."
+		},
+		"tappets": {
+			"does": "Copinhos que ficam entre um ressalto do comando e a ponta de uma válvula: o ressalto empurra o tucho, o tucho empurra a válvula.",
+			"where": "Deslizando em alojamentos no cabeçote, um sobre cada válvula.",
+			"fails": "O desgaste abre uma folga entre o ressalto e o tucho: o motor faz tique-taque."
+		},
+		"retainers": {
+			"does": "Um pequeno prato travado no alto da haste da válvula, que segura a ponta de cima da mola, para que a mola possa puxar a válvula e fechá-la.",
+			"where": "Em cima de cada mola de válvula.",
+			"fails": "Se um se soltar, a válvula cai dentro do cilindro e destrói o motor."
+		},
+		"valve_springs": {
+			"does": "Fecham cada válvula de novo com um estalo assim que o ressalto passa.",
+			"where": "Enroladas em volta da haste de cada válvula, embaixo do tucho.",
+			"fails": "Uma mola fraca ou quebrada deixa a válvula flutuar (fechar atrasada) em alta rotação: uma falha de ignição, e a válvula pode bater no pistão."
+		},
+		"intake_valves": {
+			"does": "Abrem para deixar entrar ar e combustível no cilindro e depois o vedam para a compressão e a combustão. São o par maior, porque aspirar os gases é mais difícil do que empurrá-los para fora.",
+			"where": "Duas por cilindro, no lado da admissão de cada câmara de combustão.",
+			"fails": "Carvão na válvula ou na sede impede que ela vede: perda de compressão."
+		},
+		"exhaust_valves": {
+			"does": "Abrem para deixar sair os gases queimados. São o par menor e trabalham em brasa, por isso são feitas de aço resistente ao calor.",
+			"where": "Duas por cilindro, no lado do escape de cada câmara de combustão.",
+			"fails": "Uma válvula “queimada” não veda mais: um cilindro morto, com compressão baixa."
+		},
+		"pistons": {
+			"does": "Sobem e descem dentro dos cilindros. Os gases da combustão empurram cada um para baixo com uma força de várias toneladas: esse empurrão é a força do motor.",
+			"where": "As peças de alumínio dentro dos cilindros; os rebaixos na cabeça deles abrem espaço para as válvulas.",
+			"fails": "Superaquecimento ou detonação podem trincá-los ou derretê-los. Pistões gastos batem com o motor frio (“batida de pistão”)."
+		},
+		"piston_rings": {
+			"does": "Anéis elásticos abertos, encaixados em canaletas em volta do pistão. Os dois de cima vedam os gases acima do pistão; o de baixo raspa o óleo da parede do cilindro.",
+			"where": "Três anéis perto do topo de cada pistão.",
+			"fails": "Anéis gastos deixam os gases passarem (perda de compressão) e o óleo queimar (fumaça azul)."
+		},
+		"comp_rings": {
+			"does": "Os dois anéis de cima: vedam os gases da combustão acima do pistão e levam o calor do pistão para a parede do cilindro.",
+			"where": "Os dois anéis estreitos mais próximos do topo de cada pistão.",
+			"fails": "Anéis gastos deixam os gases passarem para o cárter: perda de compressão e de força."
+		},
+		"oil_rings": {
+			"does": "O anel de baixo: raspa o excesso de óleo da parede do cilindro e o devolve ao cárter por furos no pistão, atrás dele.",
+			"where": "O anel mais largo e mais baixo de cada pistão.",
+			"fails": "Gasto ou colado, deixa o óleo subir para a câmara de combustão e queimar: fumaça azul e nível de óleo baixando."
+		},
+		"piston_pins": {
+			"does": "Um pino oco de aço que articula o pistão na parte de cima da sua biela.",
+			"where": "Atravessando cada pistão, por furos nas laterais logo abaixo dos anéis.",
+			"fails": "O desgaste causa uma batida dupla e leve."
+		},
+		"rods": {
+			"does": "Ligam cada pistão ao virabrequim, transformando o sobe e desce do pistão na rotação do virabrequim.",
+			"where": "Embaixo de cada pistão: o pé da biela segura o pino do pistão, e a cabeça da biela, dividida e com uma capa parafusada, abraça um moente.",
+			"fails": "“Jogar uma biela para fora”: uma biela quebra ou sua bronzina falha, e a biela pode furar o bloco."
+		},
+		"rod_caps": {
+			"does": "A metade de baixo da cabeça da biela, parafusada em volta do moente.",
+			"where": "Embaixo de cada moente, presa por dois parafusos.",
+			"fails": "Cada capa é usinada junto com a sua própria biela e tem de voltar para ela, no mesmo sentido, senão a bronzina pode falhar."
+		},
+		"rod_bearings": {
+			"does": "Cascas finas de metal macio entre a biela e o moente. Com o motor funcionando, o moente flutua numa película de óleo sob pressão e não encosta nelas.",
+			"where": "Em metades dentro da cabeça de cada biela.",
+			"fails": "Sem óleo suficiente, elas se desgastam e batem (“batida de biela”); depois giram dentro da biela e destroem o moente."
+		},
+		"crankshaft": {
+			"does": "Transforma o sobe e desce dos pistões em rotação. Cada biela empurra um moente fora de centro (uma manivela); contrapesos do lado oposto o equilibram.",
+			"where": "Ao longo da parte de baixo do bloco, em cinco mancais. A ponta dianteira leva a engrenagem da distribuição e a polia da correia, a ponta traseira o volante.",
+			"fails": "Sem óleo suficiente, seus colos se desgastam e ficam riscados; raramente ele trinca."
+		},
+		"main_bearings": {
+			"does": "Cascas de metal antifricção macio em que o virabrequim gira, flutuando em óleo sob pressão.",
+			"where": "Cinco pares: as metades de cima no bloco, as de baixo nas capas de mancal.",
+			"fails": "Bronzinas gastas causam pressão do óleo baixa e uma batida grave sob carga."
+		},
+		"main_caps": {
+			"does": "Cinco arcos de ferro parafusados de baixo para cima no bloco, que seguram o virabrequim nos seus mancais.",
+			"where": "Embaixo do virabrequim, cobertas pelo cárter.",
+			"fails": "Cada uma é usinada no lugar junto com o bloco e tem de voltar para a mesma posição, no mesmo sentido, senão o virabrequim prende."
+		}
+	}
+}
