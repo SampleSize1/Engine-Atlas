@@ -166,3 +166,64 @@ export function titleCase(name) {
 		return small ? word : word[0].toUpperCase() + word.slice(1);
 	});
 }
+
+// Word meanings (settings.words: an anatomy atlas's words.js, written by Anatomy Words' build)
+
+// The words of a name, each with the meaning of the same word in the atlas's list for it (ws: [[word, meaning], ...]),
+// matched in order: a word not in the list ("Left", "(hand)") has none, and neither has a plain one (meaning ''). A
+// hyphened word is two ("Sterno-", "hyoid"). start, end: where the word is in the name, in characters (an answer
+// line's places); first: it starts a word of the name (not the part after a hyphen).
+export function nameWords(name, ws) {
+	const norm = (w) => w.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]/g, '');
+	const out = [];
+	let j = 0;
+	for (const m of name.matchAll(/\S+/g)) {
+		let at = [...name.slice(0, m.index)].length;
+		m[0].split(/(?<=-)/).forEach((part, k) => {
+			let means = '';
+			if (j < ws.length && norm(ws[j][0]) === norm(part)) means = ws[j++][1];
+			const len = [...part].length;
+			out.push({ word: part, start: at, end: at + len, means, first: k === 0 });
+			at += len;
+		});
+	}
+	return out;
+}
+
+// Where the meanings go under the words of a name on one line (Name it's copy step). Each label wants to be centred
+// under its word (at c; the word runs from lo to hi), is w wide, and keeps gap from the next, in a line width wide.
+// A label is under its word when its middle is (give or take half a gap), or it is wider than the word and covers
+// all of it. On one row, labels that would overlap are pushed apart just enough, keeping their order ('nudged').
+// Where that leaves one not under its word, every other label goes on a second row ('staggered'), which gives each
+// about twice the room, if that leaves fewer not under their words. 'tight': some are still not under their words.
+// Returns how, the rows used, and each label's left edge and row.
+export function placeLabels(labels, width, gap) {
+	// one row, in order: overlapping labels are packed into a run, put where its labels want it on average, inside the line
+	const pack = (list) => {
+		const runs = [];
+		for (const l of list) {
+			let run = { items: [l], w: l.w, sum: l.c - l.w / 2 };
+			for (;;) {
+				run.x = run.w > width ? (width - run.w) / 2 : Math.min(Math.max(run.sum / run.items.length, 0), width - run.w);
+				const prev = runs[runs.length - 1];
+				if (!prev || prev.x + prev.w + gap <= run.x + 1e-6) break;
+				runs.pop();
+				run = { items: [...prev.items, ...run.items], w: prev.w + gap + run.w, sum: prev.sum + run.sum - (prev.w + gap) * run.items.length };
+			}
+			runs.push(run);
+		}
+		const x = new Map();
+		for (const run of runs) { let off = 0; for (const l of run.items) { x.set(l, run.x + off); off += l.w + gap; } }
+		return x;
+	};
+	const under = (l, x) => x >= -0.5 && x + l.w <= width + 0.5
+		&& ((x + l.w / 2 >= l.lo - gap / 2 && x + l.w / 2 <= l.hi + gap / 2) || (x <= l.lo + 0.5 && x + l.w >= l.hi - 0.5));
+	const astray = (x) => labels.filter((l) => !under(l, x.get(l))).length;
+	const one = pack(labels), off1 = astray(one);
+	if (off1) {
+		const two = new Map([...pack(labels.filter((_, i) => i % 2 === 0)), ...pack(labels.filter((_, i) => i % 2 === 1))]), off2 = astray(two);
+		if (off2 < off1) return { how: off2 ? 'tight' : 'staggered', rows: 2, at: labels.map((l, i) => ({ x: two.get(l), row: i % 2 })) };
+	}
+	const moved = labels.some((l) => Math.abs(one.get(l) - (l.c - l.w / 2)) > 0.5);
+	return { how: off1 ? 'tight' : moved ? 'nudged' : 'centred', rows: 1, at: labels.map((l) => ({ x: one.get(l), row: 0 })) };
+}

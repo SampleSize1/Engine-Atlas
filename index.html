@@ -75,6 +75,7 @@ body.clean #strokes { display: block; }
     <button class="flank next" id="nextBtn" type="button" aria-label="Next" data-i18n-aria="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="eyebrow" id="pEyebrow" data-i18n="loading_eyebrow">Loading</div>
     <div class="pname" id="pName" data-i18n="loading_name">Engine</div>
+    <div class="phint" id="pHint" hidden></div>
     <!-- Name it questions: the answer is typed here, in the name's place -->
     <form class="answer" id="answer" hidden>
       <div class="answer-line" id="answerLine">
@@ -83,9 +84,8 @@ body.clean #strokes { display: block; }
       </div>
       <button class="btn answer-help" id="answerHelp" type="button" data-i18n="clue">Clue</button>
     </form>
-    <div class="pmeta" id="pMeta">&nbsp;</div>
     <div class="ptip" id="pTip" hidden></div>
-    <div class="pbar" id="pBarWrap"><i id="pBar"></i></div>
+    <div class="pfoot"><div class="pbar" id="pBarWrap"><i id="pBar"></i></div><div class="pmeta" id="pMeta">&nbsp;</div></div>
     <!-- The result of a round, in the name's place (the engine fills it in): the model stays in view, coloured by how it went -->
     <span class="pill" id="rBest" data-i18n="result_best" hidden>New best</span>
     <div class="review" id="review" hidden>
@@ -209,15 +209,9 @@ body.clean #strokes { display: block; }
         <button type="button" data-v="all" data-i18n="set_all">All</button>
       </div>
     </section>
-    <section class="sw">
-      <div class="sec-h"><h3 data-i18n="hints">Hints</h3><button class="help" type="button" data-help="hints" aria-label="What this does" data-i18n-aria="help_aria">i</button>
-        <div class="seg" id="hintSeg"><button type="button" data-v="on" data-i18n="on">On</button><button type="button" data-v="off" data-i18n="off">Off</button></div>
-      </div>
-    </section>
-    <section class="sw" id="notesBox">
-      <div class="sec-h"><h3 data-i18n="notes_title">Notes</h3><button class="help" type="button" data-help="notes" aria-label="What this does" data-i18n-aria="help_aria">i</button>
-        <div class="seg" id="notesSeg"><button type="button" data-v="on" data-i18n="on">On</button><button type="button" data-v="off" data-i18n="off">Off</button></div>
-      </div>
+    <section class="sw" id="showBox">
+      <div class="sec-h"><h3 data-i18n="show_title">Under the name</h3><button class="help" type="button" data-help="show" aria-label="What this does" data-i18n-aria="help_aria">i</button></div>
+      <div class="seg multi" id="showChips"><button type="button" data-v="hints" data-i18n="hints">Hints</button><button type="button" data-v="notes" data-i18n="notes_title">Notes</button></div>
     </section>
     <section>
       <div class="row">

@@ -19,7 +19,7 @@ export const areaIs = (...areas) => (d) => areas.includes(d.area);
 export const unitIn = (units, ...subs) => { const set = new Set(units); return (d) => d.subs ? d.subs.some(s => subs.includes(s)) : set.has(d.unit); };
 
 import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
-import { answersFor, judge, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS } from './answers.js';
+import { answersFor, judge, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
 
 export async function startAtlas(settings) {
   // three.js ships next to this file (three-bundle.js). If it can't be loaded, fall back to the public CDN
@@ -150,7 +150,8 @@ export async function startAtlas(settings) {
     set: store.get('set', 'names'),
     section: store.get('section', 'all'),   // 'all' | region | 'region/sub'
     hints: store.get('hints', false) === true,   // off unless turned on, like the other atlases
-    notes: store.get('notes', false) === true,   // Study's lines about a piece (what it does, an injury...): off unless turned on
+    notes: store.get('notes', false) === true,   // the lines about a piece (what it does, an injury...), in Explore and in Learn once its answer is shown: off unless turned on
+    ...(settings.words ? { words: store.get('words', true) !== false } : {}),   // what the words of a piece's name mean (settings.words): on unless turned off
     ...(settings.bodies ? { sex: store.get('sex', 'M') === 'F' ? 'F' : 'M' } : {}),   // Body (settings.bodies): male or female
     // Find it or Name it (settings.nameIt). Until one is picked: Name it on a wide screen, Find it on a phone, where typing is slower
     ...(NAME ? { quiz: ['find', 'name'].includes(store.get('quiz')) ? store.get('quiz') : (window.innerWidth > 900 ? 'name' : 'find') } : {}),
@@ -1025,6 +1026,7 @@ export async function startAtlas(settings) {
     line.style.transform = '';
     const avail = form.clientWidth, w = line.offsetWidth;
     if (avail && w > avail) line.style.transform = `scale(${(avail / w).toFixed(3)})`;
+    placeGloss();
   }
   if (NAME) {
     $('answer').addEventListener('submit', (e) => { e.preventDefault(); submitName(); });
@@ -1707,9 +1709,82 @@ export async function startAtlas(settings) {
     });
     el.replaceChildren(...parts);
   }
+  /** @type {{ NAMES: [string, string][][], OF: Record<string, number> } | null} */
+  let meanings = null;   // (settings.words: this atlas's words.js, once loaded)
+  // A piece's name word by word, each with what it means (where the words have a meaning: plain English shows as it is)
+  // The words of a piece's name with their meanings (nameWords), where the Meanings chip is on and the language is
+  // English: null where there are none to show
+  function wordsOf(key, text) {
+    if (!meanings || !state.words || lang.code !== 'en') return null;
+    const i = meanings.OF[key], ws = i === undefined ? null : meanings.NAMES[i];
+    return ws && ws.some(w => w[1]) ? nameWords(text, ws) : null;
+  }
+  // Name it's copy step, in Learn: what the words of the name on show mean, under the words of the answer line, each
+  // centred under its word's letters where there's room. Where there isn't (a long name on a phone), placeLabels pushes
+  // them apart in order or puts every other one on a second row; a dot between two that end up close.
+  let answerWords = null;   // the words with a meaning, of the name on show; null: none shown
+  function placeGloss() {
+    const el = $('answerGloss');
+    if (!el) return;
+    const slots = $('answerSlots').children;
+    el.hidden = !answerWords || !slots.length;
+    if (el.hidden) { el.replaceChildren(); delete el.dataset.fit; return; }
+    const words = /** @type {{ start: number, end: number, means: string }[]} */ (answerWords);
+    const spans = words.map((w) => { const g = document.createElement('span'); g.className = 'g'; g.textContent = w.means; return g; });
+    el.replaceChildren(...spans);
+    const box = el.getBoundingClientRect(), gap = 12;
+    const labels = words.map((w, i) => {
+      const lo = slots[w.start].getBoundingClientRect().left - box.left, hi = slots[w.end - 1].getBoundingClientRect().right - box.left;
+      return { lo, hi, c: (lo + hi) / 2, w: spans[i].offsetWidth };
+    });
+    const r = placeLabels(labels, el.clientWidth, gap);
+    el.dataset.fit = r.how;
+    el.style.setProperty('--rows', String(r.rows));
+    r.at.forEach((p, i) => { spans[i].style.left = p.x.toFixed(1) + 'px'; spans[i].style.top = `calc(${p.row} * var(--row-h))`; });
+    for (let i = 0; i < labels.length; i++) {
+      const k = i + r.rows;   // the next label on the same row
+      if (k >= labels.length) break;
+      const end = r.at[i].x + labels[i].w, space = r.at[k].x - end;
+      if (space > gap + 4) continue;
+      const dot = document.createElement('i'); dot.textContent = '·';
+      dot.style.left = (end + space / 2).toFixed(1) + 'px'; dot.style.top = `calc(${r.at[i].row} * var(--row-h))`;
+      el.append(dot);
+    }
+  }
+  // The name on the card. A hint (the Hints chip: an everyday name, what it does) is split off the name into a tag
+  // under it, so the name itself stays short; with the Meanings chip, each word of the name has its meaning under it.
+  // key: the piece named (its group or unit); text: its name as the items have it (label()); withWords: meanings
+  // wanted here (Explore, and Learn while the piece is being learnt). Anything else (a message) is set as text.
+  function setName(key, text, withWords) {
+    const el = $('pName');
+    let title = text, hint = '';
+    for (const o of [DATA.groups[key], UNIT[key]]) {
+      if (!o) continue;
+      const [n, tech] = names(o);
+      if (text !== (state.hints ? n : tech)) continue;
+      if (state.hints && n !== tech && n.startsWith(tech)) { title = tech; hint = n.slice(tech.length).trim().replace(/^\((.*)\)$/, '$1'); }
+      break;
+    }
+    $('pHint').textContent = hint; $('pHint').hidden = !hint;
+    const words = withWords ? wordsOf(key, title) : null;
+    if (!words) { el.textContent = title; return; }
+    const cols = [];
+    for (const { word, means, first } of words) {
+      const c = document.createElement('span'); c.className = 'nw';
+      const w = document.createElement('span'); w.className = 'w'; w.textContent = word; c.append(w);
+      if (means) { const g = document.createElement('span'); g.className = 'g'; g.textContent = means; c.append(g); }
+      if (first && cols.length) cols.push(' ');
+      cols.push(c);
+    }
+    el.replaceChildren(...cols);
+  }
+  // A piece not yet answered right (in Learn or a test, either kind of question): still being learnt
+  const isNew = (key) => !(store.get('stats', {})[key]?.[0] > 0);
   function renderPrompt() { renderPromptText(); fitName(); fitAnswer(); }
   function renderPromptText() {
     const pr = $('prompt');
+    $('pHint').hidden = true;
+    answerWords = null;
     pr.classList.toggle('is-reveal', !!session && session.phase === 'reveal');
     const q = isolated() ? session.name : null;   // a Name it question: the answer box takes the name's place
     if (NAME) {
@@ -1735,7 +1810,7 @@ export async function startAtlas(settings) {
       }
       const it = study.peek || study.items[study.index];
       $('pEyebrow').textContent = t('study_eyebrow', { sec: secLabel });
-      $('pName').textContent = it.name;
+      setName(it.key, it.name, true);
       $('pMeta').textContent = study.peek ? t('peek_meta', { all: DATA.counts.all }) : t('x_of_y', { a: study.index + 1, b: study.items.length });
       const note = noteFor(it.key);
       // (the Notes switch: off, the card is the name alone; on, the piece's notes, or the part's tip where it has none)
@@ -1763,17 +1838,27 @@ export async function startAtlas(settings) {
       renderAnswer();
     } else if (session.phase === 'reveal') {
       $('pEyebrow').textContent = t('reveal_eyebrow');
-      $('pName').textContent = session.current.name;
+      setName(session.current.key, session.current.name, !test);
     } else {
+      // (meanings with the question only while the piece is new: once it has been found, the name alone)
       $('pEyebrow').textContent = t('find_the');
-      $('pName').textContent = session.current.name;
+      setName(session.current.key, session.current.name, !test && isNew(session.current.key));
     }
+    // (Name it, in Learn: while the name is on show to copy, what its words mean, under them; never while it is being
+    // recalled, where they would give it away, nor once it is answered)
+    if (!test && q && session.current && q.level >= HINTS && !q.verdict) answerWords = wordsOf(session.current.key, q.answer)?.filter(w => w.means) || null;
     const answered = session.total - session.queue.length - (session.current ? 1 : 0);
     $('pMeta').textContent = `${secLabel} · ${test ? t('answered', { a: answered, t: session.total }) : t('learned', { a: session.done, t: session.total })}`;
     // (after a wrong answer in Practice: what was typed, until the next key)
     if (q && q.wrong && !q.verdict) $('pMeta').textContent = t('name_not', { text: q.wrong.length > 34 ? q.wrong.slice(0, 33) + '…' : q.wrong });
     const frac = state.mode === 'test' ? answered / session.total : session.done / session.total;
     $('pBar').style.width = (100 * frac).toFixed(1) + '%';
+    // (the Notes switch in Learn: the piece's notes once its answer is shown, in Find it after a miss or a skip, in
+    // Name it while the name is on show. Never with the question, where they would give it away, and never in a test)
+    if (state.notes && state.mode === 'practice' && session.current && (q ? q.level >= HINTS : session.phase === 'reveal')) {
+      const note = noteFor(session.current.key);
+      if (note && settings.noteRows.some(k => note[k])) setNote(note);
+    }
   }
   let promptTimer = 0;
   function pulsePrompt(kind) {
@@ -1863,7 +1948,7 @@ export async function startAtlas(settings) {
     guardTest(t('what_leave'), () => { location.href = href; });
   });
   function renderSegs() {
-    for (const [id, val] of [['modeSeg', state.mode], ['setSeg', state.set], ['hintSeg', state.hints ? 'on' : 'off'], ['notesSeg', state.notes ? 'on' : 'off'], ['soundSeg', soundOn() ? 'on' : 'off']]) {
+    for (const [id, val] of [['modeSeg', state.mode], ['setSeg', state.set], ['soundSeg', soundOn() ? 'on' : 'off']]) {
       $(id)?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === val)));
     }
     const studying = state.mode === 'study';
@@ -1878,9 +1963,16 @@ export async function startAtlas(settings) {
       $('setSeg').querySelector('[data-v="names"]').textContent = t('set_names', { n: nMain });
       $('setSeg').querySelector('[data-v="all"]').textContent = t('set_all', { n: nAll });
     }
-    // (the notes are Explore's, and so is finding a piece by name: in a question it would give the answer away)
-    $('notesBox').classList.toggle('is-off', !studying);
-    $('notesSeg').querySelectorAll('button').forEach(b => { b.disabled = !studying; });
+    // (Under the name: each chip on or off. Notes and meanings are Explore's, and Learn's while a piece is being learnt,
+    // never a test's; meanings are English only for now. Finding a piece by name is Explore's alone: in a question it
+    // would give the answer away)
+    const testing = state.mode === 'test';
+    $('showChips').querySelectorAll('button').forEach(b => {
+      const v = /** @type {HTMLElement} */ (b).dataset.v;
+      b.setAttribute('aria-pressed', String(!!state[v]));
+      /** @type {HTMLButtonElement} */ (b).disabled = testing && v !== 'hints';
+      if (v === 'words') /** @type {HTMLElement} */ (b).hidden = lang.code !== 'en';
+    });
     $('searchBox').classList.toggle('is-off', !studying); $('search').disabled = !studying;
     if (!studying && $('search').value) { $('search').value = ''; $('searchList').replaceChildren(); }
     $('placeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === card.place)));
@@ -1939,7 +2031,7 @@ export async function startAtlas(settings) {
       : what === 'quiz' ? [[t('quiz_find'), say('hint_' + quizMode), state.quiz === 'find'], [t('quiz_name'), say('hint_name_' + quizMode), state.quiz === 'name']]
       : what === 'set' ? ['names', 'all'].map(v => [$('setSeg').querySelector(`[data-v="${v}"]`).textContent, say('set_hint_' + v, settings.bodies ? { n: DATA.counts[(v === 'all' ? 'all_' : 'main_') + state.sex.toLowerCase()] } : undefined), state.set === v])
       : what === 'hints' ? [[t('on'), say('hints_hint_on'), state.hints], [t('off'), say('hints_hint_off'), !state.hints]]
-      : what === 'notes' ? [[t('notes_title'), t('help_notes')]]
+      : what === 'show' ? [...(settings.words && lang.code === 'en' ? [[t('words_title'), t('help_words'), state.words]] : []), [t('hints'), say('hints_hint_on'), state.hints], [t('notes_title'), t('help_notes'), state.notes]]
       : [];
     return parts.filter(p => p[1]);
   }
@@ -1995,7 +2087,6 @@ export async function startAtlas(settings) {
   for (const id of ['prefs', 'keys', 'start']) {
     $(id).addEventListener('click', (e) => { if (e.target === $(id) || e.target.closest('.card-x')) setDialog(null); });
   }
-  $('hintSeg').addEventListener('click', (e) => { const v = e.target.closest('button')?.dataset.v; if (v) setHints(v === 'on'); });
   // The Sound switch (#soundSeg, and M): on or off for every tool on the site (/js/sound.js). Turned on, it says so.
   function soundOn() { return !!window.SiteSound && SiteSound.on; }
   function setSound(on, say = false) {
@@ -2007,13 +2098,21 @@ export async function startAtlas(settings) {
   }
   $('soundSeg').closest('section').hidden = !window.SiteSound;   // (a copy of the page without /js/sound.js)
   $('soundSeg').addEventListener('click', (e) => { const v = e.target.closest('button')?.dataset.v; if (v) setSound(v === 'on'); });
-  // The Notes switch (#notesSeg, in Preferences): Explore's lines about each piece, shown or not. The name alone is
-  // the default.
-  $('notesSeg').addEventListener('click', (e) => {
-    const v = e.target.closest('button')?.dataset.v; if (!v || state.notes === (v === 'on')) return;
-    state.notes = v === 'on'; store.set('notes', state.notes);
+  // Under the name (#showBox in the settings): what the name card shows besides the name, each a chip on or off.
+  // Meanings (the words under the name, and under the answer line's in Name it: #answerGloss; settings.words, the anatomy atlases, whose words.js beside data.js
+  // is written by Anatomy Words' build): what each word of the name means ("Levator labii…": lifter, of the lip…),
+  // English only for now. Hints: the everyday name or what a piece does, as a tag under the name (#pHint; on in a test
+  // too: a test with hints keeps its own best). Notes: a few lines about the piece (#pTip). Meanings and notes show in
+  // Explore, and in Learn while a piece is being learnt (renderPromptText); never in a test.
+  $('showChips').addEventListener('click', (e) => {
+    const b = /** @type {HTMLButtonElement | null} */ (e.target.closest('button')); if (!b || b.disabled) return;
+    const v = b.dataset.v;
+    if (v === 'hints') { setHints(!state.hints); return; }
+    state[v] = !state[v]; store.set(v, state[v]);
     renderSegs(); renderPrompt(); resize();
   });
+  if (settings.words) import(new URL('words.js', location.href).href).then((m) => { meanings = m; renderPrompt(); resize(); }).catch(() => {});
+  renderSegs();
   $('modeSeg').addEventListener('click', (e) => {
     const v = e.target.closest('button')?.dataset.v; if (!v || v === state.mode) return;
     guardTest(t('what_mode', { mode: t('mode_' + v) }), () => setMode(v));
