@@ -223,6 +223,12 @@
 		"hint_name_test": "모든 이름을 한 번씩, 시간을 재며, 도움 없이. 최고 기록은 이 브라우저에 저장됩니다.",
 		"keys_name_practice": "<kbd>Enter</kbd> 확인 · <kbd>Enter</kbd> 입력 없이: 도움",
 		"keys_name_test": "<kbd>Enter</kbd> 확인",
-		"answer_aria": "내 답"
+		"answer_aria": "내 답",
+		"name_fix": "인정. 이제 맞춤법대로 다시 입력하세요",
+		"name_typed": "입력한 것: {text}",
+		"name_enter": "Enter를 누르면 다음으로",
+		"keys_name_next": "<kbd>Enter</kbd> 틀린 뒤: 다음",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> 반대 방향으로 회전",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> 깔끔한 보기(입력 중에도)"
 	}
 }

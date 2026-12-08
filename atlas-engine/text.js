@@ -201,6 +201,12 @@ export const UI = {
 	keys_name_practice: "<kbd>Enter</kbd> check · <kbd>Enter</kbd> with nothing typed: a clue",
 	keys_name_test: "<kbd>Enter</kbd> check",
 	answer_aria: "Your answer",
+	name_fix: "Counted. Now type it spelled right",
+	name_typed: "You typed: {text}",
+	name_enter: "Press Enter for the next one",
+	keys_name_next: "<kbd>Enter</kbd> after a miss: the next one",
+	keys_turn_back: "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> turn it the other way",
+	keys_typing: "<kbd>{alt}</kbd> + <kbd>C</kbd> clean view, while typing too",
 };
 
 // the languages the engine's words are translated into (lang/<code>.json); an atlas offers one by adding its own

@@ -223,6 +223,12 @@
 		"hint_name_test": "Setiap nama satu kali, dengan waktu, tanpa bantuan. Skor terbaikmu disimpan di browser ini.",
 		"keys_name_practice": "<kbd>Enter</kbd> periksa · <kbd>Enter</kbd> tanpa mengetik apa pun: bantuan",
 		"keys_name_test": "<kbd>Enter</kbd> periksa",
-		"answer_aria": "Jawabanmu"
+		"answer_aria": "Jawabanmu",
+		"name_fix": "Dihitung. Sekarang ketik dengan ejaan yang benar",
+		"name_typed": "Anda mengetik: {text}",
+		"name_enter": "Tekan Enter untuk yang berikutnya",
+		"keys_name_next": "<kbd>Enter</kbd> setelah salah: berikutnya",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> putar ke arah sebaliknya",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> tampilan bersih, juga saat mengetik"
 	}
 }

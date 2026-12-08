@@ -226,6 +226,12 @@
 		"hint_name_test": "Minden név egyszer, időre, segítség nélkül. A legjobb eredményed ebben a böngészőben marad meg.",
 		"keys_name_practice": "<kbd>Enter</kbd> ellenőrzés · <kbd>Enter</kbd> üresen: segítség",
 		"keys_name_test": "<kbd>Enter</kbd> ellenőrzés",
-		"answer_aria": "A válaszod"
+		"answer_aria": "A válaszod",
+		"name_fix": "Elfogadva. Most írd be helyesen",
+		"name_typed": "Ezt írtad: {text}",
+		"name_enter": "Nyomj Entert a következőhöz",
+		"keys_name_next": "<kbd>Enter</kbd> hiba után: a következő",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> forgatás a másik irányba",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> tiszta nézet, gépelés közben is"
 	}
 }

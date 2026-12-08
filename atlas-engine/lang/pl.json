@@ -232,6 +232,12 @@
 		"hint_name_test": "Każda nazwa raz, na czas, bez pomocy. Twój najlepszy wynik jest zapisywany w tej przeglądarce.",
 		"keys_name_practice": "<kbd>Enter</kbd> sprawdź · <kbd>Enter</kbd> bez wpisywania: pomoc",
 		"keys_name_test": "<kbd>Enter</kbd> sprawdź",
-		"answer_aria": "Twoja odpowiedź"
+		"answer_aria": "Twoja odpowiedź",
+		"name_fix": "Zaliczone. Teraz wpisz poprawnie",
+		"name_typed": "Wpisano: {text}",
+		"name_enter": "Naciśnij Enter, aby przejść dalej",
+		"keys_name_next": "<kbd>Enter</kbd> po błędzie: następne",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> obróć w drugą stronę",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> czysty widok, także podczas pisania"
 	}
 }

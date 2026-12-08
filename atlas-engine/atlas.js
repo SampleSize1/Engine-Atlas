@@ -19,7 +19,7 @@ export const areaIs = (...areas) => (d) => areas.includes(d.area);
 export const unitIn = (units, ...subs) => { const set = new Set(units); return (d) => d.subs ? d.subs.some(s => subs.includes(s)) : set.has(d.unit); };
 
 import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
-import { answersFor, judge, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
+import { answersFor, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
 
 export async function startAtlas(settings) {
   // three.js ships next to this file (three-bundle.js). If it can't be loaded, fall back to the public CDN
@@ -557,6 +557,7 @@ export async function startAtlas(settings) {
   }
   function nextItem() {
     if (!session) return;
+    resumeClock();
     clearQuizVisuals();
     own.between?.();   // (between questions: an atlas undoes what it opened to show the last answer)
     session.busy = false;
@@ -659,6 +660,7 @@ export async function startAtlas(settings) {
     renderStats();
   }
   function finishSession() {
+    resumeClock();
     session.end = performance.now();
     session.current = null;
     if (NAME) { occ.key = ''; applyVisibility(); if (SOLID) { paintAll(); showThrough(null); } }
@@ -761,7 +763,8 @@ export async function startAtlas(settings) {
     if (!everyName) everyName = [...Object.values(DATA.groups), ...Object.values(UNIT)].map(x => ({ o: x, names: [names(x), [x.name, x.tech || x.name]], members: x.members }));
     // (the help it starts with: what it came back with, or the whole name for one that is new, or none)
     const start = state.mode !== 'practice' ? 0 : session.help.has(cur.key) ? session.help.get(cur.key) : namedBefore(cur.key) ? 0 : HINTS;
-    session.name = { level: start, start, helped: false, verdict: null, answer: shownName(names(o)[1]), counts: answersFor(everyName.find(x => x.o === o), everyName, { fold, sides: NAME.sides || [], filler: NAME.filler || [] }) };
+    const mine = everyName.find(x => x.o === o);
+    session.name = { level: start, start, helped: false, verdict: null, answer: shownName(names(o)[1]), pairs: mine.names, counts: answersFor(mine, everyName, { fold, sides: NAME.sides || [], filler: NAME.filler || [] }) };
     for (const id of cur.accept) state.hidden.delete(id);
     if (zoomed() && [...cur.accept].some(id => BONE[id] && !inView(BONE[id]))) setView('all', 'both', false);
     let shown = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
@@ -897,9 +900,12 @@ export async function startAtlas(settings) {
   }
   function submitName() {
     const q = session && session.name;
-    if (!isolated() || session.busy || !q) return;
+    if (!isolated() || !q) return;
+    if (q.hold) { goOn(); return; }   // (a miss in a test: the name stays on show until Enter)
+    if (session.busy) return;
+    if (q.fix) { retype(); return; }
     const cur = session.current, test = state.mode === 'test', box = $('answerBox');
-    const res = judge(box.value, q.counts, { fold, filler: NAME.filler });
+    const res = match(box.value, q.counts, { fold, filler: NAME.filler });
     if (res.empty) { if (!test) helpName(); return; }   // Enter with nothing typed: a hint
     if (res.vague) { toast(t('name_vague', { text: box.value.trim() })); box.select(); return; }   // "quads": which of the four? Not held against them
     const members = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
@@ -912,18 +918,20 @@ export async function startAtlas(settings) {
         session.help.set(cur.key, q.level - 1);
         comeBack(cur, BACK_SOON);
       }
-      q.verdict = res.exact ? 'right' : 'close';   // close: a near miss in the spelling, shown spelled right for a little longer
       members.forEach(r => flash(r, 'ok')); pulsePrompt('ok');
       // (a name typed without a clue climbs the streak's ladder, as a right click does; after a clue, the softer bell)
       if (q.helped) sound.play('found'); else sound.play('correct', session.streak);
+      // a near miss in the spelling counts as it is (it doesn't come back as a miss), and is then typed again, spelled right
+      if (!res.exact) { startFix(res); renderStats(); return; }
+      q.verdict = 'right';
       session.busy = true;
-      later(res.exact ? (test ? 300 : 500) : (test ? 1100 : 1500));
+      later(test ? 300 : 500);
     } else if (test) {
       session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
       q.verdict = 'wrong';
       members.forEach(r => flash(r, 'bad')); pulsePrompt('bad'); sound.play('wrong');
       session.busy = true;
-      later(1300);
+      holdAnswer();
     } else {
       // a wrong answer: the box is emptied (left in, it sat on top of the hint), what was typed is said underneath
       // until the next key, and the next hint is given
@@ -935,16 +943,61 @@ export async function startAtlas(settings) {
     box.value = shownName(cur.name);
     renderStats(); renderPrompt();
   }
+  // A near miss (Name it): the name is shown spelled right, the way that was meant ("lats", if that was it), with the
+  // letters that were wrong marked in it and what was typed under it with its slips marked, and it is typed again. Only
+  // the name spelled right goes on; the clock (Learn's and a test's) stops meanwhile. It already counted: nothing more
+  // is held against it.
+  function startFix(res) {
+    const q = session.name, typed = String(res.said || $('answerBox').value).trim();
+    const way = q.pairs.flatMap(p => spellings(p, fold, NAME.sides || [], NAME.filler || [])).find(s => squash(s, fold) === res.form);
+    const target = way ? (squash(way, fold) === squash(q.answer, fold) ? q.answer : shownName(way)) : q.answer;
+    q.fix = { typed, target, marks: way ? spellingMarks(typed, target, fold) : null };
+    $('answerBox').value = '';
+    pauseClock();
+    renderPrompt();
+  }
+  function retype() {
+    const q = session.name, box = $('answerBox');
+    const res = match(box.value, q.counts, { fold, filler: NAME.filler });
+    if (res.empty) return;
+    if (res.ok && res.exact) {
+      q.fix = null; q.verdict = 'right';
+      pulsePrompt('ok'); sound.play('found');
+      box.value = shownName(session.current.name);
+      session.busy = true; later(500);
+    } else {   // still not as it is spelled: what was typed this time is shown with its slips, and it is typed again
+      q.fix.typed = box.value.trim();
+      q.fix.marks = spellingMarks(q.fix.typed, q.fix.target, fold);
+      box.value = '';
+      pulsePrompt('bad'); sound.play('wrong');
+    }
+    renderPrompt();
+  }
+  // A miss in a test (a wrong name, or a skip): the name stays on show, in red, until Enter (or Next) goes on, so it can be
+  // read for as long as it takes. The clock stops meanwhile.
+  function holdAnswer() { session.name.hold = true; pauseClock(); }
+  function goOn() {
+    const q = session && session.name;
+    if (!q || !q.hold) return;
+    q.hold = false; nextItem();
+  }
+  // The round's clock, stopped while a name is on show after a miss or typed again after a near miss
+  function pauseClock() { if (session && !session.end && !session.pausedAt) session.pausedAt = performance.now(); }
+  function resumeClock() {
+    if (!session || !session.pausedAt) return;
+    session.start += performance.now() - session.pausedAt; session.pausedAt = 0;
+  }
   // Practice: the next hint; once the name itself is showing, on to the next piece. Test: skip this one.
   // (sfx false: after a wrong answer, which has its own sound)
   function helpName(sfx = true) {
     const q = session.name, cur = session.current;
-    if (q.verdict) return;
+    if (q.hold) { goOn(); return; }
+    if (q.verdict || q.fix) return;
     if (state.mode === 'test') {
       sound.play('skip');
       session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
       q.verdict = 'wrong'; $('answerBox').value = shownName(cur.name);
-      session.busy = true; later(1300);
+      session.busy = true; holdAnswer();
       renderStats(); renderPrompt();
       return;
     }
@@ -964,8 +1017,9 @@ export async function startAtlas(settings) {
   // letters the hint gives away shown until they are typed over.
   function renderAnswer() {
     const q = session.name, chars = [...$('answerBox').value], typed = chars.length;
-    const slots = q.level && !q.verdict ? hintSlots(q.answer, q.level) : [];
-    const flow = flows(q.answer), line = $('answerLine');
+    const name = q.fix ? q.fix.target : q.answer;
+    const slots = q.fix ? hintSlots(name, HINTS) : q.level && !q.verdict ? hintSlots(name, q.level) : [];
+    const flow = flows(name), line = $('answerLine');
     if (flow) {
       // (a name that flows, in Arabic, Persian, Hebrew or Hindi: the whole name as one run of text, so its letters keep
       // joining, with what the hint hides, and what is typed, see-through: the box's own letters fall over them. A line
@@ -985,11 +1039,12 @@ export async function startAtlas(settings) {
       const el = document.createElement('i');
       if (s.blank) el.className = 'blank';
       if (s.wide) el.classList.add('wide');
+      if (q.fix && q.fix.marks && q.fix.marks.name[i]) el.classList.add('fix');   // (a letter that was wrong or missing)
       if (s.shown && i >= typed) el.textContent = s.ch;
       return el;
     }));
     line.classList.toggle('flow', flow);
-    line.dir = rightToLeft(q.answer) ? 'rtl' : 'ltr';
+    line.dir = rightToLeft(name) ? 'rtl' : 'ltr';
     line.classList.toggle('has-slots', slots.length > 0);
     line.classList.toggle('is-empty', !slots.length && !typed && !q.verdict);
     // (as wide as what is typed, or as the name once a clue has given its length: no place is kept for a next letter,
@@ -1001,11 +1056,11 @@ export async function startAtlas(settings) {
     line.style.setProperty('--w', wide);
     // (one that flows is as wide as its letters are, measured)
     if (flow) {
-      const px = Math.ceil(Math.max(textWidth(line, slots.length ? q.answer : ''), textWidth(line, chars.join(''))));
+      const px = Math.ceil(Math.max(textWidth(line, slots.length ? name : ''), textWidth(line, chars.join(''))));
       line.style.width = slots.length ? px + 'px' : `max(20ch, ${px}px)`;
     } else line.style.width = '';
-    $('answerHelp').textContent = t(state.mode === 'test' || q.level >= HINTS ? 'skip' : 'clue');
-    $('answerHelp').hidden = !!q.verdict;
+    $('answerHelp').textContent = t(q.hold ? 'next' : state.mode === 'test' || q.level >= HINTS ? 'skip' : 'clue');
+    $('answerHelp').hidden = !!q.fix || (!!q.verdict && !q.hold);
     fitAnswer();
   }
   // How wide a text is in an element's type (in the page's pixels, before any scaling)
@@ -1031,13 +1086,15 @@ export async function startAtlas(settings) {
   if (NAME) {
     $('answer').addEventListener('submit', (e) => { e.preventDefault(); submitName(); });
     $('answerBox').addEventListener('beforeinput', (e) => { if (session && session.busy) e.preventDefault(); });   // (the answer is on show)
+    // (...which also stops Enter submitting the box: a name held on show after a miss goes on with Enter here)
+    $('answerBox').addEventListener('keydown', (e) => { if (e.key === 'Enter' && session?.name?.hold) { e.preventDefault(); goOn(); } });
     $('answerBox').addEventListener('input', () => {
       if (!isolated() || !session.name) return;
       sound.play('key');
       if (session.name.wrong) { session.name.wrong = ''; renderPrompt(); } else renderAnswer();
     });
     $('answerHelp').addEventListener('pointerdown', (e) => e.preventDefault());   // the box keeps the cursor (and a phone its keyboard)
-    $('answerHelp').addEventListener('click', () => { skip(); if (isolated()) $('answerBox').focus({ preventScroll: true }); });
+    $('answerHelp').addEventListener('click', () => { if (session?.name?.hold) goOn(); else skip(); if (isolated()) $('answerBox').focus({ preventScroll: true }); });
     $('quizSeg').addEventListener('click', (e) => {
       const v = e.target.closest('button')?.dataset.v; if (!v || v === state.quiz) return;
       guardTest(t('what_mode', { mode: t('quiz_' + v) }), () => { state.quiz = v; store.set('quiz', v); sound.play('mode'); renderSegs(); renderBest(); startSession(); });
@@ -1792,6 +1849,7 @@ export async function startAtlas(settings) {
       pr.classList.toggle('is-right', !!q && (q.verdict === 'right' || q.verdict === 'close'));
       pr.classList.toggle('is-wrong', !!q && q.verdict === 'wrong');
       pr.classList.toggle('has-note', !!q && !!q.wrong && !q.verdict);
+      pr.classList.toggle('is-fix', !!q && !!q.fix);
     }
     const secLabel = sectionLabel();
     if (state.mode === 'study') {
@@ -1834,7 +1892,7 @@ export async function startAtlas(settings) {
       $('pName').textContent = t('x_of_y', { a: session.total - session.everMissed.size, b: session.total });
     } else if (q) {
       // (a new name, shown to be copied, says so)
-      $('pEyebrow').textContent = t(q.verdict ? 'name_' + q.verdict : q.start >= HINTS && q.level >= HINTS ? 'name_copy' : 'name_eyebrow');
+      $('pEyebrow').textContent = t(q.fix ? 'name_fix' : q.verdict ? 'name_' + q.verdict : q.start >= HINTS && q.level >= HINTS ? 'name_copy' : 'name_eyebrow');
       renderAnswer();
     } else if (session.phase === 'reveal') {
       $('pEyebrow').textContent = t('reveal_eyebrow');
@@ -1846,11 +1904,14 @@ export async function startAtlas(settings) {
     }
     // (Name it, in Learn: while the name is on show to copy, what its words mean, under them; never while it is being
     // recalled, where they would give it away, nor once it is answered)
-    if (!test && q && session.current && q.level >= HINTS && !q.verdict) answerWords = wordsOf(session.current.key, q.answer)?.filter(w => w.means) || null;
+    if (!test && q && session.current && q.level >= HINTS && !q.verdict && (!q.fix || q.fix.target === q.answer)) answerWords = wordsOf(session.current.key, q.answer)?.filter(w => w.means) || null;
     const answered = session.total - session.queue.length - (session.current ? 1 : 0);
     $('pMeta').textContent = `${secLabel} · ${test ? t('answered', { a: answered, t: session.total }) : t('learned', { a: session.done, t: session.total })}`;
     // (after a wrong answer in Practice: what was typed, until the next key)
     if (q && q.wrong && !q.verdict) $('pMeta').textContent = t('name_not', { text: q.wrong.length > 34 ? q.wrong.slice(0, 33) + '…' : q.wrong });
+    // (a near miss being typed again: what was typed, with its slips marked; a miss in a test: how to go on)
+    if (q && q.fix) showTyped(q.fix);
+    else if (q && q.hold) $('pMeta').textContent = t('name_enter');
     const frac = state.mode === 'test' ? answered / session.total : session.done / session.total;
     $('pBar').style.width = (100 * frac).toFixed(1) + '%';
     // (the Notes switch in Learn: the piece's notes once its answer is shown, in Find it after a miss or a skip, in
@@ -1859,6 +1920,19 @@ export async function startAtlas(settings) {
       const note = noteFor(session.current.key);
       if (note && settings.noteRows.some(k => note[k])) setNote(note);
     }
+  }
+  // "You typed: gastrocnem(e)us": the letters that were wrong or too many in red, a red mark where one is missing
+  function showTyped(fix) {
+    const [before, after = ''] = t('name_typed', { text: '\u0001' }).split('\u0001');
+    const typed = document.createElement('span'); typed.className = 'typed';
+    const chars = [...fix.typed], m = fix.marks;
+    const gap = () => { const g = document.createElement('i'); g.className = 'gap'; return g; };
+    chars.forEach((ch, k) => {
+      if (m && m.gaps[k]) typed.append(gap());
+      if (m && m.typed[k]) { const b = document.createElement('b'); b.textContent = ch; typed.append(b); } else typed.append(ch);
+    });
+    if (m && m.gaps[chars.length]) typed.append(gap());
+    $('pMeta').replaceChildren(before, typed, after);
   }
   let promptTimer = 0;
   function pulsePrompt(kind) {
@@ -1936,7 +2010,7 @@ export async function startAtlas(settings) {
     pendingConfirm = null;
     $('confirm').hidden = true;
     if (go) { setSheet(null); p.action(); }
-    else if (session && !session.end) session.start += performance.now() - p.t0;   // time spent deciding doesn't count
+    else if (session && !session.end && !session.pausedAt) session.start += performance.now() - p.t0;   // time spent deciding doesn't count
   }
   $('confirmYes').addEventListener('click', () => closeConfirm(true));
   $('confirmNo').addEventListener('click', () => closeConfirm(false));
@@ -2078,8 +2152,10 @@ export async function startAtlas(settings) {
   // The keys for what is on the screen: a Name it question has only its own (the others type the answer). Each text
   // is a row of "<kbd>key</kbd> what it does" parts joined by " · ": our own markup, from the text table.
   function renderKeys() {
-    const texts = naming() ? [t('keys_name_' + state.mode)] : [t(state.mode === 'study' ? 'keys_study' : 'keys_quiz'), t('keys_common')].concat(window.SiteSound ? [t('keys_sound')] : []);
-    const rows = texts.concat([t('keys_turn')]).join(' · ').split(' · ');
+    const texts = naming()
+      ? [t('keys_name_' + state.mode)].concat(state.mode === 'test' ? [t('keys_name_next')] : [], [t('keys_typing', { alt: ALT })])
+      : [t(state.mode === 'study' ? 'keys_study' : 'keys_quiz'), t('keys_common')].concat(window.SiteSound ? [t('keys_sound')] : []);
+    const rows = texts.concat([t('keys_turn'), t('keys_turn_back')]).join(' · ').split(' · ');
     $('keysList').replaceChildren(...rows.map(html => { const li = document.createElement('li'); li.innerHTML = html; return li; }));
   }
   $('prefsBtn').addEventListener('click', () => setDialog('prefs'));
@@ -2197,31 +2273,47 @@ export async function startAtlas(settings) {
   $('cleanExit').addEventListener('click', () => setClean(false));
 
   // Control, pressed and let go on its own, turns the view a quarter of the way round: the camera goes 90° round what
-  // it is looking at (front, the body's left side, back, right side). It is the one key that works while a name is
-  // being typed, where every letter types. A Control held for something else (Ctrl+C, Ctrl with the wheel or a drag)
-  // turns nothing. Pressed again before the turn is over, it goes on from where that turn ends.
+  // it is looking at (front, the body's right side, back, left side); Control and Shift together, let go, turn it the
+  // other way (front, the body's left side…). They are the keys that work while a name is being typed, where every
+  // letter types. A Control held for something else (Ctrl+C, Ctrl with the wheel or a drag) turns nothing. Pressed
+  // again before the turn is over, it goes on from where that turn ends.
   // Each press adds a quarter turn to where the camera is going and the camera carries on from where it is (it used to
   // jump to the end of the turn under way, which blinked): two quick presses are one smooth half turn. A quarter takes
-  // 0.4 s, half what a flight to a view takes.
-  function turnView() {
+  // 0.4 s, half what a flight to a view takes. (dir: -1 for Control, which turned the other way until Dec 2026; 1 with Shift)
+  function turnView(dir = -1) {
     const off = camera.position.clone().sub(controls.target);
     sph0.setFromVector3(off);
     const going = fly && fly.turn;
-    let dth = (fly ? fly.th0 + fly.dth : sph0.theta) + Math.PI / 2 - sph0.theta;   // (the long way round, when turns have piled up)
-    dth = ((dth % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) || 2 * Math.PI;
+    // (the angle still to go, in the turn's direction: the long way round when turns have piled up, up to a whole turn)
+    let dth = dir * ((fly ? fly.th0 + fly.dth : sph0.theta) + dir * Math.PI / 2 - sph0.theta);
+    dth = dir * (((dth % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) || 2 * Math.PI);
     fly = {
       t0: controls.target.clone(), t1: fly ? fly.t1.clone() : controls.target.clone(), r0: off.length(), r1: fly ? fly.r1 : off.length(),
       th0: sph0.theta, dth, ph0: sph0.phi, ph1: fly ? fly.ph1 : sph0.phi,
-      s: performance.now(), dur: 410 * dth / (Math.PI / 2), turn: true, out: going,   // (out: already moving, so no easing in again)
+      s: performance.now(), dur: 410 * Math.abs(dth) / (Math.PI / 2), turn: true, out: going,   // (out: already moving, so no easing in again)
     };
   }
-  let ctrlAlone = false;
+  // (what has been held since every key was last up: Control, Shift, anything else. A turn when the last of them is let go.)
+  let chord = { ctrl: false, shift: false, other: false };
   window.addEventListener('keydown', (e) => {
-    if (e.key !== 'Control') ctrlAlone = false;
-    else if (!e.repeat) ctrlAlone = !pendingConfirm && !e.shiftKey && !e.altKey && !e.metaKey;
+    if (e.repeat) return;
+    if (e.key === 'Control') chord.ctrl = !pendingConfirm;
+    else if (e.key === 'Shift') chord.shift = true;
+    else chord.other = true;
   });
-  window.addEventListener('keyup', (e) => { if (e.key === 'Control' && ctrlAlone) { ctrlAlone = false; turnView(); } });
-  for (const type of ['pointerdown', 'wheel', 'blur']) window.addEventListener(type, () => { ctrlAlone = false; }, { passive: true });
+  window.addEventListener('keyup', (e) => {
+    if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;   // (not all let go yet)
+    if ((e.key === 'Control' || e.key === 'Shift') && chord.ctrl && !chord.other) turnView(chord.shift ? 1 : -1);
+    chord = { ctrl: false, shift: false, other: false };
+  });
+  for (const type of ['pointerdown', 'wheel', 'blur']) window.addEventListener(type, () => { chord.other = true; }, { passive: true });
+  // Clean view, while a name is typed too: Alt (Option on a Mac) and C. (Taken by the key, not the letter: Option+C
+  // types "ç" on a Mac.)
+  const ALT = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌥ Option' : 'Alt';
+  window.addEventListener('keydown', (e) => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || dialog || pendingConfirm || present.on) return;
+    if (e.code === 'KeyC') { e.preventDefault(); setClean(!state.clean); }
+  });
   window.addEventListener('keydown', (e) => {
     if (dialog) { if (e.key === 'Escape') { e.preventDefault(); setDialog(null); } return; }   // (Preferences or Keys is up: Esc closes it, and the atlas's keys wait)
     if (pendingConfirm) {   // while the end-test question is up, only Esc / Tab / Enter on its buttons do anything
@@ -2229,7 +2321,8 @@ export async function startAtlas(settings) {
       else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('confirmNo') ? $('confirmYes') : $('confirmNo')).focus(); }
       return;
     }
-    if (e.target.closest && e.target.closest('input, textarea')) return;
+    // (in a box, its keys type; but Esc in the answer box goes on to the steps below)
+    if (e.target.closest && e.target.closest('input, textarea') && !(e.key === 'Escape' && e.target === $('answerBox'))) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (present.on) {   // (the presentation, below: only its own keys act)
@@ -2767,7 +2860,7 @@ export async function startAtlas(settings) {
       }
       r.mat.emissive.copy(tmpC);
     }
-    if (session && !session.end && state.mode !== 'study' && !pendingConfirm) $('sTime').textContent = fmtTime(now - session.start);
+    if (session && !session.end && state.mode !== 'study' && !pendingConfirm && !session.pausedAt) $('sTime').textContent = fmtTime(now - session.start);
     camera.updateMatrixWorld();
     own.frame?.();
     placeDot(now, !!callout.item && (state.mode === 'study' || !!review || (!!session && session.phase === 'reveal')));

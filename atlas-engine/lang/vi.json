@@ -223,6 +223,12 @@
 		"hint_name_test": "Mỗi tên một lần, tính giờ, không trợ giúp. Điểm cao nhất của bạn được lưu trong trình duyệt này.",
 		"keys_name_practice": "<kbd>Enter</kbd> kiểm tra · <kbd>Enter</kbd> khi chưa gõ gì: trợ giúp",
 		"keys_name_test": "<kbd>Enter</kbd> kiểm tra",
-		"answer_aria": "Câu trả lời của bạn"
+		"answer_aria": "Câu trả lời của bạn",
+		"name_fix": "Được tính. Giờ hãy gõ lại đúng chính tả",
+		"name_typed": "Bạn đã gõ: {text}",
+		"name_enter": "Nhấn Enter để sang câu tiếp",
+		"keys_name_next": "<kbd>Enter</kbd> sau khi sai: câu tiếp",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> xoay theo chiều ngược lại",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> chế độ gọn, cả khi đang gõ"
 	}
 }

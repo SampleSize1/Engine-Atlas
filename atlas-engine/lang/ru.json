@@ -232,6 +232,12 @@
 		"hint_name_test": "Каждое название один раз, на время, без помощи. Лучший результат сохраняется в этом браузере.",
 		"keys_name_practice": "<kbd>Enter</kbd> проверить · <kbd>Enter</kbd> с пустым полем: помощь",
 		"keys_name_test": "<kbd>Enter</kbd> проверить",
-		"answer_aria": "Ваш ответ"
+		"answer_aria": "Ваш ответ",
+		"name_fix": "Засчитано. Теперь наберите без ошибок",
+		"name_typed": "Вы набрали: {text}",
+		"name_enter": "Нажмите Enter, чтобы перейти дальше",
+		"keys_name_next": "<kbd>Enter</kbd> после ошибки: следующий",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> повернуть в другую сторону",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> чистый вид, и во время набора"
 	}
 }

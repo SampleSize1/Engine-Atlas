@@ -228,6 +228,12 @@
 		"hint_name_test": "كل اسم مرة واحدة، مع احتساب الوقت، وبلا تلميحات. تُحفظ أفضل نتيجة لك في هذا المتصفح.",
 		"keys_name_practice": "<kbd>Enter</kbd> تحقّق · <kbd>Enter</kbd> دون كتابة: تلميح",
 		"keys_name_test": "<kbd>Enter</kbd> تحقّق",
-		"answer_aria": "إجابتك"
+		"answer_aria": "إجابتك",
+		"name_fix": "احتُسبت. اكتبها الآن بالإملاء الصحيح",
+		"name_typed": "كتبت: {text}",
+		"name_enter": "اضغط Enter للسؤال التالي",
+		"keys_name_next": "<kbd>Enter</kbd> بعد خطأ: السؤال التالي",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> أدره في الاتجاه الآخر",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> عرض نظيف، أثناء الكتابة أيضًا"
 	}
 }

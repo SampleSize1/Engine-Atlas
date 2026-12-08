@@ -226,6 +226,12 @@
 		"hint_name_test": "Her ad bir kez, süreli, yardımsız. En iyi puanınız bu tarayıcıda saklanır.",
 		"keys_name_practice": "<kbd>Enter</kbd> kontrol et · <kbd>Enter</kbd> boşken: yardım",
 		"keys_name_test": "<kbd>Enter</kbd> kontrol et",
-		"answer_aria": "Yanıtınız"
+		"answer_aria": "Yanıtınız",
+		"name_fix": "Sayıldı. Şimdi doğru yazımla yazın",
+		"name_typed": "Yazdığınız: {text}",
+		"name_enter": "Sonraki için Enter’a basın",
+		"keys_name_next": "<kbd>Enter</kbd> hatadan sonra: sonraki",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> öbür yöne döndür",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> sade görünüm, yazarken de"
 	}
 }

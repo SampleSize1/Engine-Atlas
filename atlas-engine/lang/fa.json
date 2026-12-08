@@ -226,6 +226,12 @@
 		"hint_name_test": "هر نام یک بار، زمان‌دار، بدون سرنخ. بهترین امتیاز شما در همین مرورگر ذخیره می‌شود.",
 		"keys_name_practice": "<kbd>Enter</kbd> بررسی · <kbd>Enter</kbd> بدون نوشتن: سرنخ",
 		"keys_name_test": "<kbd>Enter</kbd> بررسی",
-		"answer_aria": "پاسخ شما"
+		"answer_aria": "پاسخ شما",
+		"name_fix": "حساب شد. حالا آن را با املای درست بنویسید",
+		"name_typed": "نوشتید: {text}",
+		"name_enter": "برای بعدی Enter را بزنید",
+		"keys_name_next": "<kbd>Enter</kbd> پس از اشتباه: بعدی",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> چرخاندن به سمت دیگر",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> نمای خلوت، هنگام نوشتن هم"
 	}
 }

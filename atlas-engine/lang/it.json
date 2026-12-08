@@ -226,6 +226,12 @@
 		"hint_name_test": "Ogni nome una volta, a tempo, senza aiuti. Il tuo punteggio migliore viene salvato in questo browser.",
 		"keys_name_practice": "<kbd>Enter</kbd> controlla · <kbd>Enter</kbd> senza scrivere nulla: un aiuto",
 		"keys_name_test": "<kbd>Enter</kbd> controlla",
-		"answer_aria": "La tua risposta"
+		"answer_aria": "La tua risposta",
+		"name_fix": "Vale. Ora riscrivi il nome correttamente",
+		"name_typed": "Hai scritto: {text}",
+		"name_enter": "Premi Invio per la prossima",
+		"keys_name_next": "<kbd>Enter</kbd> dopo un errore: la prossima",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Maiusc</kbd> ruota nell’altro verso",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> vista pulita, anche mentre scrivi"
 	}
 }

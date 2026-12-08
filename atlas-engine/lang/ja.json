@@ -223,6 +223,12 @@
 		"hint_name_test": "すべての名前を1回ずつ、時間を計って、手がかりなしで。ベストスコアはこのブラウザに保存されます。",
 		"keys_name_practice": "<kbd>Enter</kbd> 答え合わせ · <kbd>Enter</kbd> 未入力で：手がかり",
 		"keys_name_test": "<kbd>Enter</kbd> 答え合わせ",
-		"answer_aria": "あなたの答え"
+		"answer_aria": "あなたの答え",
+		"name_fix": "正解扱い。正しいつづりで入力し直してください",
+		"name_typed": "入力: {text}",
+		"name_enter": "Enterで次へ",
+		"keys_name_next": "<kbd>Enter</kbd> 間違えたあと: 次へ",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> 反対向きに回転",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> すっきり表示（入力中も）"
 	}
 }

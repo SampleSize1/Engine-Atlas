@@ -77,6 +77,14 @@ body.present .prompt { display: none; }
 .prompt.has-note .pmeta { color: var(--bad); }   /* what was typed, after a wrong answer */
 .prompt.is-right .eyebrow, .prompt.is-right #answerBox { color: var(--ok); }
 .prompt.is-wrong .eyebrow, .prompt.is-wrong #answerBox { color: var(--bad); }
+/* After a near miss: the name to type again, spelled right, its letters that were wrong or missing in green (until they
+   are typed over), and what was typed under it, its slips in red: a letter wrong or too many, a bar where one is missing */
+.prompt.is-fix .eyebrow { color: var(--ok); }
+.slots i.fix { color: var(--ok); }
+.slots i.fix.blank, .answer-line.has-slots:focus-within .slots i.fix.blank { background-image: linear-gradient(var(--ok), var(--ok)); }
+.pmeta .typed { color: var(--fg); }
+.pmeta .typed b { color: var(--bad); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.pmeta .typed .gap { display: inline-block; width: 2px; height: 1.05em; margin: 0 1px; vertical-align: -0.2em; background: var(--bad); }
 .views { display: flex; gap: 5px; }
 .views .btn { flex: 1 1 0; white-space: nowrap; padding: 6px 4px; font-size: 12px; }
 /* Brain, Engine and Bone Landmarks keep the two views a quarter turn (Ctrl) can't reach: from above and from below */

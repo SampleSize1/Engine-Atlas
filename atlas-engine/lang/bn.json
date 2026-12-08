@@ -226,6 +226,12 @@
 		"hint_name_test": "প্রতিটি নাম একবার, সময় ধরে, সূত্র ছাড়া। আপনার সেরা স্কোর এই ব্রাউজারে রাখা হয়।",
 		"keys_name_practice": "<kbd>Enter</kbd> যাচাই · কিছু না লিখে <kbd>Enter</kbd>: একটি সূত্র",
 		"keys_name_test": "<kbd>Enter</kbd> যাচাই",
-		"answer_aria": "আপনার উত্তর"
+		"answer_aria": "আপনার উত্তর",
+		"name_fix": "গণনা হয়েছে। এবার সঠিক বানানে লিখুন",
+		"name_typed": "আপনি লিখেছেন: {text}",
+		"name_enter": "পরেরটির জন্য Enter চাপুন",
+		"keys_name_next": "<kbd>Enter</kbd> ভুলের পরে: পরেরটি",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> উল্টো দিকে ঘোরান",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> পরিষ্কার দৃশ্য, লেখার সময়ও"
 	}
 }

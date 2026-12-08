@@ -226,6 +226,12 @@
 		"hint_name_test": "Varje namn en gång, på tid, utan ledtrådar. Ditt bästa resultat sparas i den här webbläsaren.",
 		"keys_name_practice": "<kbd>Enter</kbd> kontrollera · <kbd>Enter</kbd> utan text: en ledtråd",
 		"keys_name_test": "<kbd>Enter</kbd> kontrollera",
-		"answer_aria": "Ditt svar"
+		"answer_aria": "Ditt svar",
+		"name_fix": "Godkänt. Skriv det nu rättstavat",
+		"name_typed": "Du skrev: {text}",
+		"name_enter": "Tryck på Enter för nästa",
+		"keys_name_next": "<kbd>Enter</kbd> efter ett fel: nästa",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> vrid åt andra hållet",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> ren vy, även medan du skriver"
 	}
 }

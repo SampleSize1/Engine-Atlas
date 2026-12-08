@@ -223,6 +223,12 @@
 		"hint_name_test": "每个名称一次，计时，没有帮助。你的最好成绩保存在此浏览器中。",
 		"keys_name_practice": "<kbd>Enter</kbd> 检查 · <kbd>Enter</kbd> 未输入时：帮助",
 		"keys_name_test": "<kbd>Enter</kbd> 检查",
-		"answer_aria": "你的答案"
+		"answer_aria": "你的答案",
+		"name_fix": "算对。请按正确拼写再输入一遍",
+		"name_typed": "你输入的是：{text}",
+		"name_enter": "按 Enter 进入下一个",
+		"keys_name_next": "<kbd>Enter</kbd> 答错后：下一个",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> 向另一侧旋转",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> 简洁视图（输入时也可用）"
 	}
 }

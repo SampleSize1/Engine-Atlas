@@ -226,6 +226,12 @@
 		"hint_name_test": "Chaque nom une fois, chronométré, sans aide. Votre meilleur score est enregistré dans ce navigateur.",
 		"keys_name_practice": "<kbd>Enter</kbd> valider · <kbd>Enter</kbd> sans rien taper : une aide",
 		"keys_name_test": "<kbd>Enter</kbd> valider",
-		"answer_aria": "Votre réponse"
+		"answer_aria": "Votre réponse",
+		"name_fix": "Compté. Retapez-le maintenant bien orthographié",
+		"name_typed": "Vous avez tapé : {text}",
+		"name_enter": "Appuyez sur Entrée pour passer à la suivante",
+		"keys_name_next": "<kbd>Enter</kbd> après une erreur : la suivante",
+		"keys_turn_back": "<kbd>Ctrl</kbd> + <kbd>Maj</kbd> tourner dans l’autre sens",
+		"keys_typing": "<kbd>{alt}</kbd> + <kbd>C</kbd> vue épurée, même pendant la saisie"
 	}
 }
