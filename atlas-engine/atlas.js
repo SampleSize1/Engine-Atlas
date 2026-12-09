@@ -604,7 +604,9 @@ export async function startAtlas(settings) {
     const hist = store.get('stats', {}), all = buildItems('all');
     const n = all.filter(it => { const h = hist[it.key]; return !!h && (h.length > 2 ? h[2] === 1 : h[0] > h[1]); }).length;
     $('know').textContent = t('progress', { n, m: all.length });   // (always there, from nought up: nothing appears as answers come in)
+    knowNow = { n, m: all.length };
   }
+  let knowNow = { n: 0, m: 0 };
   function answer(rec) {
     if (!session || !session.current || session.busy || naming()) return;
     const cur = session.current, hit = cur.accept.has(rec.id);
@@ -1953,6 +1955,26 @@ export async function startAtlas(settings) {
     $('sAcc').textContent = s && s.attempts ? t('pct', { n: Math.round(100 * s.correct / s.attempts) }) : '–';
     $('sStreak').textContent = s ? s.streak : 0;
     if (!s) $('sTime').textContent = '0:00';
+    streamOut();
+  }
+  // Stream mode (/js/stream.js, on a page that loads it, turned on at /stream/ in one browser): what the score boxes,
+  // the progress bar and "You know N of M" say, sent to OBS for the stream's overlay (/stream/overlay.html). Off, as
+  // for every visitor, nothing is sent and nothing on the page changes.
+  function streamOut() {
+    if (!window.SiteStream || !SiteStream.on()) return;
+    const s = session, test = state.mode === 'test', quiz = !!s && state.mode !== 'study';
+    const answered = s ? s.total - s.queue.length - (s.current ? 1 : 0) : 0;
+    SiteStream.send({
+      tool: settings.id, name: (document.getElementById('toolName')?.textContent || document.title).trim(),
+      mode: state.mode, set: sectionLabel(),
+      done: quiz ? (test ? answered : s.done) : 0, total: quiz ? s.total : 0,
+      accuracy: quiz && s.attempts ? s.correct / s.attempts : null,
+      streak: quiz ? s.streak : 0, top: quiz ? s.top : 0,
+      ms: quiz ? Math.max(0, Math.round((s.end || s.pausedAt || performance.now()) - s.start)) : 0,
+      running: quiz && !s.end && !s.pausedAt,
+      finished: !!review, score: review ? review.ok : null,
+      know: knowNow,
+    });
   }
   function renderRail() {
     const rail = $('rail');
