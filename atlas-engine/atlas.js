@@ -1965,7 +1965,7 @@ export async function startAtlas(settings) {
     const s = session, test = state.mode === 'test', quiz = !!s && state.mode !== 'study';
     const answered = s ? s.total - s.queue.length - (s.current ? 1 : 0) : 0;
     SiteStream.send({
-      tool: settings.id, name: (document.getElementById('toolName')?.textContent || document.title).trim(),
+      tool: settings.id,
       mode: state.mode, set: sectionLabel(),
       done: quiz ? (test ? answered : s.done) : 0, total: quiz ? s.total : 0,
       accuracy: quiz && s.attempts ? s.correct / s.attempts : null,
