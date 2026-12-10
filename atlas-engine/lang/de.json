@@ -211,6 +211,7 @@
 		"name_wrong": "Falsch",
 		"name_not": "Nicht „{text}“. Versuch es noch einmal",
 		"name_vague": "„{text}“ sind mehrere. Welcher davon ist das hier?",
+		"name_hint": "„{text}“ ist der Hinweis, nicht der Name. Wie heißt es?",
 		"clue": "Tipp",
 		"hint_name_practice": "Tippe jeden Namen; kleine Schreibfehler zählen trotzdem. Ein Name, der neu für dich ist, wird zum Abtippen gezeigt. Jedes Mal, wenn er wiederkommt, gibt es weniger Hilfe: erst den ersten Buchstaben und die Länge, dann nur die Länge, dann nichts. Ein Tipp verrät etwas mehr. Was du nicht wusstest, kommt zweimal wieder.",
 		"name_copy": "Neu: abtippen",

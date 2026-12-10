@@ -208,6 +208,7 @@
 		"name_wrong": "Sai",
 		"name_not": "Không phải “{text}”. Thử lại",
 		"name_vague": "“{text}” có nhiều hơn một. Đây là cái nào?",
+		"name_hint": "“{text}” là gợi ý, không phải tên. Tên của nó là gì?",
 		"clue": "Trợ giúp",
 		"hint_name_practice": "Gõ từng tên; viết gần đúng chính tả vẫn được tính. Tên mới với bạn sẽ được hiện ra để chép lại. Mỗi lần tên quay lại, trợ giúp ít đi: chữ cái đầu và độ dài, rồi chỉ độ dài, rồi không còn gì. Trợ giúp cho biết thêm một chút. Tên trả lời sai sẽ quay lại hai lần.",
 		"name_copy": "Mới: chép lại",

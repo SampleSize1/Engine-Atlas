@@ -185,6 +185,7 @@ export const UI = {
 	name_wrong: "Missed",
 	name_not: "Not “{text}”. Try again",
 	name_vague: "“{text}” is more than one of them. Which one is this?",
+	name_hint: "“{text}” is its hint, not its name. What is it called?",
 	clue: "Clue",
 	hint_name_practice: "Type each name; close spellings count. A name that is new to you is shown to copy. Each time it comes back you get less help: its first letter and length, then its length, then nothing. A clue gives a little more. A miss comes back twice.",
 	name_copy: "New: copy it",

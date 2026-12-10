@@ -211,6 +211,7 @@
 		"name_wrong": "Miss",
 		"name_not": "Inte ”{text}”. Försök igen",
 		"name_vague": "”{text}” är mer än en av dem. Vilken är det här?",
+		"name_hint": "”{text}” är ledtråden, inte namnet. Vad heter den?",
 		"clue": "Ledtråd",
 		"hint_name_practice": "Skriv varje namn; nästan rätt stavning räknas. Ett namn som är nytt för dig visas så att du kan skriva av det. Varje gång det kommer tillbaka får du mindre hjälp: först bokstaven och längden, sedan bara längden, sedan inget. En ledtråd ger lite mer. En miss kommer tillbaka två gånger.",
 		"name_copy": "Nytt: skriv av det",

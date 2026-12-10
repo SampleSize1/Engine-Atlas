@@ -211,6 +211,7 @@
 		"name_wrong": "Errado",
 		"name_not": "Não é “{text}”. Tente de novo",
 		"name_vague": "“{text}” são vários. Qual é este?",
+		"name_hint": "“{text}” é a dica, não o nome. Como se chama?",
 		"clue": "Ajuda",
 		"hint_name_practice": "Digite cada nome; grafias quase certas contam. Um nome novo para você é mostrado para copiar. Cada vez que ele volta há menos ajuda: a primeira letra e o tamanho, depois o tamanho, depois nada. Uma ajuda dá um pouco mais. Um erro volta duas vezes.",
 		"name_copy": "Novo: copie",

@@ -19,7 +19,7 @@ export const areaIs = (...areas) => (d) => areas.includes(d.area);
 export const unitIn = (units, ...subs) => { const set = new Set(units); return (d) => d.subs ? d.subs.some(s => subs.includes(s)) : set.has(d.unit); };
 
 import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
-import { answersFor, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
+import { answersFor, alsoNames, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
 
 export async function startAtlas(settings) {
   // three.js ships next to this file (three-bundle.js). If it can't be loaded, fall back to the public CDN
@@ -757,16 +757,21 @@ export async function startAtlas(settings) {
   function isolated() { return naming() && session && session.current ? session.current.accept : null; }
   // everything in the atlas that has a name, in the language in use and in English (both count): an answer is weighed
   // against all of them. settings.nameIt.sides: the words for a side, in every language, where a name without its side
-  // counts (Bone Atlas: "femur" for the right femur)
+  // counts (Bone Atlas: "femur" for the right femur). settings.nameIt.also (the atlas's also.js): the other names a piece
+  // answers to, by its English anatomical name; the rest of its hint is no answer. settings.nameIt.short: short forms of
+  // the words of its names, each for one word (Muscle Atlas: { traps: 'trapezius' }).
   let everyName = null;
   function askName() {
     const cur = session.current;
     const o = state.set === 'all' ? UNIT[cur.key] : DATA.groups[cur.key];
-    if (!everyName) everyName = [...Object.values(DATA.groups), ...Object.values(UNIT)].map(x => ({ o: x, names: [names(x), [x.name, x.tech || x.name]], members: x.members }));
+    if (!everyName) everyName = [...Object.values(DATA.groups), ...Object.values(UNIT)].map(x => {
+      const pairs = [names(x), [x.name, x.tech || x.name]];
+      return { o: x, names: pairs, members: x.members, also: alsoNames(pairs, (NAME.also || {})[x.tech || x.name], fold) };
+    });
     // (the help it starts with: what it came back with, or the whole name for one that is new, or none)
     const start = state.mode !== 'practice' ? 0 : session.help.has(cur.key) ? session.help.get(cur.key) : namedBefore(cur.key) ? 0 : HINTS;
     const mine = everyName.find(x => x.o === o);
-    session.name = { level: start, start, helped: false, verdict: null, answer: shownName(names(o)[1]), pairs: mine.names, counts: answersFor(mine, everyName, { fold, sides: NAME.sides || [], filler: NAME.filler || [] }) };
+    session.name = { level: start, start, helped: false, verdict: null, answer: shownName(names(o)[1]), pairs: mine.names, also: mine.also, counts: answersFor(mine, everyName, { fold, sides: NAME.sides || [], filler: NAME.filler || [] }) };
     for (const id of cur.accept) state.hidden.delete(id);
     if (zoomed() && [...cur.accept].some(id => BONE[id] && !inView(BONE[id]))) setView('all', 'both', false);
     let shown = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
@@ -907,9 +912,10 @@ export async function startAtlas(settings) {
     if (session.busy) return;
     if (q.fix) { retype(); return; }
     const cur = session.current, test = state.mode === 'test', box = $('answerBox');
-    const res = match(box.value, q.counts, { fold, filler: NAME.filler });
+    const res = match(box.value, q.counts, { fold, filler: NAME.filler, short: NAME.short });
     if (res.empty) { if (!test) helpName(); return; }   // Enter with nothing typed: a hint
-    if (res.vague) { toast(t('name_vague', { text: box.value.trim() })); box.select(); return; }   // "quads": which of the four? Not held against them
+    // "quads": which of the four? "upper chest": that's its hint, not its name. Neither is held against them
+    if (res.vague || res.hint) { toast(t(res.hint ? 'name_hint' : 'name_vague', { text: box.value.trim() })); box.select(); return; }
     const members = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
     if (res.ok) {
       if (test) { session.attempts++; session.correct++; bump(); session.done++; recordStat(cur.key, true); recordNamed(cur.key); }
@@ -951,7 +957,7 @@ export async function startAtlas(settings) {
   // is held against it.
   function startFix(res) {
     const q = session.name, typed = String(res.said || $('answerBox').value).trim();
-    const way = q.pairs.flatMap(p => spellings(p, fold, NAME.sides || [], NAME.filler || [])).find(s => squash(s, fold) === res.form);
+    const way = q.pairs.flatMap(p => spellings(p, fold, NAME.sides || [], NAME.filler || [], q.also)).find(s => squash(s, fold) === res.form);
     const target = way ? (squash(way, fold) === squash(q.answer, fold) ? q.answer : shownName(way)) : q.answer;
     q.fix = { typed, target, marks: way ? spellingMarks(typed, target, fold) : null };
     $('answerBox').value = '';
@@ -960,7 +966,7 @@ export async function startAtlas(settings) {
   }
   function retype() {
     const q = session.name, box = $('answerBox');
-    const res = match(box.value, q.counts, { fold, filler: NAME.filler });
+    const res = match(box.value, q.counts, { fold, filler: NAME.filler, short: NAME.short });
     if (res.empty) return;
     if (res.ok && res.exact) {
       q.fix = null; q.verdict = 'right';

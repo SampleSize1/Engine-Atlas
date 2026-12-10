@@ -376,6 +376,7 @@ SiteLanguage.start({
 // the settings below, and its own code for taking the engine apart and running it (machine.js).
 // What each setting does is explained in atlas.js, where it is read.
 import DATA from './data.js';
+import ALSO from './also.js';   // (Name it: the other names a piece answers to)
 import { startAtlas } from './atlas-engine/atlas.js';
 import { machine } from './machine.js';
 
@@ -429,7 +430,7 @@ await startAtlas({
   },
 
   // Practice and Test can ask for the name to be typed: the part solid, the rest of the engine a ghost around it
-  nameIt: { rest: 0.07, filler: ['the'] },
+  nameIt: { also: ALSO, rest: 0.07, filler: ['the'] },
 
   noteRows: ['does', 'where', 'fails'],
   noteLabelPrefix: 'note_',

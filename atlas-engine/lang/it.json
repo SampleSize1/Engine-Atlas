@@ -211,6 +211,7 @@
 		"name_wrong": "Sbagliato",
 		"name_not": "Non è «{text}». Riprova",
 		"name_vague": "«{text}» sono più di uno. Qual è questo?",
+		"name_hint": "«{text}» è il suggerimento, non il nome. Come si chiama?",
 		"clue": "Aiuto",
 		"hint_name_practice": "Scrivi ogni nome; le grafie quasi giuste contano. Un nome nuovo per te viene mostrato da copiare. Ogni volta che torna c’è meno aiuto: la prima lettera e la lunghezza, poi la lunghezza, poi niente. Un aiuto dà un po’ di più. Un errore torna due volte.",
 		"name_copy": "Nuovo: copialo",

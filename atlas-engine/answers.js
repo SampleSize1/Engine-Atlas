@@ -2,11 +2,15 @@
 // Typed answers, for the atlases' "Name it" questions: what counts as the right name, and the hints.
 // No page code here: atlas.js calls these with the names from an atlas's data (tests/unit/atlas-engine/).
 //
-// What counts: the anatomical name, or the everyday one where it is that thing's alone ("Latissimus dorsi" or "lats";
-// not "quads", which is four muscles), in any case, with or without spaces, hyphens, commas and accents; and a near
-// miss in the spelling ("gastrocnemeus"), unless what was typed is as close to the name of something else in the
+// What counts: the anatomical name (or the name the atlas shows it by), written short where the atlas allows it
+// ("upper traps" for the upper trapezius; "pectoralis major, sternocostal" for its sternocostal head), or another name
+// doctors, textbooks or the trade use for it, where it is that thing's alone ("ACL", "vas deferens", "Sylvian fissure",
+// tooth numbers: an atlas's also.js lists them); in any case, with or without spaces, hyphens, commas and accents; and
+// a near miss in the spelling ("gastrocnemeus"), unless what was typed is as close to the name of something else in the
 // atlas ("pectoralis manor": major or minor?), or one word of it is more than a slip away from the name's word
-// ("tibialis superior" is not Tibialis anterior misspelled: superior is another word).
+// ("tibialis superior" is not Tibialis anterior misspelled: superior is another word). The rest of a hint (the text
+// in brackets after a name: an everyday word, where it is, what it does: "upper chest", "kneecap", "groin") helps to
+// place the piece, and is no answer: typed, it is met with "that's its hint", and not held against anyone.
 
 const plain = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -21,14 +25,83 @@ export const wordsOf = (s, fold = plain) => fold(s).split(/[^\p{L}\p{N}#]+/u).fi
 // Brackets that are part of the anatomical name itself say which one is meant ("Flexor digiti minimi brevis (hand)"):
 // the name counts with or without them (full-width brackets too, as Chinese and Japanese write them: "舟状骨（手）"). sides: words that only say which side ("right", "left"): with them, the name
 // also counts without its side ("femur" for the right femur; "left femur" stays wrong).
+// The name as the atlas shows it counts too, where that is other words than the anatomical name ("Appendix" for the
+// vermiform appendix, "Deltoid ligament" for the medial collateral ligament of ankle).
 export function forms([withHint, tech], fold = plain, sides = []) {
 	const out = new Set([squash(tech, fold), squash(withHint, fold)]);
 	const which = tech.match(/^(.*\S)\s*[(（][^)）]*[)）]$/);
 	if (which) out.add(squash(which[1], fold));
 	const b = bare(tech, fold, sides);
 	if (b) out.add(b);
+	const shown = hintOf([withHint, tech]).shown;
+	if (shown) out.add(squash(shown, fold));
 	out.delete('');
 	return [...out];
+}
+// A name's hint, the text in brackets at its end, and the name shown without it. The hint follows the anatomical
+// name ("Latissimus dorsi (lats)"), or ends a name the atlas shows in other words ("Ulnar collateral ligament of the
+// elbow (UCL, Tommy John ligament)", for the ulnar collateral ligament of elbow joint); its pieces are split at commas,
+// semicolons, colons, middle dots and "or" ("(UCL, Tommy John ligament)" is two), with a leading "the" and quotation
+// marks left off. The bracket may follow without a space (Korean: "무릎뼈(슬개골)") or be full width, with full-width
+// commas inside it (Chinese and Japanese: "ヘッドカバー（カムカバー、ロッカーカバー）"); Arabic script's own commas
+// split it too. -> { shown: the name shown without its hint ('' where that is the anatomical name), pieces }
+export function hintOf([withHint, tech]) {
+	if (withHint === tech) return { shown: '', pieces: [] };
+	let shown = '', inside = '';
+	const open = [' (', '(', '（'].find((o) => withHint.startsWith(tech + o));
+	if (open && /[)）]$/.test(withHint)) inside = withHint.slice(tech.length + open.length, -1);
+	else {
+		const m = withHint.match(/^(.*\S)\s*[(（]([^()（）]*)[)）]$/);
+		if (m) { shown = m[1]; inside = m[2]; } else shown = withHint;
+	}
+	const pieces = inside.split(/[,;:·、，；：،؛]|\s+or\s+/)
+		.map((p) => p.trim().replace(/^["“”‘’'«»„]+|["“”‘’'«»„]+$/g, '').replace(/^(the|a|an)\s+/i, '').trim())
+		.filter((p) => squash(p));
+	return { shown: shown === tech ? '' : shown, pieces: [...new Set(pieces)] };
+}
+// The other names an item answers to (an atlas's also.js: by its English anatomical name, the names as written in
+// English), in the language in use too. pairs: the item's [with hint, anatomical] names, English last. A name that is a
+// piece of the English hint makes the piece in the same place a name in each language whose hint has as many pieces
+// (Spanish "LCA" where the English hint has "ACL"); any other is a name as it is, in every language ("marginal artery of
+// Drummond", where the hint says "of Drummond").
+export function alsoNames(pairs, list = [], fold = plain) {
+	if (!list.length) return [];
+	const en = hintOf(pairs[pairs.length - 1]).pieces.map((p) => squash(p, fold)), want = list.map((s) => squash(s, fold));
+	const out = list.filter((s) => !en.includes(squash(s, fold)));
+	for (const pair of pairs) {
+		const pieces = hintOf(pair).pieces;
+		if (pieces.length === en.length) pieces.forEach((p, i) => { if (want.includes(en[i])) out.push(p); });
+	}
+	return [...new Set(out)];
+}
+// Words that only say what kind of piece of a muscle or a gyrus it is, in a name written "the whole, which piece"
+// ("Biceps brachii, long head", "Pectoralis major, Pars sternocostalis"): each language's words for it. Such a word,
+// first or last after the comma, may be left off, or put for another of its kind ("pectoralis major, sternocostal",
+// "pectoralis major, sternocostal part"; Terminologia Anatomica says "pars" where English textbooks say "head").
+// Elsewhere the word is the thing itself ("Head of the femur", "Superior lobe of the right lung"), and stays.
+export const KINDS = [
+	['head', 'part', 'portion'], ['caput', 'pars'], ['partie', 'chef', 'faisceau', 'portion'],
+	['porción', 'cabeza', 'parte'], ['parte', 'capo', 'porzione'], ['parte', 'cabeça', 'porção'],
+	['część', 'głowa'], ['часть', 'головка'], ['частина', 'голівка'], ['μοίρα', 'κεφαλή', 'μέρος'],
+	['kepala', 'bagian', 'pars'], ['delen', 'huvudet', 'del', 'huvud'], ['baş', 'kısım'], ['phần', 'đầu'],
+];
+// -> the name's other ways of writing with its kind word left off or swapped, as written ([] where it has none)
+export function kindForms(tech, fold = plain) {
+	const comma = tech.lastIndexOf(',');
+	if (comma < 0) return [];
+	const head = tech.slice(0, comma), words = tech.slice(comma + 1).trim().split(/\s+/);
+	if (words.length < 2) return [];
+	const out = [];
+	for (const at of [0, words.length - 1]) {
+		const w = fold(words[at]), kinds = KINDS.filter((k) => k.some((x) => fold(x) === w));
+		if (!kinds.length) continue;
+		// (a word put in its place keeps its capital: "Pars sternocostalis", "Caput sternocostalis")
+		const put = (x) => { const ws = [...words]; if (!x) ws.splice(at, 1); else ws[at] = /^\p{Lu}/u.test(words[at]) ? x[0].toUpperCase() + x.slice(1) : x; out.push(`${head}, ${ws.join(' ')}`); };
+		put('');
+		for (const x of new Set(kinds.flat())) if (fold(x) !== w) put(x);
+		break;
+	}
+	return out;
 }
 // the anatomical name without its side ('' when it has none, or no sides are given). A side word in Chinese or
 // Japanese is written onto the name ("左大腿骨"), so one of those is also taken off the front of a word.
@@ -44,42 +117,34 @@ function bareWords(tech, fold, sides) {
 	});
 	return kept.length && kept.join('') !== words.join('') ? kept : null;
 }
-// ...and its everyday names, the hint in brackets after the anatomical one: "lats"; "(UCL, Tommy John ligament)" is
-// two, "UCL" and "Tommy John ligament" ([] if it has none). A leading "the" is left off ("the wrist pulse"). The
-// bracket may follow without a space (Korean: "무릎뼈(슬개골)") or be full width, with full-width commas inside it
-// (Chinese and Japanese: "ヘッドカバー（カムカバー、ロッカーカバー）").
-export function everyday([withHint, tech], fold = plain) {
-	const open = [' (', '(', '（'].find((o) => withHint.startsWith(tech + o));
-	if (withHint === tech || !open || !/[)）]$/.test(withHint)) return [];
-	const parts = withHint.slice(tech.length + open.length, -1).split(/[,;:·、，；：]|\s+or\s+/);
-	return [...new Set(parts.map((p) => squash(p.trim().replace(/^(the|a|an)\s+/i, ''), fold)).filter(Boolean))];
-}
-
 // What counts as the name of one item, among all the atlas's items (each { names: its [with hint, anatomical] names,
-// one pair per language it counts in (the language in use, and English), members: the pieces it is made of }):
+// one pair per language it counts in (the language in use, and English), members: the pieces it is made of, also: its
+// other names, as written (alsoNames) }):
 // -> { answers: the ways of writing it that count, others: every way of writing anything else's name, vague: its
-// everyday names that other things share, which are then no answer }.
-// A part of the item itself is not something else: "biceps" names the whole biceps brachii, though each head is
-// also "biceps"; asked for one head, "biceps" is vague. With sides, an item's mirror twin (the left femur, for the
-// right) is something else by its full name only: "femur" and "thighbone" count for either.
+// names that other things share, which are then no answer, hints: the pieces of its hint that are no name of anything }.
+// A part of the item itself is not something else: "biceps" names the whole biceps brachii; asked for one of its
+// heads, "biceps" is vague, as is a piece of the hint that names a whole the item is part of. With sides, an item's
+// mirror twin (the left femur, for the right) is something else by its full name only: "femur" and "coxal bone" count
+// for either.
 // filler: words the name also counts without ("thyroid" for the thyroid gland), unless that leaves another's name
 // too ("radial" for the radial artery, with "artery" and "vein" as filler: the radial vein too), and that may be added
-// ("the deltoid muscle", in judge).
+// ("the deltoid muscle", in judge). The name with its kind word left off or swapped (kindForms) counts the same way.
 export function answersFor(item, all, { fold = plain, sides = [], filler = [] } = {}) {
 	const counts = answerSet(item, all, { fold, sides, filler });
 	// ...and the words of each way of writing it (shape: way -> its words), for weighing a near miss word by word
 	const shape = new Map();
 	for (const pair of (typeof item.names[0] === 'string' ? [item.names] : item.names)) {
-		for (const s of spellings(pair, fold, sides, filler)) shape.set(squash(s, fold), wordsOf(s, fold));
+		for (const s of spellings(pair, fold, sides, filler, item.also)) shape.set(squash(s, fold), wordsOf(s, fold));
 		for (const drop of [sides, filler]) { const w = bareWords(pair[1], fold, drop); if (w && !shape.has(w.join(''))) shape.set(w.join(''), w); }
 	}
 	return { ...counts, shape };
 }
 
 // Every way of writing one name ([with hint, anatomical]) that counts as it, as it is written: the anatomical name,
-// with its hint, without the brackets that say which one, without its side or filler words, and each everyday name.
+// with its hint, without the brackets that say which one, without its side or filler words, as the atlas shows it,
+// with its kind word left off or swapped, and its other names (also).
 // (A name typed with a slip in it is then shown spelled right, the way that was meant, to be typed again.)
-export function spellings([withHint, tech], fold = plain, sides = [], filler = []) {
+export function spellings([withHint, tech], fold = plain, sides = [], filler = [], also = []) {
 	const out = [tech, withHint];
 	const which = tech.match(/^(.*\S)\s*[(（][^)）]*[)）]$/);
 	if (which) out.push(which[1]);
@@ -89,36 +154,50 @@ export function spellings([withHint, tech], fold = plain, sides = [], filler = [
 		const d = drop.map((s) => squash(s, fold)), kept = words.filter((w) => !d.includes(squash(w, fold)));
 		if (kept.length && kept.length < words.length) out.push(kept.join(' '));
 	}
-	const open = [' (', '(', '（'].find((o) => withHint.startsWith(tech + o));
-	if (withHint !== tech && open && /[)）]$/.test(withHint)) {
-		for (const p of withHint.slice(tech.length + open.length, -1).split(/[,;:·、，；：]|\s+or\s+/)) out.push(p.trim().replace(/^(the|a|an)\s+/i, ''));
-	}
+	const shown = hintOf([withHint, tech]).shown;
+	if (shown) out.push(shown);
+	out.push(...kindForms(tech, fold), ...also);
 	return [...new Set(out.filter((s) => squash(s, fold)))];
 }
 
 function answerSet(item, all, { fold, sides, filler }) {
-	const mine = new Set(item.members), others = new Set();
+	const mine = new Set(item.members), others = new Set(), whole = new Set();
 	const pairs = (o) => (typeof o.names[0] === 'string' ? [o.names] : o.names);
 	const myBare = new Set(pairs(item).map(([, tech]) => bare(tech, fold, sides)).filter(Boolean));
 	for (const o of all) {
 		if (o === item || o.members.every((id) => mine.has(id))) continue;
+		// (a whole the item is part of, or that shares pieces with it: its names make one of the item's hints vague)
+		const over = o.members.some((id) => mine.has(id));
+		const add = (s) => { if (s) { others.add(s); if (over) whole.add(s); } };
+		let twins = false;
 		for (const pair of pairs(o)) {
 			// (a twin: the same name with the other side, or with no side: the left femur, or "Femur", both sides at once)
 			const twin = myBare.size && (myBare.has(bare(pair[1], fold, sides)) || myBare.has(squash(pair[1], fold)));
-			for (const f of forms(pair, fold, twin ? [] : sides)) others.add(f);
-			const short = bare(pair[1], fold, filler);
-			if (short) others.add(short);
-			if (!twin) for (const e of everyday(pair, fold)) others.add(e);
+			if (twin) twins = true;
+			for (const f of forms(pair, fold, twin ? [] : sides)) add(f);
+			add(bare(pair[1], fold, filler));
+			for (const k of kindForms(pair[1], fold)) add(squash(k, fold));
 		}
+		if (!twins) for (const e of o.also || []) { add(squash(e, fold)); add(bare(e, fold, filler)); }
 	}
 	const answers = [...new Set(pairs(item).flatMap((pair) => forms(pair, fold, sides)))], vague = [];
-	const shorts = pairs(item).map(([, tech]) => bare(tech, fold, filler)).filter(Boolean);
-	for (const e of new Set([...shorts, ...pairs(item).flatMap((pair) => everyday(pair, fold))])) {
+	const more = [
+		...pairs(item).flatMap(([, tech]) => [bare(tech, fold, filler), ...kindForms(tech, fold).map((k) => squash(k, fold))]),
+		...(item.also || []).flatMap((e) => [squash(e, fold), bare(e, fold, filler)]),
+	];
+	for (const e of new Set(more.filter(Boolean))) {
 		if (answers.includes(e)) continue;
 		if (others.has(e)) vague.push(e); else answers.push(e);
 	}
 	for (const a of answers) others.delete(a);   // (the hand's lumbricals and the foot's are both "lumbricals": the picture shows which)
-	return { answers, others, vague };
+	const hints = [];
+	for (const pair of pairs(item)) for (const p of hintOf(pair).pieces) {
+		const h = squash(p, fold);
+		if (answers.includes(h) || vague.includes(h) || hints.includes(h)) continue;
+		if (whole.has(h)) vague.push(h);   // ("biceps", asked for its long head)
+		else if (!others.has(h)) hints.push(h);   // (a hint that is another thing's name is that thing: "femoral vein")
+	}
+	return { answers, others, vague, hints };
 }
 
 // How many letters may be wrong, missing, extra or swapped with the next: none in a short name, up to three in a long one
@@ -189,25 +268,33 @@ export function wordsFit(typed, a, words) {
 	return count.every((n, k) => n <= Math.max(1, slack(words[k].length)));
 }
 
-// Is what was typed the name? answers, others, vague, shape: from answersFor; filler: words that may be left on
-// ("deltoid muscle"). -> { ok, exact } (exact: false = a near miss in the spelling), or { ok: false } with empty when
-// nothing was typed, vague when it is an everyday name several things share, other when it is the name of something else.
+// Is what was typed the name? answers, others, vague, hints, shape: from answersFor; filler: words that may be left on
+// ("deltoid muscle"); short: an atlas's short forms of the words of its names, each for one word ({ traps:
+// 'trapezius' }: "upper traps" is the upper trapezius, written short). -> { ok, exact } (exact: false = a near miss in
+// the spelling), or { ok: false } with empty when nothing was typed, vague when it is a name several things share,
+// other when it is the name of something else, hint when it is (a piece of) its hint, which is no name.
 export function judge(typed, counts, opts) {
 	const r = match(typed, counts, opts);
 	return r.ok ? { ok: true, exact: r.exact } : r;
 }
 // ...the same, and for a near miss which way of writing it was meant (form: squashed) and what was weighed against it
-// (said: what was typed, or its words without the filler)
-export function match(typed, { answers, others, vague = [], shape }, { fold = plain, filler = [] } = {}) {
+// (said: what was typed, or its words without the filler, or with its short forms written out)
+export function match(typed, { answers, others, vague = [], hints = [], shape }, { fold = plain, filler = [], short = {} } = {}) {
 	const whole = squash(typed, fold);
 	if (!whole) return { ok: false, empty: true };
 	const tries = [[whole, typed]];
 	const words = fold(typed).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 	const kept = words.filter((w) => !filler.includes(w));
 	if (kept.length && kept.length < words.length) tries.push([kept.join(''), kept.join(' ')]);
+	const long = new Map(Object.entries(short).map(([s, w]) => [fold(s), fold(w)]));
+	if (long.size) for (const ws of [words, kept]) {
+		const out = ws.map((w) => long.get(w) || w);
+		if (out.join('') !== ws.join('') && !tries.some(([t]) => t === out.join(''))) tries.push([out.join(''), out.join(' ')]);
+	}
 	for (const [text] of tries) if (answers.includes(text)) return { ok: true, exact: true, form: text };
 	if (tries.some(([text]) => vague.includes(text))) return { ok: false, vague: true };
-	if (others.has(whole)) return { ok: false, other: true };
+	if (tries.some(([text]) => others.has(text))) return { ok: false, other: true };
+	if (tries.some(([text]) => hints.includes(text))) return { ok: false, hint: true };
 	for (const [text, said] of tries) {
 		let best = Infinity, form = '';
 		for (const a of answers) {

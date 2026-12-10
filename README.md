@@ -14,7 +14,7 @@ Learn the parts of a car engine on a 3D model you can take apart: the block, cra
 - **Run engine**: the housings turn to glass and the crankshaft turns; pistons, rods, valves, camshafts, chain and pulleys all move, the gas above each piston is coloured by stroke, and a label over each cylinder names its stroke
 - **Learn**: find each part; the engine opens as far as each needs, a miss comes back a few questions later, and once more after that
 - **Test**: every part once, timed, no help, with your best score saved
-- **Name it**: Learn and Test can also ask the other way round. One piece is shown on its own and you type its name: in Learn a name that is new to you is shown to copy and comes back with less help each time (its first letter and length, then its length, then nothing), and close spellings count (the name is then typed once more, spelled right, with the slips marked). Wide screens start on it, phones on Find it; the Questions switch in Settings changes it
+- **Name it**: Learn and Test can also ask the other way round. One piece is shown on its own and you type its name: in Learn a name that is new to you is shown to copy and comes back with less help each time (its first letter and length, then its length, then nothing), and close spellings count (the name is then typed once more, spelled right, with the slips marked), and so do the other names mechanics use for a part ("sump", "con rods"), but not the rest of its hint (what it does). Wide screens start on it, phones on Find it; the Questions switch in Settings changes it
 - Zoom to one system (bottom end, top end, air & fuel, exhaust, ignition & electrical, lubrication, cooling, belt drive) and the rest fades; look from the front, rear, intake side, exhaust side, top or bottom
 - Hints on or off: names with their other common names ("Oil pan (sump)", "Crankshaft pulley (harmonic balancer)") or plain names
 - X-ray and peel modes reach a part behind another; voice commands ("cooling", "take it apart", "run the engine", "whole engine") in Chrome, Edge and Safari
@@ -38,6 +38,7 @@ Then open http://localhost:8000.
 | `index.html` | The page, and the settings that make it this atlas (the systems, where to look from, voice words) |
 | `machine.js` | What only this atlas does: taking the engine apart and running it |
 | `data.js` | Everything the atlas teaches: regions, names, notes, translations |
+| `also.js` | The other names each piece answers to in Name it, beside its anatomical name; the rest of a hint is no answer |
 | `engine.glb` | The 3D model: 211 pieces, every part its own mesh |
 | `atlas-engine/atlas.js` | The atlas engine: the code, shared by the 3D atlases on [samplesize1.com](https://samplesize1.com/tools/) |
 | `atlas-engine/atlas.css` | The styles, shared by all the 3D atlases on [samplesize1.com](https://samplesize1.com/tools/) |

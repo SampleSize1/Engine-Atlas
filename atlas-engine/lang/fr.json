@@ -211,6 +211,7 @@
 		"name_wrong": "Raté",
 		"name_not": "Pas « {text} ». Réessayez",
 		"name_vague": "« {text} », c’est plusieurs d’entre eux. Lequel est-ce ?",
+		"name_hint": "« {text} », c’est l’indice, pas le nom. Comment s’appelle-t-il ?",
 		"clue": "Aide",
 		"hint_name_practice": "Tapez chaque nom ; les orthographes proches comptent. Un nom nouveau pour vous est affiché pour être recopié. À chaque retour, il y a moins d’aide : la première lettre et la longueur, puis la longueur, puis rien. Une aide en donne un peu plus. Une erreur revient deux fois.",
 		"name_copy": "Nouveau : recopiez-le",

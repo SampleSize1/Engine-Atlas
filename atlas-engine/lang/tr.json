@@ -211,6 +211,7 @@
 		"name_wrong": "Yanlış",
 		"name_not": "“{text}” değil. Yeniden deneyin",
 		"name_vague": "“{text}” birden fazla. Bu hangisi?",
+		"name_hint": "“{text}” ipucu, adı değil. Adı ne?",
 		"clue": "Yardım",
 		"hint_name_practice": "Her adı yazın; küçük yazım hataları sayılır. Sizin için yeni olan bir ad, bakarak yazmanız için gösterilir. Her geri gelişinde yardım azalır: önce ilk harf ve uzunluk, sonra yalnızca uzunluk, sonra hiçbir şey. Yardım biraz daha fazlasını verir. Yanlış yapılan iki kez geri gelir.",
 		"name_copy": "Yeni: bakarak yazın",

@@ -211,6 +211,7 @@
 		"name_wrong": "Hibás",
 		"name_not": "Nem „{text}”. Próbáld újra",
 		"name_vague": "„{text}”: ez több dolog neve is. Melyik ez?",
+		"name_hint": "„{text}”: ez a tipp, nem a neve. Mi a neve?",
 		"clue": "Segítség",
 		"hint_name_practice": "Írd be mindegyik nevet; a majdnem jó írásmód is számít. Az új nevet megmutatja, hogy lemásold. Minden visszatéréskor kevesebb segítséget kapsz: az első betűjét és a hosszát, aztán csak a hosszát, aztán semmit. A Segítség egy kicsit többet ad. Egy hiba kétszer jön vissza.",
 		"name_copy": "Új: másold le",

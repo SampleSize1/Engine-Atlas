@@ -208,6 +208,7 @@
 		"name_wrong": "Salah",
 		"name_not": "Bukan “{text}”. Coba lagi",
 		"name_vague": "“{text}” ada lebih dari satu. Yang ini yang mana?",
+		"name_hint": "“{text}” adalah petunjuknya, bukan namanya. Apa namanya?",
 		"clue": "Bantuan",
 		"hint_name_practice": "Ketik setiap nama; ejaan yang hampir benar tetap dihitung. Nama yang baru bagimu ditampilkan untuk disalin. Setiap kali muncul lagi, bantuannya berkurang: huruf pertama dan panjangnya, lalu panjangnya saja, lalu tanpa bantuan. Bantuan memberi sedikit lebih banyak. Yang salah muncul lagi dua kali.",
 		"name_copy": "Baru: salin namanya",
