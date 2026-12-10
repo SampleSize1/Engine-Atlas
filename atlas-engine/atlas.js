@@ -137,7 +137,8 @@ export async function startAtlas(settings) {
   // left on a typed name ("deltoid muscle"), far: a small piece is never less than 1/far of the picture,
   // infront: how faintly the pieces of the frame standing between the camera and the piece are drawn (0 = not at all),
   // once they hide more than `hidden` of it (0.25): the jaw in front of a tongue muscle, the kneecap in front of a
-  // cruciate ligament; around: the same for the frame outside the piece's own part of the map (Joint: only the bones
+  // cruciate ligament (keep: a function saying which of them stay solid all the same, for a piece learned by where it sits
+  // among them: the ribs round the intercostals); around: the same for the frame outside the piece's own part of the map (Joint: only the bones
   // of the ligament's joint stay solid), beside: a function saying how strongly another piece is drawn beside the
   // asked one, where that is more than `rest` (Heart: the rest of the heart round a chamber or a valve),
   // whole: the piece is shown on the one thing it is part of, and nothing else (Bone Landmarks: 'bone', the data's
@@ -1130,7 +1131,8 @@ export async function startAtlas(settings) {
     const alone = SOLID ? null : on ? on.pieces : isolated();
     const ofWhole = (d) => !!on && !!d && d[NAME.whole] === on.whole && (d.side || '') === on.side;
     // (settings.nameIt.infront, around: the frame in front of the piece, and outside its own part of the map)
-    // (settings.nameIt.without(id, its data, the asked piece's data): a piece of the frame left out for that piece)
+    // (settings.nameIt.without(id, its data, the asked piece's data): a piece of the frame left out for that piece;
+    // settings.nameIt.keep(the same): one left solid though it stands in front, where it says where the piece is)
     const front = alone && session.name && session.name.front, first = alone ? BONE[[...alone][0]] : null;
     const itsPart = first && NAME.around != null ? first.region + (first.sub ? '/' + first.sub : '') : null;
     // (the one side of the body that is drawn, where the view is from the midline side: frameNamed)
@@ -1198,7 +1200,7 @@ export async function startAtlas(settings) {
       const live = !!alone || settings.frameAlwaysLive || (inSection(c) && inView(c));   // frameAlwaysLive: the frame never fades with the view
       const op = !live ? Math.min(FADE.away, c.baseOpacity) : occ.ctx.has(c.mesh) ? Math.min(FADE.inFront, c.baseOpacity)
         : alone ? Math.min(c.baseOpacity, on ? (ofWhole(DATA.context[c.id]) ? 1 : NAME.rest || 0) : (NAME.faint || {})[c.kind] ?? 1,
-          itsPart && !inSection(c, itsPart) ? NAME.around : 1, front && front.has(c.mesh) ? NAME.infront : 1, inSide(c, side) ? 1 : FADE.away,
+          itsPart && !inSection(c, itsPart) ? NAME.around : 1, front && front.has(c.mesh) && !(NAME.keep && first && NAME.keep(c.id, DATA.context[c.id], first)) ? NAME.infront : 1, inSide(c, side) ? 1 : FADE.away,
           first && NAME.without && NAME.without(c.id, DATA.context[c.id], first) ? 0 : 1)
         : (state.xray ? Math.min(c.baseOpacity, FADE.xray) : c.baseOpacity);
       if (alone && !op) { c.mesh.visible = false; continue; }
