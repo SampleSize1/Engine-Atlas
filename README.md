@@ -42,6 +42,8 @@ Then open http://localhost:8000.
 | `engine.glb` | The 3D model: 211 pieces, every part its own mesh |
 | `atlas-engine/atlas.js` | The atlas engine: the code, shared by the 3D atlases on [samplesize1.com](https://samplesize1.com/tools/) |
 | `atlas-engine/atlas.css` | The styles, shared by all the 3D atlases on [samplesize1.com](https://samplesize1.com/tools/) |
+| `atlas-engine/memory.js` | How well each piece is remembered: every answer kept with its date, so Learn asks first what is being forgotten, and Due for review gathers it |
+| `atlas-engine/fsrs.js` | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 5.4.2, the FSRS spaced-repetition scheduler (the one Anki uses), as published |
 | `atlas-engine/three-bundle.js` | [three.js](https://threejs.org/) r169, bundled into one file |
 | `progress.js` | Saves progress in the browser (localStorage) |
 | `sound.js` | The sounds (right and wrong answers, the end of a round…), made in the browser with Web Audio: no sound files |
@@ -55,6 +57,7 @@ The engine is not a scan or a download: every part is generated in code (CadQuer
 - **Code**: MIT, see [LICENSE](LICENSE).
 - **3D model** (`engine.glb`): © SampleSize_1, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse and change it, with credit.
 - **three.js**: MIT, see [licenses/three.js.txt](licenses/three.js.txt).
+- **ts-fsrs**: MIT, see [licenses/ts-fsrs.txt](licenses/ts-fsrs.txt).
 
 ## Updates and feedback
 

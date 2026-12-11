@@ -137,6 +137,8 @@ export const UI = {
 	rp_missed: "missed",
 	rp_help: "needed help",
 	whole_body: "Whole body",
+	rail_due: "Due for review", // (the last line of the regions, apart from them: a round of what is due, from the whole atlas)
+	due_none: "Nothing is due for review yet. A piece comes due once you’re likely to be forgetting it.",
 	keys_study: "<kbd>←</kbd> <kbd>→</kbd> previous / next",
 	keys_quiz: "<kbd>S</kbd> show me / skip",
 	keys_turn: "<kbd>Ctrl</kbd> turn the view 90°",
@@ -188,6 +190,7 @@ export const UI = {
 	name_hint: "“{text}” is its hint, not its name. What is it called?",
 	clue: "Clue",
 	hint_name_practice: "Type each name; close spellings count. A name that is new to you is shown to copy. Each time it comes back you get less help: its first letter and length, then its length, then nothing. A clue gives a little more. A miss comes back twice.",
+	hint_order: "What you’re most likely to be forgetting comes first, then what’s new to you, then the rest. Due for review asks only what you’re likely to be forgetting, from the whole atlas.", // (under Learn's own line, in the Mode row's "i")
 	name_copy: "New: copy it",
 	help_notes: "In Explore, a few lines about each piece under its name; in Learn, the same lines once the answer is shown. Off shows the name alone.",
 	words_title: "Meanings",

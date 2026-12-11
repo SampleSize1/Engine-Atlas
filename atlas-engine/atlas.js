@@ -20,6 +20,7 @@ export const unitIn = (units, ...subs) => { const set = new Set(units); return (
 
 import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
 import { answersFor, alsoNames, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
+import { rate, recall, learnOrder, cardId, RETAIN, AGAIN, HARD, GOOD } from './memory.js';
 
 export async function startAtlas(settings) {
   // three.js ships next to this file (three-bundle.js). If it can't be loaded, fall back to the public CDN
@@ -494,8 +495,8 @@ export async function startAtlas(settings) {
 
   /* ---------------- study mode ---------------- */
   let study = null;
-  function startStudy() {
-    study = { items: buildItems(), index: 0 };
+  function startStudy(onlyKeys) {
+    study = { items: buildItems().filter(it => !onlyKeys || onlyKeys.includes(it.key)), index: 0 };
     // (settings.studyOpensHome: with a part of the map chosen, the camera goes to the first piece's own view, not the part's)
     showStudyItem(settings.studyOpensHome === true && state.section !== 'all');
   }
@@ -528,20 +529,29 @@ export async function startAtlas(settings) {
 
   /* ---------------- quiz session (practice / test) ---------------- */
   let session = null, sessionSeq = 0, review = null;
-  function startSession(onlyKeys) {
+  // A round of chosen pieces, not of a part of the atlas: 'due' (Due for review) or 'misses' (Practise the misses).
+  // Such a round keeps no best score: it isn't the part's whole round.
+  let picked = null;
+  function startSession(onlyKeys, kind = 'misses') {
     if (NAME && session) { session = null; occ.key = ''; applyVisibility(); if (SOLID) { paintAll(); showThrough(null); } }   // (a piece shown on its own: everything is drawn again)
     clearQuizVisuals();
     clearReview();
-    if (state.mode === 'study') { session = null; startStudy(); renderStats(); return; }
+    picked = onlyKeys ? kind : null;
+    markRail();
+    if (state.mode === 'study') { session = null; startStudy(onlyKeys); renderStats(); return; }
     study = null;
     own.stop?.();
     let items = buildItems();
     if (onlyKeys) items = items.filter(it => onlyKeys.includes(it.key));
     shuffle(items);
     if (state.mode === 'practice') {
+      // Learn's order (memory.js): what is most likely being forgotten first, then what has never been answered, then
+      // the rest. Among the pieces never answered, the ones missed most before answers had dates come first.
       const hist = /** @type {Record<string, number[]>} */ (store.get('stats', {}));
       const weak = (it) => { const h = hist[it.key]; return h ? h[1] - h[0] * 0.5 : 0; };
       items = items.map((it, i) => /** @type {[any, number, number]} */ ([it, weak(it), i])).sort((a, b) => (b[1] - a[1]) || (a[2] - b[2])).map(x => x[0]);
+      const mem = store.get('memory', {}), now = Date.now();
+      items = learnOrder(items, (it) => recall(mem[cardOf(it.key)], now));
     }
     session = {
       id: ++sessionSeq, busy: false, items, queue: items.slice(), total: items.length, done: 0, attempts: 0, correct: 0,
@@ -597,6 +607,33 @@ export async function startAtlas(settings) {
     const h = hist[key] || [0, 0]; h[ok ? 0 : 1]++; h[2] = ok ? 1 : 0; hist[key] = h; store.set('stats', hist);
     renderKnow();
   }
+  // Every answer in Learn or a test, rated as Anki rates a card and kept with its date (memory.js), for the kind of
+  // question being asked: AGAIN for a miss, a skip or more help than the name came with; HARD for a name typed with a
+  // slip in its spelling; GOOD for a right click or a name typed right with no help. A name typed with the help it came
+  // with on show (its letters or its length) isn't rated: that isn't recalling it. A name shown to copy for the first
+  // time is rated AGAIN as it is shown, the first look at it, as Anki's first sight of a new card usually is.
+  const cardOf = (key) => cardId(key, !!NAME && state.quiz === 'name', lang.code);
+  function remember(key, rating) {
+    const mem = store.get('memory', {}), log = store.get('log', {});
+    rate(mem, log, cardOf(key), rating, Date.now());
+    store.set('memory', mem); store.set('log', log);
+    markRail();
+  }
+  // Due for review: the pieces of the set in use, anywhere in the atlas, whose chance of being recalled has fallen below
+  // RETAIN, for the kind of question picked; the least likely first
+  function dueKeys() {
+    const mem = store.get('memory', {}), now = Date.now();
+    return buildItems('all').map(it => /** @type {[string, number]} */ ([it.key, recall(mem[cardOf(it.key)], now)]))
+      .filter(([, p]) => p !== null && p < RETAIN).sort((a, b) => a[1] - b[1]).map(([k]) => k);
+  }
+  function startDue() {
+    const keys = dueKeys();
+    if (!keys.length) { toast(t('due_none')); return; }
+    guardTest(t('what_section', { sec: t('rail_due') }), () => {
+      if (state.section !== 'all') setSection('all');
+      startSession(keys, 'due');
+    });
+  }
   const bump = () => { session.streak++; if (session.streak > session.top) session.top = session.streak; };
   // "You know 41 of 206", under the tool's name: the pieces of the set in use (everywhere, not only the part picked)
   // whose last answer was right, in either kind of question. (History from before the last answer was kept: right
@@ -620,14 +657,14 @@ export async function startAtlas(settings) {
     if (hit) {
       session.correct++; bump();
       if (state.mode === 'test') session.done++; else settle(cur);
-      recordStat(cur.key, true);
+      recordStat(cur.key, true); remember(cur.key, GOOD);
       flash(rec, 'ok'); pulsePrompt('ok'); sound.play('correct', session.streak);
       renderStats(); renderPrompt();
       session.busy = true;
       later(state.mode === 'test' ? 260 : 420);
     } else {
       session.streak = 0;
-      recordStat(cur.key, false);
+      recordStat(cur.key, false); remember(cur.key, AGAIN);
       flash(rec, 'bad'); pulsePrompt('bad'); sound.play('wrong');
       toast(t('thats_the', { name: nameFor(rec) }), 'bad');
       miss(cur, rec);
@@ -657,7 +694,7 @@ export async function startAtlas(settings) {
     if (naming()) { helpName(); return; }
     if (session.phase === 'reveal') { clearQuizVisuals(); nextItem(); return; }
     session.attempts++; session.streak = 0;
-    recordStat(session.current.key, false);
+    recordStat(session.current.key, false); remember(session.current.key, AGAIN);
     sound.play('skip');
     miss(session.current, null);
     renderStats();
@@ -674,7 +711,7 @@ export async function startAtlas(settings) {
     const bestAll = store.get('best', {});
     const prev = bestAll[k];
     const scoreNow = state.mode === 'test' ? session.correct : firstTry;
-    if (!prev || scoreNow > prev.score || (scoreNow === prev.score && ms < prev.ms)) {
+    if (!picked && (!prev || scoreNow > prev.score || (scoreNow === prev.score && ms < prev.ms))) {
       bestAll[k] = { score: scoreNow, total: session.total, ms }; store.set('best', bestAll);
       if (prev) setTimeout(() => sound.play('best'), 420);   // (a best beaten, not the first result here)
     }
@@ -694,7 +731,7 @@ export async function startAtlas(settings) {
     // score, the time, the accuracy and the longest streak, and whether a best was beaten (not the first result here).
     $('rScore').textContent = review.ok; $('rTotal').textContent = `/ ${session.total}`;
     $('rTime').textContent = fmtTime(ms); $('rAcc').textContent = t('pct', { n: acc }); $('rStreak').textContent = session.top || 0;
-    $('rBest').hidden = !(prev && best.ms === ms && best.score === scoreNow);
+    $('rBest').hidden = !(!picked && prev && best.ms === ms && best.score === scoreNow);
     $('rOk').textContent = String(review.ok); $('rBad').textContent = String(review.bad);
     renderReviewLabels();
     $('rPractice').hidden = !missedItems.length;
@@ -734,7 +771,8 @@ export async function startAtlas(settings) {
     setCallout({ name: t('name_verdict', { name, verdict }), accept: new Set([rec.id]) }, rec.id);
   }
   /* ---------------- after a round: the result block's buttons (the block is filled in by finishSession) ---------------- */
-  $('rAgain').addEventListener('click', () => startSession());
+  // (after Due for review: what is due now, if anything still is)
+  $('rAgain').addEventListener('click', () => { const due = picked === 'due' ? dueKeys() : []; if (due.length) startSession(due, 'due'); else startSession(); });
   $('rPractice').addEventListener('click', () => {
     const keys = review ? review.missedKeys.slice() : [];
     setMode('practice', false); startSession(keys);
@@ -771,6 +809,7 @@ export async function startAtlas(settings) {
     });
     // (the help it starts with: what it came back with, or the whole name for one that is new, or none)
     const start = state.mode !== 'practice' ? 0 : session.help.has(cur.key) ? session.help.get(cur.key) : namedBefore(cur.key) ? 0 : HINTS;
+    if (start >= HINTS && !store.get('memory', {})[cardOf(cur.key)]) remember(cur.key, AGAIN);   // (the first look at a new name)
     const mine = everyName.find(x => x.o === o);
     session.name = { level: start, start, helped: false, verdict: null, answer: shownName(names(o)[1]), pairs: mine.names, also: mine.also, counts: answersFor(mine, everyName, { fold, sides: NAME.sides || [], filler: NAME.filler || [] }) };
     for (const id of cur.accept) state.hidden.delete(id);
@@ -919,9 +958,9 @@ export async function startAtlas(settings) {
     if (res.vague || res.hint) { toast(t(res.hint ? 'name_hint' : 'name_vague', { text: box.value.trim() })); box.select(); return; }
     const members = [...cur.accept].map(id => bones.get(id)).filter(Boolean);
     if (res.ok) {
-      if (test) { session.attempts++; session.correct++; bump(); session.done++; recordStat(cur.key, true); recordNamed(cur.key); }
+      if (test) { session.attempts++; session.correct++; bump(); session.done++; recordStat(cur.key, true); recordNamed(cur.key); remember(cur.key, res.exact ? GOOD : HARD); }
       else if (!q.level) {   // typed with no help: it counts
-        session.attempts++; session.correct++; bump(); recordStat(cur.key, true); recordNamed(cur.key);
+        session.attempts++; session.correct++; bump(); recordStat(cur.key, true); recordNamed(cur.key); remember(cur.key, res.exact ? GOOD : HARD);
         settle(cur);
       } else {   // typed with help on show: back soon, with a step less
         session.help.set(cur.key, q.level - 1);
@@ -936,7 +975,7 @@ export async function startAtlas(settings) {
       session.busy = true;
       later(test ? 300 : 500);
     } else if (test) {
-      session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
+      session.attempts++; session.streak = 0; recordStat(cur.key, false); remember(cur.key, AGAIN); session.everMissed.add(cur.key);
       q.verdict = 'wrong';
       members.forEach(r => flash(r, 'bad')); pulsePrompt('bad'); sound.play('wrong');
       session.busy = true;
@@ -1004,7 +1043,7 @@ export async function startAtlas(settings) {
     if (q.verdict || q.fix) return;
     if (state.mode === 'test') {
       sound.play('skip');
-      session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
+      session.attempts++; session.streak = 0; recordStat(cur.key, false); remember(cur.key, AGAIN); session.everMissed.add(cur.key);
       q.verdict = 'wrong'; $('answerBox').value = shownName(cur.name);
       session.busy = true; holdAnswer();
       renderStats(); renderPrompt();
@@ -1015,7 +1054,7 @@ export async function startAtlas(settings) {
     if (sfx) sound.play('hint');
     if (!q.helped) {   // needing more help than it came with counts once, as a miss
       q.helped = true;
-      session.attempts++; session.streak = 0; recordStat(cur.key, false); session.everMissed.add(cur.key);
+      session.attempts++; session.streak = 0; recordStat(cur.key, false); remember(cur.key, AGAIN); session.everMissed.add(cur.key);
       session.need.set(cur.key, 2);
       renderStats();
     }
@@ -1861,7 +1900,7 @@ export async function startAtlas(settings) {
       pr.classList.toggle('has-note', !!q && !!q.wrong && !q.verdict);
       pr.classList.toggle('is-fix', !!q && !!q.fix);
     }
-    const secLabel = sectionLabel();
+    const secLabel = picked === 'due' ? t('rail_due') : sectionLabel();
     if (state.mode === 'study') {
       if (own.prompt && own.prompt()) return;
       if (!study || !study.items.length) {
@@ -1995,6 +2034,12 @@ export async function startAtlas(settings) {
       b.append(l, n); return b;
     };
     const title = document.createElement('div'); title.className = 'rail-title'; title.textContent = t('rail_title');
+    // (last, apart from the regions under a line, Due for review: a round of what is due across the whole atlas; its count
+    // is kept by markRail. On a phone it is the row's first chip: shell.css, .rail-review)
+    const due = document.createElement('button'); due.type = 'button'; due.className = 'rg rg-due'; due.dataset.due = '';
+    const dl = document.createElement('span'); dl.textContent = t('rail_due');
+    due.append(dl, document.createElement('em'));
+    const foot = document.createElement('div'); foot.className = 'rail-review'; foot.append(due);
     const kids = [title, mk('all', t('whole_body'), 'rg')];
     for (const r of DATA.regions) {
       const g = document.createElement('div'); g.className = 'rgroup' + (cur.region === r.key ? ' open' : '');
@@ -2003,18 +2048,35 @@ export async function startAtlas(settings) {
       g.append(mk(r.key, regionLabel(r.key), 'rg'), subs);
       kids.push(g);
     }
-    rail.replaceChildren(...kids);
+    rail.replaceChildren(...kids, foot);
+    markRail();
     scrollRailToSelection();
   }
-  // on phones the map is a scrolling row: keep the selected chip in view
+  // Which line of the regions is pressed (Due for review, while a round of it is on, instead of the part), and how many
+  // pieces are due now
+  function markRail() {
+    const rail = $('rail'), due = rail.querySelector('button[data-due]');
+    if (!due) return;
+    rail.querySelectorAll('button[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(picked !== 'due' && state.section === /** @type {HTMLElement} */ (b).dataset.sec)));
+    const n = dueKeys().length;
+    due.setAttribute('aria-pressed', String(picked === 'due'));
+    due.classList.toggle('has-due', n > 0);   // (its count a pill while anything is due)
+    due.querySelector('em').textContent = String(n);
+  }
+  // on phones the map is a scrolling row: keep the selected chip in view (from the start of the row where it fits there,
+  // so that Due for review, the first chip, stays in sight with Whole body)
   function scrollRailToSelection() {
     const rail = $('rail'), sel = rail.querySelector('[aria-pressed="true"]');
     if (sel && rail.scrollWidth > rail.clientWidth) {
-      if (document.documentElement.dir === 'rtl') sel.scrollIntoView({ block: 'nearest', inline: 'center' });   // (scrollLeft counts from the right there)
-      else rail.scrollLeft = Math.max(0, sel.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft - 24);
+      const rtl = document.documentElement.dir === 'rtl', r = rail.getBoundingClientRect(), s = sel.getBoundingClientRect();
+      const reach = rtl ? r.right - s.left - rail.scrollLeft : s.right - r.left + rail.scrollLeft;   // (how far into the row its far edge is; scrollLeft counts from the start, negative right to left)
+      if (reach <= rail.clientWidth - 24) rail.scrollLeft = 0;
+      else if (rtl) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
+      else rail.scrollLeft = Math.max(0, s.left - r.left + rail.scrollLeft - 24);
     }
   }
   $('rail').addEventListener('click', (e) => {
+    if (e.target.closest('button[data-due]')) { startDue(); return; }
     const b = e.target.closest('button[data-sec]'); if (!b) return;
     const sec = b.dataset.sec;
     guardTest(sec === state.section ? t('what_restart') : t('what_section', { sec: sectionLabel(sec) }), () => {
@@ -2131,7 +2193,8 @@ export async function startAtlas(settings) {
   const say = (key, vars) => { const text = t(key, vars); return text === key ? '' : text; };   // ('' for a text an atlas doesn't have)
   function helpParts(what) {
     const quizMode = state.mode === 'study' ? 'practice' : state.mode;
-    const parts = what === 'mode' ? ['study', 'practice', 'test'].map(m => [t('mode_' + m), say((NAME && state.quiz === 'name' && m !== 'study' ? 'hint_name_' : 'hint_') + m), state.mode === m])
+    // (Learn's own line is followed by what it asks first, and Due for review: hint_order)
+    const parts = what === 'mode' ? ['study', 'practice', 'test'].flatMap(m => [[t('mode_' + m), say((NAME && state.quiz === 'name' && m !== 'study' ? 'hint_name_' : 'hint_') + m), state.mode === m], ...(m === 'practice' ? [['', t('hint_order'), state.mode === m]] : [])])
       : what === 'quiz' ? [[t('quiz_find'), say('hint_' + quizMode), state.quiz === 'find'], [t('quiz_name'), say('hint_name_' + quizMode), state.quiz === 'name']]
       : what === 'set' ? ['names', 'all'].map(v => [$('setSeg').querySelector(`[data-v="${v}"]`).textContent, say('set_hint_' + v, settings.bodies ? { n: DATA.counts[(v === 'all' ? 'all_' : 'main_') + state.sex.toLowerCase()] } : undefined), state.set === v])
       : what === 'hints' ? [[t('on'), say('hints_hint_on'), state.hints], [t('off'), say('hints_hint_off'), !state.hints]]
@@ -2972,7 +3035,7 @@ export async function startAtlas(settings) {
       window.__atlas.t = { THREE, bones, state, camera, controls, pickAt, applyVisibility, setSection, setXray, setMode, startSession,
         frameSection, getSession: () => session, getStudy: () => study, getReview: () => review, setHints, setView, zoomKey, studyStep, renderPrompt, cancelFly, buildItems, countFor, layout,
         ctxPieces, CONTEXT_CLICKABLE, projectPx, parseVoice, setVoice, voice, standardView, areaFor, setLayer, setBonesShown, UNIT, DATA, contextNote, showBones, clearAutoView: () => { autoView = ''; }, callout, dotPlace, occ, studyPick, reviewPick, scopeSphere,
-        setLang: lang.set, ...(settings.bodies ? { setSex } : {}), i18n: () => ({ LANG: lang.code, t, label, viewLabel, sectionLabel }), renderSearch, hideBone: (id) => hideBone(bones.get(id)), answer, finishSession: () => finishSession(),
+        setLang: lang.set, ...(settings.bodies ? { setSex } : {}), i18n: () => ({ LANG: lang.code, t, label, viewLabel, sectionLabel }), renderSearch, hideBone: (id) => hideBone(bones.get(id)), answer, finishSession: () => finishSession(), dueKeys, startDue, getPicked: () => picked, submitName, helpName,
         ...own.handles,
         flyNow: () => { own.flyNow?.(); if (!fly) { if (own.flyNow) { controls.update(); camera.updateMatrixWorld(); } return; } controls.target.copy(fly.t1); sphNow.set(fly.r1, fly.ph1, fly.th0 + fly.dth).makeSafe(); camera.position.setFromSpherical(sphNow).add(controls.target); fly = null; controls.update(); camera.updateMatrixWorld(); } };
     }
