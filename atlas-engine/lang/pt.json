@@ -215,7 +215,7 @@
 		"name_vague": "“{text}” são vários. Qual é este?",
 		"name_hint": "“{text}” é a dica, não o nome. Como se chama?",
 		"clue": "Ajuda",
-		"hint_name_practice": "Digite cada nome; grafias quase certas contam. Um nome novo para você é mostrado para copiar. Cada vez que ele volta há menos ajuda: a primeira letra e o tamanho, depois o tamanho, depois nada. Uma ajuda dá um pouco mais. Um erro volta duas vezes.",
+		"hint_name_practice": "Digite cada nome; grafias quase certas contam. Um nome novo para você é mostrado para copiar. Ele volta algumas perguntas depois só com a primeira letra e o tamanho, e mais adiante sem nada, para que você o lembre em vez de só repetir. Uma ajuda dá um pouco mais. Um erro volta duas vezes.",
 		"hint_order": "Primeiro vem o que você mais provavelmente está esquecendo, depois o que é novo para você e depois o resto. “Para revisar” pergunta só o que você provavelmente está esquecendo, do atlas inteiro.",
 		"name_copy": "Novo: copie",
 		"help_notes": "No modo Explorar, algumas linhas sobre cada peça abaixo do nome; no modo Aprender, as mesmas linhas quando a resposta é mostrada. Desligado, aparece só o nome.",

@@ -189,7 +189,7 @@ export const UI = {
 	name_vague: "“{text}” is more than one of them. Which one is this?",
 	name_hint: "“{text}” is its hint, not its name. What is it called?",
 	clue: "Clue",
-	hint_name_practice: "Type each name; close spellings count. A name that is new to you is shown to copy. Each time it comes back you get less help: its first letter and length, then its length, then nothing. A clue gives a little more. A miss comes back twice.",
+	hint_name_practice: "Type each name; close spellings count. A name that is new to you is shown to copy. It comes back a few questions later with only its first letter and length, then further on with nothing, so you recall it rather than repeat it. A clue gives a little more. A miss comes back twice.",
 	hint_order: "What you’re most likely to be forgetting comes first, then what’s new to you, then the rest. Due for review asks only what you’re likely to be forgetting, from the whole atlas.", // (under Learn's own line, in the Mode row's "i")
 	name_copy: "New: copy it",
 	help_notes: "In Explore, a few lines about each piece under its name; in Learn, the same lines once the answer is shown. Off shows the name alone.",

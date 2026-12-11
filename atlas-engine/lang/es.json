@@ -215,7 +215,7 @@
 		"name_vague": "«{text}» son varios. ¿Cuál es este?",
 		"name_hint": "«{text}» es la pista, no el nombre. ¿Cómo se llama?",
 		"clue": "Ayuda",
-		"hint_name_practice": "Escribe cada nombre; las grafías casi correctas cuentan. Un nombre nuevo para ti se muestra para que lo copies. Cada vez que vuelve hay menos ayuda: la primera letra y la longitud, luego la longitud, luego nada. Una ayuda da un poco más. Un fallo vuelve dos veces.",
+		"hint_name_practice": "Escribe cada nombre; las grafías casi correctas cuentan. Un nombre nuevo para ti se muestra para que lo copies. Vuelve unas preguntas después solo con la primera letra y la longitud, y más adelante sin nada, para que lo recuerdes y no solo lo repitas. Una ayuda da un poco más. Un fallo vuelve dos veces.",
 		"hint_order": "Primero viene lo que más probablemente estás olvidando, luego lo que es nuevo para ti y después el resto. «Para repasar» pregunta solo lo que probablemente estás olvidando, de todo el atlas.",
 		"name_copy": "Nuevo: cópialo",
 		"help_notes": "En Explorar, unas líneas sobre cada pieza bajo su nombre; en Aprender, las mismas líneas cuando se muestra la respuesta. Desactivado, solo se ve el nombre.",

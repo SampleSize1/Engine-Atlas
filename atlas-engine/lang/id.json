@@ -212,7 +212,7 @@
 		"name_vague": "“{text}” ada lebih dari satu. Yang ini yang mana?",
 		"name_hint": "“{text}” adalah petunjuknya, bukan namanya. Apa namanya?",
 		"clue": "Bantuan",
-		"hint_name_practice": "Ketik setiap nama; ejaan yang hampir benar tetap dihitung. Nama yang baru bagimu ditampilkan untuk disalin. Setiap kali muncul lagi, bantuannya berkurang: huruf pertama dan panjangnya, lalu panjangnya saja, lalu tanpa bantuan. Bantuan memberi sedikit lebih banyak. Yang salah muncul lagi dua kali.",
+		"hint_name_practice": "Ketik setiap nama; ejaan yang hampir benar tetap dihitung. Nama yang baru bagimu ditampilkan untuk disalin. Beberapa soal kemudian nama itu muncul lagi hanya dengan huruf pertama dan panjangnya, lalu lebih lama lagi tanpa bantuan, supaya kamu mengingatnya, bukan sekadar mengulanginya. Bantuan memberi sedikit lebih banyak. Yang salah muncul lagi dua kali.",
 		"hint_order": "Yang paling mungkin sedang kamu lupakan muncul lebih dulu, lalu yang baru bagimu, lalu sisanya. “Waktunya diulang” hanya menanyakan yang kemungkinan sedang kamu lupakan, dari seluruh atlas.",
 		"name_copy": "Baru: salin namanya",
 		"help_notes": "Di Jelajahi, ada beberapa baris tentang tiap bagian di bawah namanya; di Belajar, baris yang sama muncul setelah jawabannya ditunjukkan. Jika mati, hanya namanya yang tampil.",

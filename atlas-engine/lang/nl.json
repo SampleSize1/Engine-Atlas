@@ -215,7 +215,7 @@
 		"name_vague": "‘{text}’ zijn er meerdere. Welke is dit?",
 		"name_hint": "‘{text}’ is de hint, niet de naam. Hoe heet het?",
 		"clue": "Tip",
-		"hint_name_practice": "Typ elke naam; bijna goede spellingen tellen ook. Een naam die nieuw voor je is, wordt getoond om over te typen. Elke keer dat hij terugkomt, krijg je minder hulp: de eerste letter en de lengte, dan de lengte, dan niets. Een tip geeft iets meer. Een fout komt twee keer terug.",
+		"hint_name_practice": "Typ elke naam; bijna goede spellingen tellen ook. Een naam die nieuw voor je is, wordt getoond om over te typen. Een paar vragen later komt hij terug met alleen de eerste letter en de lengte, en verderop zonder iets, zodat je hem ophaalt in plaats van herhaalt. Een tip geeft iets meer. Een fout komt twee keer terug.",
 		"hint_order": "Eerst komt wat je het waarschijnlijkst aan het vergeten bent, dan wat nieuw voor je is, dan de rest. ‘Te herhalen’ vraagt alleen wat je waarschijnlijk aan het vergeten bent, uit de hele atlas.",
 		"name_copy": "Nieuw: typ het over",
 		"help_notes": "In Verkennen staan onder de naam een paar regels over elk onderdeel, in Leren dezelfde regels zodra het antwoord getoond wordt. Uit toont alleen de naam.",

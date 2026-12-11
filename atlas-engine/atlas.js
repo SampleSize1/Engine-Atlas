@@ -21,6 +21,7 @@ export const unitIn = (units, ...subs) => { const set = new Set(units); return (
 import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
 import { answersFor, alsoNames, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
 import { rate, recall, learnOrder, cardId, RETAIN, AGAIN, HARD, GOOD } from './memory.js';
+import { BACK_SOON, BACK_LATER } from '../shell/spacing.js';
 
 export async function startAtlas(settings) {
   // three.js ships next to this file (three-bundle.js). If it can't be loaded, fall back to the public CDN
@@ -583,10 +584,10 @@ export async function startAtlas(settings) {
     // from one question to the next)
     if (isolated() && !narrow()) $('answerBox').focus({ preventScroll: true });
   }
-  // Learn: when a piece comes back. One that was typed with help on show returns soon, with a step less help; one that
-  // was missed is owed two right answers, the second a good while after the first, so it is remembered and not just
-  // repeated. (Counted in questions; near the end of a round there may be fewer left than that.)
-  const BACK_SOON = 3, BACK_LATER = 8;
+  // Learn: when a piece comes back (BACK_SOON, BACK_LATER: the gaps every tool keeps, shell/spacing.js). A name copied
+  // returns BACK_SOON questions on with its first letter, then BACK_LATER on with nothing; one that was missed is owed
+  // two right answers, the second BACK_LATER after the first, so it is recalled and not just repeated. (Counted in
+  // questions; near the end of a round there may be fewer left than that.)
   const comeBack = (cur, after) => session.queue.splice(Math.min(after, session.queue.length), 0, cur);
   // A right answer with no help, in Learn: true once the piece is learned (a miss owes two; anything else, one)
   function settle(cur) {
@@ -962,9 +963,10 @@ export async function startAtlas(settings) {
       else if (!q.level) {   // typed with no help: it counts
         session.attempts++; session.correct++; bump(); recordStat(cur.key, true); recordNamed(cur.key); remember(cur.key, res.exact ? GOOD : HARD);
         settle(cur);
-      } else {   // typed with help on show: back soon, with a step less
-        session.help.set(cur.key, q.level - 1);
-        comeBack(cur, BACK_SOON);
+      } else {   // typed with help on show: copied, back BACK_SOON on with its first letter; else BACK_LATER on with nothing
+        const copied = q.level >= HINTS;
+        session.help.set(cur.key, copied ? 2 : 0);
+        comeBack(cur, copied ? BACK_SOON : BACK_LATER);
       }
       members.forEach(r => flash(r, 'ok')); pulsePrompt('ok');
       // (a name typed without a clue climbs the streak's ladder, as a right click does; after a clue, the softer bell)

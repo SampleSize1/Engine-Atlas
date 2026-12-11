@@ -215,7 +215,7 @@
 		"name_vague": "«{text}» sono più di uno. Qual è questo?",
 		"name_hint": "«{text}» è il suggerimento, non il nome. Come si chiama?",
 		"clue": "Aiuto",
-		"hint_name_practice": "Scrivi ogni nome; le grafie quasi giuste contano. Un nome nuovo per te viene mostrato da copiare. Ogni volta che torna c’è meno aiuto: la prima lettera e la lunghezza, poi la lunghezza, poi niente. Un aiuto dà un po’ di più. Un errore torna due volte.",
+		"hint_name_practice": "Scrivi ogni nome; le grafie quasi giuste contano. Un nome nuovo per te viene mostrato da copiare. Torna qualche domanda dopo con solo la prima lettera e la lunghezza, e più avanti senza niente, perché tu lo ricordi e non lo ripeta soltanto. Un aiuto dà un po’ di più. Un errore torna due volte.",
 		"hint_order": "Prima viene ciò che più probabilmente stai dimenticando, poi ciò che è nuovo per te, poi il resto. «Da ripassare» chiede solo ciò che probabilmente stai dimenticando, da tutto l’atlante.",
 		"name_copy": "Nuovo: copialo",
 		"help_notes": "In Esplora, qualche riga su ogni elemento sotto il nome; in Impara, le stesse righe quando viene mostrata la risposta. Disattivate, si vede solo il nome.",

@@ -212,7 +212,7 @@
 		"name_vague": "“{text}” có nhiều hơn một. Đây là cái nào?",
 		"name_hint": "“{text}” là gợi ý, không phải tên. Tên của nó là gì?",
 		"clue": "Trợ giúp",
-		"hint_name_practice": "Gõ từng tên; viết gần đúng chính tả vẫn được tính. Tên mới với bạn sẽ được hiện ra để chép lại. Mỗi lần tên quay lại, trợ giúp ít đi: chữ cái đầu và độ dài, rồi chỉ độ dài, rồi không còn gì. Trợ giúp cho biết thêm một chút. Tên trả lời sai sẽ quay lại hai lần.",
+		"hint_name_practice": "Gõ từng tên; viết gần đúng chính tả vẫn được tính. Tên mới với bạn sẽ được hiện ra để chép lại. Vài câu sau, tên quay lại chỉ với chữ cái đầu và độ dài, rồi lâu hơn nữa thì không còn gợi ý gì, để bạn nhớ lại chứ không chỉ lặp lại. Trợ giúp cho biết thêm một chút. Tên trả lời sai sẽ quay lại hai lần.",
 		"hint_order": "Trước tiên là những gì bạn nhiều khả năng đang quên, rồi đến những gì mới với bạn, sau đó là phần còn lại. “Cần ôn lại” chỉ hỏi những gì bạn có lẽ đang quên, trong toàn bộ atlas.",
 		"name_copy": "Mới: chép lại",
 		"help_notes": "Ở chế độ Khám phá, có vài dòng về từng bộ phận dưới tên của nó; ở chế độ Học, cũng những dòng đó khi đáp án được hiện ra. Khi tắt, chỉ hiện tên.",
