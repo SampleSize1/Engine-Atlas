@@ -74,6 +74,27 @@ export function alsoNames(pairs, list = [], fold = plain) {
 	}
 	return [...new Set(out)];
 }
+// A piece in a part the atlas tells same-named pieces apart by ("Abductor digiti minimi (hand)", "(foot)") answers to
+// its name with that part's word too, though its own name doesn't need it: "opponens digiti minimi hand", "extensor
+// digitorum brevis of the foot" (the way textbooks tell such muscles apart). qualifiers: nameQualifiers' words; where:
+// the English names of the piece's part and region. English only, which counts in every language.
+export function placeNames(tech, where, qualifiers) {
+	if (!qualifiers.size) return [];
+	const m = tech.match(/^(.*\S)\s*[(（]([^)）]*)[)）]\s*$/);   // (a name that has its word already: "of the hand" too)
+	if (m) return qualifiers.has(m[2].toLowerCase()) ? [`${m[1]} of the ${m[2].toLowerCase()}`] : [];
+	const w = where.filter(Boolean).map((s) => s.toLowerCase()).find((s) => qualifiers.has(s));
+	return w ? [`${tech} (${w})`, `${tech} of the ${w}`] : [];
+}
+// The words an atlas puts in brackets at the end of names to tell same-named pieces apart, where the word is also the
+// name of one of its parts or regions ("hand", "foot" in the Muscle and Bone Atlases), in lower case
+export function nameQualifiers(names, parts) {
+	const p = new Set(parts.map((s) => s.toLowerCase())), q = new Set();
+	for (const n of names) {
+		const m = n.match(/[(（]([^)）]*)[)）]\s*$/);
+		if (m && p.has(m[1].toLowerCase())) q.add(m[1].toLowerCase());
+	}
+	return q;
+}
 // Words that only say what kind of piece of a muscle or a gyrus it is, in a name written "the whole, which piece"
 // ("Biceps brachii, long head", "Pectoralis major, Pars sternocostalis"): each language's words for it. Such a word,
 // first or last after the comma, may be left off, or put for another of its kind ("pectoralis major, sternocostal",

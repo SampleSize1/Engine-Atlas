@@ -19,7 +19,7 @@ export const areaIs = (...areas) => (d) => areas.includes(d.area);
 export const unitIn = (units, ...subs) => { const set = new Set(units); return (d) => d.subs ? d.subs.some(s => subs.includes(s)) : set.has(d.unit); };
 
 import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
-import { answersFor, alsoNames, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
+import { answersFor, alsoNames, placeNames, nameQualifiers, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
 import { rate, recall, learnOrder, cardId, RETAIN, AGAIN, HARD, GOOD } from './memory.js';
 import { BACK_SOON, BACK_LATER } from '../shell/spacing.js';
 import { holdToAdd } from '../shell/hold.js';
@@ -834,10 +834,17 @@ export async function startAtlas(settings) {
   function askName() {
     const cur = session.current;
     const o = state.set === 'all' ? UNIT[cur.key] : DATA.groups[cur.key];
-    if (!everyName) everyName = [...Object.values(DATA.groups), ...Object.values(UNIT)].map(x => {
-      const pairs = [names(x), [x.name, x.tech || x.name]];
-      return { o: x, names: pairs, members: x.members, also: alsoNames(pairs, (NAME.also || {})[x.tech || x.name], fold) };
-    });
+    if (!everyName) {
+      // (a piece in the hand or foot answers to its name with "hand" or "foot" too, where the atlas tells pieces apart so:
+      // placeNames in answers.js)
+      const all = [...Object.values(DATA.groups), ...Object.values(UNIT)];
+      const quals = nameQualifiers(all.map(x => x.tech || x.name), DATA.regions.flatMap(r => [r.label, ...r.subs.map(s => s.label)]));
+      const where = (x) => { const d = BONE[x.members[0]]; return d ? [SUB[d.sub]?.label, REGION[d.region]?.label] : []; };
+      everyName = all.map(x => {
+        const pairs = [names(x), [x.name, x.tech || x.name]];
+        return { o: x, names: pairs, members: x.members, also: [...alsoNames(pairs, (NAME.also || {})[x.tech || x.name], fold), ...placeNames(x.tech || x.name, where(x), quals)] };
+      });
+    }
     // (the help it starts with: what it came back with, or the whole name for one that is new, or none)
     const start = state.mode !== 'practice' ? 0 : session.help.has(cur.key) ? session.help.get(cur.key) : namedBefore(cur.key) ? 0 : HINTS;
     if (start >= HINTS && !store.get('memory', {})[cardOf(cur.key)]) remember(cur.key, AGAIN);   // (the first look at a new name)
