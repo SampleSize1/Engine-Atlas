@@ -22,6 +22,7 @@ import { UI as ENGINE_UI, LANGS as ENGINE_LANGS } from './text.js';
 import { answersFor, alsoNames, match, spellings, spellingMarks, squash, hintSlots, isWide, flows, rightToLeft, titleCase, HINTS, nameWords, placeLabels } from './answers.js';
 import { rate, recall, learnOrder, cardId, RETAIN, AGAIN, HARD, GOOD } from './memory.js';
 import { BACK_SOON, BACK_LATER } from '../shell/spacing.js';
+import { holdToAdd } from '../shell/hold.js';
 
 export async function startAtlas(settings) {
   // three.js ships next to this file (three-bundle.js). If it can't be loaded, fall back to the public CDN
@@ -151,7 +152,7 @@ export async function startAtlas(settings) {
   const state = {
     mode: MODE_ALIASES[store.get('mode', 'study')] || store.get('mode', 'study'),
     set: store.get('set', 'names'),
-    section: store.get('section', 'all'),   // 'all' | region | 'region/sub'
+    section: store.get('section', 'all'),   // 'all' | region | 'region/sub', or several of those joined by '+' (below)
     hints: store.get('hints', false) === true,   // off unless turned on, like the other atlases
     notes: store.get('notes', false) === true,   // the lines about a piece (what it does, an injury...), in Explore and in Learn once its answer is shown: off unless turned on
     ...(settings.words ? { words: store.get('words', true) !== false } : {}),   // what the words of a piece's name mean (settings.words): on unless turned off
@@ -166,23 +167,48 @@ export async function startAtlas(settings) {
   };
   if (!['study', 'practice', 'test'].includes(state.mode)) state.mode = 'study';
   if (!['names', 'all'].includes(state.set)) state.set = 'names';
-  if (!validSection(state.section)) state.section = 'all';
+  state.section = normSection(partsOf(state.section));
   const naming = () => !!NAME && state.quiz === 'name' && state.mode !== 'study';
 
+  // What is being studied, a section: the whole map ('all'), a region ('arm'), a part of one ('arm/forearm'), or several
+  // regions and parts, picked with Ctrl / ⌘-click or a held press on a phone, joined by '+' ('arm/forearm+arm/hand+leg').
+  // Several are kept in one form (normSection): in the regions list's order, a region instead of all its parts, the whole
+  // map instead of every region, so that one mix has one name and one best.
   function parseSection(sec) {
-    if (!sec || sec === 'all') return {};
+    if (!sec || sec === 'all' || sec.includes('+')) return {};
     const [region, sub] = sec.split('/');
     return { region, sub };
   }
+  function partsOf(sec) { return !sec || sec === 'all' ? ['all'] : String(sec).split('+'); }
   function validSection(sec) {
     if (sec === 'all') return true;
     const p = parseSection(sec);
     return !!REGION[p.region] && (!p.sub || (SUB[p.sub] && SUB[p.sub].region === p.region));
   }
+  // a region's parts as the list shows them (a region with no parts has one, unlisted: it has none here)
+  function listedSubs(r) { return REGION[r].subs[0]?.only ? [] : REGION[r].subs.filter(inBody).map(s => s.key); }
+  function normSection(parts) {
+    parts = [...new Set(parts)].filter(validSection);
+    if (!parts.length || parts.includes('all')) return 'all';
+    if (parts.length === 1) return parts[0];   // (one, as it was picked)
+    const out = [];
+    for (const r of DATA.regions) {
+      const subs = listedSubs(r.key), mine = subs.filter(k => parts.includes(`${r.key}/${k}`));
+      if (parts.includes(r.key) || (subs.length > 0 && mine.length === subs.length)) out.push(r.key);
+      else out.push(...mine.map(k => `${r.key}/${k}`));
+    }
+    return out.length === DATA.regions.length && out.every(k => REGION[k]) ? 'all' : out.join('+') || 'all';
+  }
+  // the region a section is in ('' for the whole map, the regions joined by '+' for several)
+  function sectionRegion(sec = state.section) {
+    const rs = [...new Set(partsOf(sec).map(k => parseSection(k).region).filter(Boolean))];
+    return rs.length ? rs.join('+') : undefined;
+  }
   // A piece has one region and sub. A context piece (a bone) lists every joint it takes part in (subs), so the femur
   // is live for the hip and the knee.
   function inSection(d, sec = state.section) {
     if (sec === 'all') return true;
+    if (sec.includes('+')) return sec.split('+').some(k => inSection(d, k));
     const p = parseSection(sec);
     if (d.subs) return p.sub ? d.subs.includes(p.sub) : d.regions.includes(p.region);
     const hit = (r, s) => r === p.region && (!p.sub || s === p.sub);
@@ -219,10 +245,14 @@ export async function startAtlas(settings) {
   }
   function sectionLabel(sec = state.section) {
     if (sec === 'all') return t('whole_body');
+    // (several: each by its own name, a part with its region's where another region has a part of that name: Tooth's
+    // incisors, upper and lower)
+    if (sec.includes('+')) return partsOf(sec).map(k => { const p = parseSection(k); return !p.sub || SUB[p.sub].only ? regionLabel(p.region) : DATA.regions.some(r => r.key !== p.region && r.subs.some(x => subLabel(x.key) === subLabel(p.sub))) ? `${regionLabel(p.region)} · ${subLabel(p.sub)}` : subLabel(p.sub); }).join(' + ');
     const p = parseSection(sec);
     return p.sub && !SUB[p.sub].only ? `${regionLabel(p.region)} · ${subLabel(p.sub)}` : regionLabel(p.region);   // (only: a region's single, unlisted part)
   }
   function sectionTip(sec = state.section) {
+    if (sec.includes('+')) return '';
     const p = parseSection(sec), k = (p.sub && !SUB[p.sub].only ? p.sub : p.region) || 'all';
     return named().tips?.[k] || DATA.tips[k] || '';
   }
@@ -1235,7 +1265,7 @@ export async function startAtlas(settings) {
       // the Bones button hides the frame (the skeleton, brain, organs), except the kinds in settings.frameAlwaysShown (tendons).
       // An atlas with its own rule gives it as settings.frameShown (Organ: which landmarks show with which system).
       c.mesh.visible = settings.frameShown
-        ? settings.frameShown(c, { bones: state.bones, region: parseSection(state.section).region })
+        ? settings.frameShown(c, { bones: state.bones, region: sectionRegion() })
         : state.bones || (settings.frameAlwaysShown || []).includes(c.kind);
       if (!c.mesh.visible) continue;
       const live = !!alone || settings.frameAlwaysLive || (inSection(c) && inView(c));   // frameAlwaysLive: the frame never fades with the view
@@ -1462,8 +1492,9 @@ export async function startAtlas(settings) {
   // Where the camera looks at a part of the map from: the front, unless the atlas's settings say otherwise for that part
   // or its region (settings.viewFrom = { sub: { foot: 'top' }, region: { head: 'left' } }).
   function sectionDir(sec = state.section) {
-    const p = parseSection(sec), from = settings.viewFrom || {};
-    return VIEW_DIRS[(from.sub || {})[p.sub] || (from.region || {})[p.region] || settings.defaultView || 'front'];
+    const from = settings.viewFrom || {}, dflt = settings.defaultView || 'front';
+    const dirs = partsOf(sec).map(k => { const p = parseSection(k); return (from.sub || {})[p.sub] || (from.region || {})[p.region] || dflt; });
+    return VIEW_DIRS[dirs.every(d => d === dirs[0]) ? dirs[0] : dflt];   // (several, seen from different sides: the atlas's own)
   }
   function scopeSphere(key = state.view, side = state.viewSide) {
     if (own.scopeSphere) return own.scopeSphere(key);
@@ -2025,41 +2056,66 @@ export async function startAtlas(settings) {
       know: knowNow,
     });
   }
+  // The regions list. A click picks one region or part; Ctrl / ⌘-click, or a press held on a phone (there is no Ctrl
+  // there), adds one to what is picked or takes it off. Each region's parts are listed under it while it is open: the
+  // arrow beside a region opens or closes it without picking it, so parts of several regions can be picked together.
+  // A region is open while anything in it is picked, or once its arrow has opened it (railOpen, not saved).
+  const railOpen = new Set(partsOf(state.section).map(k => parseSection(k).region).filter(Boolean));
+  let railKeep = false;   // (the next drawing keeps the row where it is: a region added, or an arrow pressed)
   function renderRail() {
-    const rail = $('rail');
-    const cur = parseSection(state.section);
+    const rail = $('rail'), scroll = rail.scrollLeft, top = rail.scrollTop, keep = railKeep; railKeep = false;
     const mk = (sec, label, cls) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.dataset.sec = sec;
-      b.setAttribute('aria-pressed', String(state.section === sec));
       const l = document.createElement('span'); l.textContent = label;
       const n = document.createElement('em'); n.textContent = String(countFor(sec));
       b.append(l, n); return b;
     };
-    const title = document.createElement('div'); title.className = 'rail-title'; title.textContent = t('rail_title');
+    // the title, and its "i": how to pick one, or several
+    const head = document.createElement('div'); head.className = 'sec-h rail-head';
+    const title = document.createElement('div'); title.className = 'rail-title'; title.textContent = t('rail_pick');
+    const help = document.createElement('button'); help.type = 'button'; help.className = 'help'; help.dataset.help = 'rail'; help.textContent = 'i';
+    help.setAttribute('aria-label', t('help_aria'));
+    head.append(title, help);
     // (last, apart from the regions under a line, Due for review: a round of what is due across the whole atlas; its count
     // is kept by markRail. On a phone it is the row's first chip: shell.css, .rail-review)
     const due = document.createElement('button'); due.type = 'button'; due.className = 'rg rg-due'; due.dataset.due = '';
     const dl = document.createElement('span'); dl.textContent = t('rail_due');
     due.append(dl, document.createElement('em'));
     const foot = document.createElement('div'); foot.className = 'rail-review'; foot.append(due);
-    const kids = [title, mk('all', t('whole_body'), 'rg')];
+    const kids = [head, mk('all', t('whole_body'), 'rg')];
     for (const r of DATA.regions) {
-      const g = document.createElement('div'); g.className = 'rgroup' + (cur.region === r.key ? ' open' : '');
+      const subKeys = listedSubs(r.key), open = subKeys.length > 0 && railOpen.has(r.key);
+      const g = document.createElement('div'); g.className = 'rgroup' + (open ? ' open' : '');
+      const row = document.createElement('div'); row.className = 'rhead';
+      row.append(mk(r.key, regionLabel(r.key), 'rg'));
+      if (subKeys.length) {
+        const tog = document.createElement('button'); tog.type = 'button'; tog.className = 'rtog'; tog.dataset.tog = r.key;
+        tog.setAttribute('aria-expanded', String(open));
+        tog.setAttribute('aria-label', t(open ? 'rail_close' : 'rail_open', { region: regionLabel(r.key) }));
+        row.append(tog);
+      }
       const subs = document.createElement('div'); subs.className = 'subs';
-      if (!r.subs[0]?.only) subs.append(...r.subs.filter(inBody).map(s => mk(`${r.key}/${s.key}`, subLabel(s.key), 'sb')));   // a region with no parts has one, unlisted
-      g.append(mk(r.key, regionLabel(r.key), 'rg'), subs);
+      subs.append(...subKeys.map(k => mk(`${r.key}/${k}`, subLabel(k), 'sb')));
+      g.append(row, subs);
       kids.push(g);
     }
     rail.replaceChildren(...kids, foot);
     markRail();
-    scrollRailToSelection();
+    rail.scrollTop = top;   // (a long list stays where it was scrolled to)
+    if (keep) rail.scrollLeft = scroll; else scrollRailToSelection();
   }
-  // Which line of the regions is pressed (Due for review, while a round of it is on, instead of the part), and how many
-  // pieces are due now
+  // Which lines of the regions are pressed (Due for review, while a round of it is on, instead of the parts), which
+  // regions have some of their parts picked, and how many pieces are due now
   function markRail() {
     const rail = $('rail'), due = rail.querySelector('button[data-due]');
     if (!due) return;
-    rail.querySelectorAll('button[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(picked !== 'due' && state.section === /** @type {HTMLElement} */ (b).dataset.sec)));
+    const parts = picked === 'due' ? [] : partsOf(state.section);
+    rail.querySelectorAll('button[data-sec]').forEach(b => {
+      const sec = /** @type {HTMLElement} */ (b).dataset.sec || '';
+      b.setAttribute('aria-pressed', String(parts.includes(sec)));
+      // (a region some of whose parts are picked: marked, so that a closed one still shows it)
+      if (b.classList.contains('rg') && REGION[sec]) b.classList.toggle('part', parts.some(k => k.startsWith(sec + '/')));
+    });
     const n = dueKeys().length;
     due.setAttribute('aria-pressed', String(picked === 'due'));
     due.classList.toggle('has-due', n > 0);   // (its count a pill while anything is due)
@@ -2077,13 +2133,42 @@ export async function startAtlas(settings) {
       else rail.scrollLeft = Math.max(0, s.left - r.left + rail.scrollLeft - 24);
     }
   }
-  $('rail').addEventListener('click', (e) => {
-    if (e.target.closest('button[data-due]')) { startDue(); return; }
-    const b = e.target.closest('button[data-sec]'); if (!b) return;
-    const sec = b.dataset.sec;
-    guardTest(sec === state.section ? t('what_restart') : t('what_section', { sec: sectionLabel(sec) }), () => {
-      setSection(sec); startSession();
+  // What picking a line does: alone, it is all that is picked; added (Ctrl / ⌘-click, a held press), it joins what is
+  // picked, or leaves it if it was there. Adding a part of a picked region takes that part out of the region; adding a
+  // region takes in its parts. Taking the last one off goes back to the whole map.
+  function pickedWith(sec, add) {
+    if (!add || sec === 'all') return sec;
+    const parts = picked === 'due' ? [] : partsOf(state.section).filter(k => k !== 'all');
+    const p = parseSection(sec);
+    let next;
+    if (parts.includes(sec)) next = parts.filter(k => k !== sec);
+    else if (p.sub && parts.includes(p.region)) next = parts.filter(k => k !== p.region).concat(listedSubs(p.region).filter(k => k !== p.sub).map(k => `${p.region}/${k}`));
+    else next = parts.filter(k => !(!p.sub && k.startsWith(sec + '/'))).concat(sec);
+    return normSection(next);
+  }
+  function pickSection(sec, add) {
+    const next = pickedWith(sec, add);
+    const p = parseSection(sec);
+    if (!add && !p.sub) railOpen.clear();   // (a region picked alone is the only one open, as a list of folders; a part picked alone leaves the open ones open)
+    if (p.region) railOpen.add(p.region);
+    for (const k of partsOf(next)) { const r = parseSection(k).region; if (r) railOpen.add(r); }
+    guardTest(next === state.section && picked !== 'due' ? t('what_restart') : t('what_section', { sec: sectionLabel(next) }), () => {
+      railKeep = add; setSection(next); startSession();
     });
+  }
+  // (Ctrl / ⌘-click adds; so does a press held on a phone, and a Mac's Ctrl-click: shell/hold.js)
+  const railHold = holdToAdd($('rail'), 'button[data-sec]', (el) => pickSection(el.dataset.sec || 'all', true));
+  $('rail').addEventListener('click', (e) => {
+    if (railHold.swallowClick()) return;   // (the click at the end of a held press, wherever it lands: it has added already)
+    if (e.target.closest('button[data-due]')) { startDue(); return; }
+    const tog = e.target.closest('button[data-tog]');
+    if (tog) {
+      const r = tog.dataset.tog;
+      if (railOpen.has(r)) railOpen.delete(r); else railOpen.add(r);
+      railKeep = true; renderRail(); return;
+    }
+    const b = e.target.closest('button[data-sec]'); if (!b) return;
+    pickSection(b.dataset.sec, e.ctrlKey || e.metaKey);
   });
 
   /* ---------------- confirm before throwing away a test in progress ---------------- */
@@ -2200,6 +2285,7 @@ export async function startAtlas(settings) {
       : what === 'quiz' ? [[t('quiz_find'), say('hint_' + quizMode), state.quiz === 'find'], [t('quiz_name'), say('hint_name_' + quizMode), state.quiz === 'name']]
       : what === 'set' ? ['names', 'all'].map(v => [$('setSeg').querySelector(`[data-v="${v}"]`).textContent, say('set_hint_' + v, settings.bodies ? { n: DATA.counts[(v === 'all' ? 'all_' : 'main_') + state.sex.toLowerCase()] } : undefined), state.set === v])
       : what === 'hints' ? [[t('on'), say('hints_hint_on'), state.hints], [t('off'), say('hints_hint_off'), !state.hints]]
+      : what === 'rail' ? [[t('rail_one'), t('rail_one_how'), !state.section.includes('+')], [t('rail_more'), t('rail_more_how'), state.section.includes('+')]]
       : what === 'show' ? [...(settings.words && lang.code === 'en' ? [[t('words_title'), t('help_words'), state.words]] : []), [t('hints'), say('hints_hint_on'), state.hints], [t('notes_title'), t('help_notes'), state.notes]]
       : [];
     return parts.filter(p => p[1]);
@@ -2250,7 +2336,7 @@ export async function startAtlas(settings) {
     const texts = naming()
       ? [t('keys_name_' + state.mode)].concat(state.mode === 'test' ? [t('keys_name_next')] : [], [t('keys_typing', { alt: ALT })])
       : [t(state.mode === 'study' ? 'keys_study' : 'keys_quiz'), t('keys_common')].concat(window.SiteSound ? [t('keys_sound')] : []);
-    const rows = texts.concat([t('keys_turn'), t('keys_turn_back')]).join(' · ').split(' · ');
+    const rows = texts.concat([t('keys_turn'), t('keys_turn_back'), t('keys_regions', { ctrl: ctrlName() })]).join(' · ').split(' · ');
     $('keysList').replaceChildren(...rows.map(html => { const li = document.createElement('li'); li.innerHTML = html; return li; }));
   }
   $('prefsBtn').addEventListener('click', () => setDialog('prefs'));
@@ -2317,8 +2403,9 @@ export async function startAtlas(settings) {
     const go = () => {
       state.sex = v; store.set('sex', v);
       $('sexSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-      const p = parseSection(state.section);
-      if (p.sub && SUB[p.sub].sex && SUB[p.sub].sex !== v) setSection(p.region, false);   // the other body's part: step up to its system
+      // the other body's part: step up to its system
+      const next = normSection(partsOf(state.section).map(k => { const p = parseSection(k); return p.sub && SUB[p.sub].sex && SUB[p.sub].sex !== v ? p.region : k; }));
+      if (next !== state.section) setSection(next, false);
       occ.key = '';
       applyVisibility(); renderSegs(); renderRail(); renderZoom(); renderBest(); renderKnow(); renderSearch();
       startSession();
@@ -2405,6 +2492,7 @@ export async function startAtlas(settings) {
   // Clean view, while a name is typed too: Alt (Option on a Mac) and C. (Taken by the key, not the letter: Option+C
   // types "ç" on a Mac.)
   const ALT = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌥ Option' : 'Alt';
+  const ctrlName = () => /Mac/.test(navigator.platform || navigator.userAgent) ? '⌘' : t('key_ctrl');   // (the key that adds a region with a click)
   window.addEventListener('keydown', (e) => {
     if (!e.altKey || e.ctrlKey || e.metaKey || dialog || pendingConfirm || present.on) return;
     if (e.code === 'KeyC') { e.preventDefault(); setClean(!state.clean); }

@@ -229,6 +229,19 @@ body.clean .res-actions, body.clean .rhint { display: none; }
 .rail .rgroup.open .subs { display: grid; }
 .rail .sb { padding: 5px 9px; font-size: 12.5px; color: var(--muted); }
 .rail .sb[aria-pressed="true"] { color: var(--fg); }
+/* several picked (the 3D atlases and the world maps: Ctrl / ⌘-click, or a held press on a phone): a region's arrow
+   opens or closes its parts without picking it; a region some of whose parts are picked is marked (.part), so a closed
+   one still shows it. No text is selected and no menu opens on a held press. */
+.rail button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.rail .rhead { display: flex; gap: 2px; align-items: stretch; }
+.rail .rhead > button:not(.rtog) { flex: 1 1 auto; min-width: 0; }
+.rail .rtog { flex: none; width: 26px; padding: 0; justify-content: center; align-items: center; color: var(--muted); }
+.rail .rtog::before { content: ""; width: 6px; height: 6px; border-inline-end: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); margin-inline-start: -2px; }
+[dir="rtl"] .rail .rtog::before { transform: rotate(45deg); }
+.rail .rtog[aria-expanded="true"]::before { transform: rotate(45deg); margin: -3px 0 0; }
+.rail .rtog:hover { color: var(--fg); }
+.rail button.part:not([aria-pressed="true"]) { border-color: rgba(111, 208, 232, 0.28); border-style: dashed; }
+.rail button.part:not([aria-pressed="true"]) em { color: var(--scan); }
 /* a regions list's own last line, apart from the regions (the 3D atlases' Due for review): under a line, on the card's
    own colour made solid, kept in sight at the foot of the card when the list scrolls; written like a region, its count a
    blue pill while anything is due; picked, it is outlined like a region. (On a phone: below) */
@@ -466,7 +479,12 @@ body.clean #cleanExit { display: inline-block; opacity: .55; }
   }
   .rail::-webkit-scrollbar { display: none; }
   .rail-title { display: none; }
-  .rgroup, .rail .rgroup.open .subs { display: contents; }
+  .rgroup, .rail .rgroup.open .subs, .rail .rhead { display: contents; }
+  .rail .rhead > button:not(.rtog) { flex: none; }
+  .rail .rtog { width: 24px; margin-inline-start: -3px; }   /* (a region's arrow: a narrow chip, close to its region) */
+  /* the list's "i" is the row's last chip (its title is hidden) */
+  .rail .rail-head { display: contents; }
+  .rail .rail-head .help { order: 99; flex: none; align-self: center; width: 26px; height: 26px; margin-inline-start: 2px; }
   .rail button { flex: none; background: var(--panel); border-color: var(--line); white-space: nowrap; }
   .rail .rg { padding: 6px 10px; font-size: 13px; }
   .rail .sb { padding: 6px 10px; font-size: 12.5px; border-style: dashed; }

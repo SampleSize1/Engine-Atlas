@@ -138,6 +138,15 @@ export const UI = {
 	rp_help: "needed help",
 	whole_body: "Whole body",
 	rail_due: "Due for review", // (the last line of the regions, apart from them: a round of what is due, from the whole atlas)
+	rail_pick: "Study one or more", // (the regions list's title: one region or part, or several picked together)
+	rail_one: "One",
+	rail_one_how: "Pick a region, or one of its parts, to study just that.",
+	rail_more: "Several",
+	rail_more_how: "Ctrl-click (⌘-click on a Mac), or press and hold on a phone, to add a region or part, or take it off. The arrow beside a region shows its parts without picking it. Each mix keeps its own best.",
+	rail_open: "Show the parts of {region}",
+	rail_close: "Hide the parts of {region}",
+	keys_regions: "<kbd>{ctrl}</kbd> + click add a region or part, or take it off",
+	key_ctrl: "Ctrl", // (the Ctrl key's name on a keyboard: Strg in German)
 	due_none: "Nothing is due for review yet. A piece comes due once you’re likely to be forgetting it.",
 	keys_study: "<kbd>←</kbd> <kbd>→</kbd> previous / next",
 	keys_quiz: "<kbd>S</kbd> show me / skip",
